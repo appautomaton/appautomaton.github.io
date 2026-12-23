@@ -1,0 +1,56 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#070912}canvas{display:block}</style><canvas id=c></canvas>
+<script type=module>
+// A small piece of cloth for one song, woven by the same loom from the song's own notes.   swatch.html?song=umklapp
+// The notes come from export_song.py, as <song>.json beside this file. They stay out of the repository, because one of the songs is private.
+import {ENDS,HALF,PICKS,linear,readNotes,weave} from '../public/assets/weave.js'; import {Loom} from '../public/assets/loom.js';
+const q=new URLSearchParams(location.search), song=q.get('song'), W=720,H=1120, wide=+q.get('wide')||96;   // How many ends are in sight.
+const parts=song==='altum'?{}:await (await fetch(song+'.json')).json();
+const cells=new Uint8Array(ENDS*PICKS*4), average=new Uint8Array(ENDS*PICKS*4), ground=new Uint8Array(PICKS*4), rows=Math.ceil(H/(W/wide))+4;
+let unit=1, from=0, shade=()=>[.01,.01,.02];
+const put=(e,p,y,l,a,b,k)=>{ if(e<0||e>=ENDS||p<0||p>=PICKS) return; const i=(p*ENDS+e)*4; cells[i]=y; cells[i+1]=Math.max(0,Math.min(255,l*255)); cells[i+2]=Math.min(15,a)<<4|Math.min(15,b); cells[i+3]=k; };
+const both=(d,...r)=>{ put(HALF-1-d,...r); put(HALF+d,...r); };
+const at=n=>(n[0]-from)/unit;
+const float=(d,n,y,l0,l1=l0,min=1)=>{ const a=Math.round(at(n)), L=Math.max(min,Math.round(n[1]/unit)); for(let p=a;p<a+L;p++) both(d,p,y,l0+(l1-l0)*(p-a)/Math.max(1,L-1),p-a,a+L-1-p,1); };
+const notes=(name,f)=>{ for(const n of parts[name]||[]) if(at(n)+n[1]/unit>-60&&at(n)<rows+40) f(n); };
+const cord=(n,l,y=6)=>{ for(let e=0;e<ENDS;e++) put(e,Math.round(at(n)),y,l,0,0,3); };
+// A line that leaves the middle when a note sounds. `path` says how far down it has got at each distance.
+const line=(t0,y,path,light,thick=2,reach=60)=>{ for(let d=0;d<reach;d++){ const p0=Math.round(t0+path(d)), p1=Math.round(t0+path(d+1)), n=Math.max(thick,Math.abs(p1-p0)+1), a=Math.min(p0,p1); for(let o=0;o<n;o++) both(d,a+o,y,light(d),o,n-1-o,2); } };
+let dyes, folds=1;
+const S={
+  altum(){ dyes=null; },
+  eurydice(){ // Blown glass: amber, sea green and rose over a dark wine ground. Two footsteps, and the third is missing.
+    dyes=['#000000','#fbe9d2','#ffb24a','#5fd7c4','#ff7a66','#8c3f7a','#a5586a','#f3d6a2','#d98a3a','#ffffff']; from=56*16; unit=1;
+    shade=p=>{ const k=Math.floor((p*unit+from)/64)%3; return linear(['#2b0f22','#36131f','#1d1630'][k]); };
+    const c=(p,lo,hi)=>Math.round(3+(hi-p)/(hi-lo)*40);
+    notes('Impact',n=>cord(n,.16)); notes('Ninth',n=>{for(const w of[0,1,2])float(c(n[2],40,70)+w,n,5,.75,.35)}); notes('Dark brass',n=>{for(const w of[0,1,2])float(c(n[2],40,70)+w,n,8,.9,.4)}); notes('Cello',n=>{for(const w of[0,1])float(44+w,n,6,.8,.4)});
+    notes('Slipstream',n=>{for(const w of[0,1])float(Math.round((76-n[2])*1.35)+w,n,3,.45+.5*n[3],.5,1)}); notes('High sweep',n=>float(Math.round((88-n[2])*.9)+22,n,7,.35+.5*n[3],.3)); notes('Rolling ladder',n=>float(30+Math.round((42-n[2])*.8),n,4,.35+.4*n[3],.3)); notes('Split clap',n=>{for(const w of[0,1,2])float(45+w,n,1,.8,.8,2)});
+    for(let b=56;b<80;b+=8) for(const s of [0,3]) line((b*16+s-from)/unit,2,d=>d,d=>.35+.65*Math.exp(-d/30),2); },
+  aubade(){ // An aubade ends the night: all the blue leaves the cloth from top to bottom.
+    dyes=['#000000','#fff6e6','#9db8ff','#7f86e8','#ffb199','#5168d8','#8fa0ea','#ffe0b0','#ffc27a','#ffffff']; from=96*16; unit=6;
+    const stops=['#0a1240','#132060','#2b3a86','#5a5fa0','#a07a98','#d99a88','#f0c098'].map(linear); shade=p=>{ const x=Math.max(0,Math.min(5.999,p/rows*6.2)), i=Math.floor(x), f=x-i; return stops[i].map((v,k)=>(v+(stops[i+1][k]-v)*f)*.62); };
+    const c=p=>Math.round((79-p)*1.15)+2;
+    notes('Pad',n=>{for(const w of[0,1,2,3])float(c(n[2])+w,n,6,.5,.25)}); notes('Choir',n=>{for(const w of[0,1])float(c(n[2])+w,n,2,.75,.4)}); notes('Reed',n=>{for(const w of[0,1])float(c(n[2])+w,n,8,1,.7)}); notes('Halo',n=>{for(const w of[0,1])float(c(n[2])+w+1,n,7,1,.8)});
+    notes('Voice',n=>line(at(n),4,d=>d*.55,d=>.95*Math.exp(-d/40)+.1,2)); for(let b=100;b<184;b+=4) for(let e=0;e<ENDS;e++) put(e,Math.round((b*16-from)/unit),6,.16,0,0,3); },
+  'potential-well'(){ // Each note of the tune draws the curve its energy came from.
+    dyes=['#000000','#eafff2','#4dffc3','#35c7ff','#c8ff5a','#1f6bff','#2f9c8a','#9fe8d2','#e9e36a','#ffffff']; from=16*16; unit=1; shade=p=>linear(Math.floor((p+from)/32)%2?'#04211f':'#061a2c');
+    notes('kick',n=>cord(n,.18)); notes('Horizon',n=>{for(const w of[0,1])float(Math.round((70-n[2])*2.2)+14+w,n,6,.55,.3)}); notes('riff',n=>float(Math.round((60-n[2])*.5)+34,n,5,.6+.4*n[3],.6,1)); notes('Prism',n=>{for(const w of[0,1])float(Math.round((85-n[2])*.6)+w,n,7,.8,.5,2)});
+    notes('tune',n=>line(at(n)+14,[2,3,4][Math.round(n[2])%3],d=>-d*d/(34+(84-n[2])*1.6)*1.0,d=>.95*Math.exp(-d/34)+.08,2,48)); },
+  umklapp(){ // At the edge of the crystal a wave is thrown back into it. So every line here turns round.
+    dyes=['#000000','#f4f1ea','#ff6a2b','#d9dde6','#ffb03a','#5a6478','#7d879c','#aeb8cc','#ff8a3c','#ffffff']; from=60*16; unit=1; shade=p=>linear(Math.floor((p+from)/64)%2?'#101318':'#171b22');
+    const fold=(d0,v,y,n0,l)=>{ let d=d0,s=v; for(let k=0;k<150;k++){ const p=Math.round(at(n0)+k), D=Math.max(0,Math.min(47,Math.round(d))); for(const o of[0,1]) both(D,p+o,y,l*Math.exp(-k/70)+.12,o,1-o,2); d+=s; if(d>=47||d<=0) s=-s; } };
+    notes('kick',n=>cord(n,.22)); notes('engine',n=>{for(const w of[0,1])float(40+w,n,5,.9,.5,1)}); notes('drums',n=>float(44+(n[2]>60?1:0),n,3,.6*n[3]+.2,.3,1)); notes('hats',n=>float(47,n,1,.5*n[3]+.2,.2,1)); notes('lattice',n=>{for(const w of[0,1,2])float(18+(74-n[2])/2+w,n,7,.9,.6,2)});
+    let last=-99; notes('bend',n=>{ if(n[0]-last>=8){ last=n[0]; fold(0,1,n[2]>58?2:4,n,.95); } }); },
+  palimpsest(){ // The old writing was scraped off, turned and written over. It still shows.
+    dyes=['#000000','#f2dfb6','#e2b878','#a98353','#c9553a','#6e4a2c','#8a6a44','#cdb28a','#d9a24e','#fff4da']; from=80*16; unit=1; shade=p=>linear(Math.floor((p+from)/128)%2?'#2a1d12':'#231a14');
+    notes('Air',n=>{ const k=Math.round(n[0]*7.3)%40; for(let j=0;j<3;j++) float((k+j*13)%48,[n[0],9+n[1]*20,0,0],5,.55,.3); }); notes('Veil',n=>{for(const w of[0,1])float(Math.round((95-n[2])*1.5)+w,n,3,.42,.3)});
+    for(let r=2;r<rows;r+=6){ let e=6, seed=r*37%101; while(e<ENDS-6){ seed=(seed*57+13)%101; const L=2+seed%6; for(let i=0;i<L;i++) for(const o of[0,1]) put(e+i,r+o,1,.62+.3*((seed+i*7)%10)/10,o,1-o,1); e+=L+1+(seed%3===0?2:1); } }
+    notes('Inner',n=>line(at(n),4,d=>d,d=>.9*Math.exp(-d/22)+.05,2)); },
+};
+if(!S[song]) throw Error(song); S[song]();
+let cloth;
+if(song==='altum'){ const all=weave(readNotes(await new Response((await fetch('../public/assets/altum.notes.gz')).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())); cloth=all; from=120*16; }
+else { const Y=dyes.map(linear); for(let p=0;p<PICKS;p++){ const g=shade(p); for(let k=0;k<3;k++) ground[p*4+k]=Math.round(255*Math.sqrt(Math.min(1,g[k]))); ground[p*4+3]=255; for(let e=0;e<ENDS;e++){ const i=(p*ENDS+e)*4, kind=cells[i+3]&7, l=cells[i+1]/255, c=kind===0?g:kind===3?g.map((x,k)=>x*.5+Y[6][k]*l*.5):Y[cells[i]].map(x=>x*l); for(let k=0;k<3;k++) average[i+k]=Math.round(255*Math.sqrt(Math.min(1,c[k]))); average[i+3]=255; } } cloth={cells,average,ground}; from=0; }
+const loom=new Loom(document.getElementById('c'),cloth); document.getElementById('c').style.cssText=`width:${W}px;height:${H}px`; loom.resize(W,H,2);
+if(dyes) for(const p of [loom.weaving,loom.spinning]){ loom.gl.useProgram(p.program); loom.gl.uniform3fv(p.at('yarn[0]'),new Float32Array(dyes.flatMap(linear))); }
+const per=W/wide; loom.draw({now:0,lamp:[-.45,-.5,.8],reach:[0,H],hangs:y=>({middle:W/2,width:per*ENDS,pick:from+y/per,light:1,folds:.8,gathered:0,page:y+(+q.get('fold')||0)})}); console.log('gl',loom.gl.getError());
+</script>

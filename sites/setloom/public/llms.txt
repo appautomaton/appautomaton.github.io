@@ -1,133 +1,56 @@
 # Setloom
 
-> Setloom is an open-source agentic music producer. You direct in plain language and judge by ear. A coding agent composes, renders, and revises the music as editable source.
+> Setloom is an open-source music studio for AI coding agents. A person says what they want to hear and judges the result by ear. The agent writes the score, performs it on synthesizers and sampled instruments, and changes it until the person is happy.
 
-Setloom moves music production out of the DAW and into source code that a coding agent writes and renders. You still need a terminal and a frontier model. You no longer need the piano roll, the plug-in chain or the mixing vocabulary. What stays with you is the judgement: hearing a pass and saying what is wrong with it.
-
-## What is Setloom?
-
-Setloom is an open-source harness that lets a coding agent, such as Codex or Claude Code running a frontier model, produce music under a person's direction. The person describes the music and judges each audition by ear. The agent writes each track as editable source (MIDI performances, instrument settings and a renderer), renders it, inspects the result, and revises it. Setloom is made by App Automaton.
-
-- Type: Open-source agentic music production harness
-- Maker: App Automaton
-- Version: 0.1.0
-- Licence: AGPL-3.0-only (code), CC BY-SA 4.0 (documentation)
-- Price: Free. Model usage is billed by your agent's provider.
-- Language: Python 3.11 or newer, managed with uv
-- Platform: macOS on Apple Silicon
-- Requires: A frontier model running in a coding agent
-- Output: Editable MIDI, instrument settings, renderers, and mastered WAV audio
+- Made by: App Automaton, https://appautomaton.com/
 - Source: https://github.com/appautomaton/setloom
+- Licence: AGPL-3.0-only for the code, CC BY-SA 4.0 for the documentation
+- Price: free. The company behind the agent charges for using it. Surge XT and SuperCollider are free too.
+- Needs: a Mac with Apple silicon, Python 3.11 or newer with uv, and a coding agent such as Claude Code or Codex
+- First commit: 6 June 2026
+- What you get: the song as source, which means MIDI, instrument settings and mixing code, and the finished recording
 
-## How does Setloom work?
+## What the agent can do with it
 
-Setloom splits music production into three roles: the person directs, the agent produces, and the harness supplies the studio tools.
+- `setloom separate` pulls a recording apart into as many as 53 tracks, called stems, on your own Mac.
+- `setloom transcribe` listens to one stem and writes its notes down as MIDI.
+- `setloom inspect` draws two recordings side by side: waveform, spectrum, stereo and rhythm.
+- `setloom voicebox` puts a spoken or sung recording on the song's melody.
+- `setloom audition` builds the Booth, a local page for checking a song part by part.
+- `npx @appautomaton/setloom page` turns a finished song into a Show, a web page whose picture moves with the song's notes.
+- The agent plays Surge XT, SuperCollider and sampled instruments without opening a window, and it can work in Ableton Live.
 
-- You (the listener and creative director): You give direction in plain language, for example the bass is too busy before the break, make the arp darker, and you accept or reject each audition.
-- The agent (the producer): The agent makes the musical choices within the brief, writes each track's source, renders an audition, inspects it, and revises rejected work. Measurements never override your verdict.
-- The harness (the studio): The harness provides audio inspection, transcription, stem separation, MIDI and mastering tools, and keeps every render reproducible. It composes nothing.
-
-Each pass goes once round the same six-step loop.
-
-1. Describe. You describe the music you want, in plain language.
-2. Edit the source. The agent edits the track's source: its MIDI, instruments and renderer.
-3. Render an audition. The agent renders the source to audio.
-4. Play and inspect. The agent plays the audition and inspects its waveform, spectrum and rhythm.
-5. Listen and note. You listen and say what is wrong, in plain words.
-6. Revise or keep. The agent revises the source and goes round again, or you keep the track.
-
-Measurements inform the agent. The verdict is always the person's.
-
-## What can Setloom do?
-
-Setloom gives a coding agent command-line tools and Python modules for every stage of music production. The agent uses them as each track needs. There is no fixed sequence.
-
-- Compose and arrange: Each track keeps its own MIDI performance, instruments and renderer. (Python, mido, SuperCollider)
-- Transcribe audio to MIDI: setloom transcribe recovers notes and pitch bends. (Basic Pitch, running natively on MLX in FP32)
-- Transcribe piano: setloom transcribe --engine kong recovers piano notes. (Kong piano transcription)
-- Separate stems: setloom separate writes every stem estimate as float WAV. (A 53-stem BS-RoFormer model, converted to run natively on MLX)
-- Inspect audio: setloom inspect plots waveform, spectrogram, spectrum, stereo and rhythm, with A/B comparison. (NumPy, SciPy)
-- Master for release: setloom.audio measures loudness and applies true-peak limiting. (FFmpeg, pyloudnorm)
-- Audition: setloom play plays a render on request, never automatically. (macOS audio)
-- Drive instruments: The agent plays SuperCollider, Ableton Live and Logic Pro and records the settings. (Ableton Live through an MCP bridge)
-
-## What music has been made with Setloom?
-
-Setloom has produced released tracks in electronic, remix and piano work. The published tracks are listed below; all are by App Automaton.
-
-- [Accretion (Setloom Mix)](https://soundcloud.com/appautomaton/accretion-setloom-mix) on SoundCloud
-- [Pulsus Noctis (Setloom Remix)](https://soundcloud.com/appautomaton/pulsus-noctis-setloom-remix) on SoundCloud
-- [STRIDULATION (Setloom Mix)](https://soundcloud.com/appautomaton/stridulation-setloom-mix) on SoundCloud
-- [Remissionem (Setloom Remix)](https://appautomaton.bandcamp.com/track/remissionem-setloom-remix) on Bandcamp
-- [Anti Gravitational Wave](https://appautomaton.bandcamp.com/track/anti-gravitational-wave) on Bandcamp
-
-## What do you need to run Setloom?
-
-Setloom needs a frontier model running in a coding agent. It is a harness for that agent, not a standalone app, and does not produce music without one.
-
-- A coding agent running a frontier model, such as Codex or Claude Code
-- A Mac with Apple Silicon
-- Python 3.11 or newer and uv
-
-## How do you install Setloom?
-
-Setloom installs into one repository-local uv environment in three commands.
+## Set it up
 
 ```
 git clone https://github.com/appautomaton/setloom.git
 cd setloom
-uv sync --group transcription
+uv sync --group anatomy --group transcription
 ```
 
-The coding agent reads the repository's AGENTS.md and chooses its tools. Full setup is in the README: https://github.com/appautomaton/setloom#tools
+Then open the folder in the agent and tell it what you'd like to hear.
 
-## How is Setloom different from AI music generators?
+## Songs made with Setloom
 
-Setloom produces editable source that a person revises pass by pass, while prompt-to-song generators such as Suno and Udio return finished audio from a text prompt.
+- [ALTUM](https://altum.setloom.pages.dev/): G minor, 124 BPM, 5:41. [Score](https://github.com/appautomaton/setloom/tree/main/music/altum)
+- [EURYDICE](https://eurydice.setloom.pages.dev/): F minor, 5:30. [Score](https://github.com/appautomaton/setloom/tree/main/music/eurydice)
+- [Aubade](https://aubade.setloom.pages.dev/): F sharp minor, 6:06
+- [Potential Well](https://github.com/appautomaton/setloom/tree/main/music/potential-well): G minor, 4:07
+- [Umklapp](https://umklapp.setloom.pages.dev/): 134 BPM, 6:19. [Score](https://github.com/appautomaton/setloom/tree/main/music/umklapp)
+- [Palimpsest](https://appautomaton.bandcamp.com/track/palimpsest): G minor, 5:06. [Score](https://github.com/appautomaton/setloom/tree/main/music/palimpsest)
 
-- Output: Setloom: Editable MIDI, instruments, renderer and mastered audio. Suno and Udio: A finished audio file.
-- Revision: Setloom: Specific changes to the source, from listening notes. Suno and Udio: A new generation from a new prompt.
-- Who decides: Setloom: The person, by ear, every pass. Suno and Udio: The model, per prompt.
-- Where it runs: Setloom: On your Mac, driven by your coding agent. Suno and Udio: On the vendor's servers.
-- Source: Setloom: Open source, AGPL-3.0. Suno and Udio: Closed.
+There is more on [Bandcamp](https://appautomaton.bandcamp.com/) and [YouTube](https://www.youtube.com/@setloom).
 
-## Frequently asked questions
+## Questions
 
-### Is Setloom free?
+### How is it different from Suno or Udio?
 
-Setloom is free and open source under AGPL-3.0-only. The frontier model that drives it is billed by its provider.
+They turn a prompt into a finished recording. Setloom gives you the song as source. Every note, instrument and volume is in a file, and changing one part leaves the others alone. It takes longer, because you listen to each version and say what to change.
 
-### Is Setloom a one-click music generator?
+### Does it run on Windows or Linux?
 
-Setloom is not a one-click generator. A person stays in the loop as the listener, and each pass turns their notes into specific changes to the track's source.
+Only in part. We develop it on Macs with Apple silicon, and you need one to take recordings apart or to write down their notes, because that runs on MLX. The npm package that makes Shows runs wherever Node 20 and FFmpeg do.
 
-### Do I need a DAW to use Setloom?
+### Who owns the music?
 
-Setloom does not require a DAW. The user never operates a DAW or plug-in. The agent can drive SuperCollider, Ableton Live or Logic Pro when a track calls for them.
-
-### Which coding agents work with Setloom?
-
-Setloom works with coding agents that read repository instructions, such as Codex and Claude Code. It needs a frontier model.
-
-### Does Setloom run on Windows or Linux?
-
-Setloom is developed for macOS on Apple Silicon. Its transcription and stem separation run on MLX, which requires Apple Silicon.
-
-### Can Setloom remix or rebuild an existing song?
-
-Setloom can transcribe and separate a recording, rebuild it as an editable performance, and reinterpret it. Using someone else's recording remains subject to its rights.
-
-### What kind of music can Setloom make?
-
-Setloom has no built-in genre. Released work includes electronic tracks, remixes and solo piano.
-
-### Who owns music made with Setloom?
-
-The person owns the music, subject to the samples, models and inputs they bring. Setloom's code is AGPL-3.0-only and its documentation is CC BY-SA 4.0.
-
-## Links
-
-- Source: https://github.com/appautomaton/setloom
-- Music: https://soundcloud.com/appautomaton
-- Bandcamp: https://appautomaton.bandcamp.com/
-- Page: https://appautomaton.com/setloom/
+We claim none of it. The samples, models and recordings you bring keep their own terms, and the law on music written by AI differs from country to country.
