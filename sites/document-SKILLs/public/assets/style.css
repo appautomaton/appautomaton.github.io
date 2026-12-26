@@ -1,9 +1,6 @@
-@font-face{font-family:Savate;src:url(fonts/savate.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:Contract;src:url(fonts/contract-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Contract;src:url(fonts/contract-700.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Contract;src:url(fonts/contract-italic.woff2) format("woff2");font-style:italic;font-display:swap;unicode-range:U+64-74}
-/* The headings of the Chinese edition. The file holds only their characters. */
-@font-face{font-family:Title;src:url(fonts/title-zh.woff2) format("woff2");font-weight:200 900;font-display:swap}
 
 /* One family of card, one sheet for each document. The dark sheets carry a warm white ink and the
    light ones a green that is almost black. Orange is always the agent: what it wrote, changed or filled in. */
@@ -18,6 +15,7 @@
   --checks:#f6efe1;--checks-light:#fdf9f0;--checks-deep:#ebe1ce;
   --shade:0 25 18;
   --contract:url(paper/contract.day.webp);--strip:url(paper/strip.day.webp);
+  --head:"Cabinet Grotesk",Switzer,system-ui,sans-serif;--text:Switzer,system-ui,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
   --out:cubic-bezier(.2,.8,.25,1);
 }
@@ -44,13 +42,14 @@
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:none;text-size-adjust:none;background:var(--word)}
-body{margin:0;font:380 1.125rem/1.5 Savate,system-ui,sans-serif}
+body{margin:0;font:400 1.09rem/1.52 var(--text);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 main{overflow-x:clip}
 h1,h2,h3,p,pre,table{margin:0}
 p{text-wrap:pretty}
-h1{font-size:clamp(3rem,1.7rem + 4.1vw,5.1rem);line-height:.95;font-weight:850;letter-spacing:-.025em;text-wrap:balance}
-h2{font-size:clamp(2.6rem,1.9rem + 2.8vw,4.25rem);line-height:.98;font-weight:850;letter-spacing:-.022em;text-wrap:balance}
-h3{font-size:1.5rem;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--head)}
+h1{font-size:clamp(3.2rem,1.8rem + 4.5vw,5.6rem);line-height:.95;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(2.7rem,2rem + 2.9vw,4.5rem);line-height:.98;font-weight:700;letter-spacing:-.032em;text-wrap:balance}
+h3{font-size:1.5rem;line-height:1.15;font-weight:700;letter-spacing:-.015em}
 a{color:inherit;text-decoration-thickness:.09em;text-underline-offset:.18em}
 a:hover{text-decoration-thickness:.16em}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:2px}
@@ -59,15 +58,14 @@ a:hover{text-decoration-thickness:.16em}
 .skip:focus{top:1rem}
 .words>p+p,.words h2+p,.aside p+p,.aside h2+p{margin-top:1.1rem}
 .words,.aside{max-width:31rem}
-.ask{font-weight:700}
+.ask{font-weight:600}
 .words .after{margin-top:1.6rem}
 
 /* The Chinese edition. Its characters fill their squares, so the lines need more room. */
-:lang(zh-Hans){--text:Savate,"PingFang SC","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
-body:lang(zh-Hans){font-family:var(--text);line-height:1.75}
-.note:lang(zh-Hans),.note:lang(zh-Hans) button{font-family:var(--text)}
-:is(h1,h2):lang(zh-Hans){font-family:Savate,Title,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;letter-spacing:0;line-height:1.14;word-break:keep-all}
-h1:lang(zh-Hans){font-size:clamp(2.7rem,1.5rem + 3.7vw,4.6rem)}
+:root:lang(zh-Hans){--text:Switzer,"PingFang SC","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;--head:"Cabinet Grotesk","PingFang SC","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+body:lang(zh-Hans){line-height:1.75}
+:is(h1,h2):lang(zh-Hans){font-weight:600;letter-spacing:-.01em;line-height:1.14;word-break:keep-all}
+h1:lang(zh-Hans){font-size:clamp(2.5rem,1.3rem + 2.8vw,3.75rem);text-wrap:wrap}
 h2:lang(zh-Hans){font-size:clamp(2.3rem,1.7rem + 2.4vw,3.7rem)}
 h3:lang(zh-Hans){letter-spacing:0;line-height:1.35}
 .lede:lang(zh-Hans),.columns:lang(zh-Hans){line-height:1.7}
@@ -97,10 +95,10 @@ h3:lang(zh-Hans){letter-spacing:0;line-height:1.35}
 .word{padding-top:1.35rem;padding-bottom:clamp(2rem,5vw,4.2rem);display:grid;column-gap:2rem;grid-template-columns:minmax(0,1fr) var(--contract-wide);grid-template-rows:auto auto 1fr}
 .word>header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.2rem 2rem;justify-content:space-between;align-items:baseline;position:relative;z-index:2}
 header a{text-decoration:none}
-.name{white-space:nowrap;font-weight:850;font-size:2rem;line-height:1;letter-spacing:-.026em}
+.name{white-space:nowrap;font:700 2.05rem/1 var(--head);letter-spacing:-.035em}
 .mark{height:1.9em;margin-right:.36em;vertical-align:-.56em;overflow:visible}
 nav{display:flex;gap:2.4rem}
-nav a{display:inline-flex;align-items:center;position:relative;min-height:2.75rem;margin:0 -.45rem;padding:0 .45rem;font-weight:450;white-space:nowrap}
+nav a{display:inline-flex;align-items:center;position:relative;min-height:2.75rem;margin:0 -.45rem;padding:0 .45rem;font-weight:500;white-space:nowrap}
 /* A fine line draws itself under a link and leaves on the other side. */
 nav a::before{content:"";position:absolute;inset:calc(50% + .72em) .45rem auto;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:100% 0;transition:transform .45s var(--out)}
 nav a:is(:hover,:focus-visible)::before{transform:none;transform-origin:0 0}
@@ -164,12 +162,12 @@ h1 del{opacity:.62;background-size:100% .08em}
 
 .note{
   position:absolute;left:calc(100% + .2cqi);top:-.4rem;width:max(11.5rem,22cqi);padding:.7rem .85rem .75rem;
-  font:400 .98rem/1.3 Savate,system-ui,sans-serif;color:var(--on-page);
+  font:400 .94rem/1.35 var(--text);color:var(--on-page);
   background:url(paper/fibre.webp) 0 0/384px,var(--page);background-blend-mode:soft-light;
   box-shadow:inset 4px 0 var(--edit),.1rem .15rem .2rem rgb(var(--shade)/.22),.6rem .8rem 1.3rem rgb(var(--shade)/.3);
 }
 .note p{margin-bottom:.55rem}
-.note button{appearance:none;border:0;min-height:2.75rem;padding:0 .8rem;font:750 .98rem Savate,system-ui,sans-serif;cursor:pointer;color:var(--page);background:var(--on-page)}
+.note button{appearance:none;border:0;min-height:2.75rem;padding:0 .8rem;font:600 .94rem var(--text);cursor:pointer;color:var(--page);background:var(--on-page)}
 .note button+button{margin-left:.4rem;color:var(--on-page);background:none;box-shadow:inset 0 0 0 2px currentColor}
 .note button[data-answer=open]{margin-left:0}
 .note button:hover{text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.2em}
@@ -214,11 +212,11 @@ h1 del{opacity:.62;background-size:100% .08em}
 .plan thead :is(th,td){border:0}
 .live .plan table{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .labels{position:absolute;inset:0;overflow:clip;pointer-events:none}
-.labels>*{position:absolute;left:0;top:0;transform-origin:0 0;display:grid;place-items:center;font-weight:800;line-height:1;white-space:nowrap;will-change:auto}
+.labels>*{position:absolute;left:0;top:0;transform-origin:0 0;display:grid;place-items:center;font-family:var(--head);font-weight:700;line-height:1;white-space:nowrap;will-change:auto}
 .labels .cell{width:148px;height:112px;font-size:40px;letter-spacing:-.02em}
 .labels .cell.wrong{color:var(--on-page);font-size:27px}
-.labels .axis{font-size:25px;font-weight:650;height:60px}
-.labels .axis small{font-size:19px;font-weight:450;margin-right:10px}
+.labels .axis{font-size:25px;font-weight:500;height:60px}
+.labels .axis small{font-size:19px;font-weight:400;margin-right:10px}
 .labels .axis span{display:flex;align-items:baseline}
 .labels .handle{pointer-events:auto;touch-action:none;cursor:ns-resize;color:var(--on-edit);user-select:none;-webkit-user-select:none}
 .labels .handle b{display:flex;align-items:center;gap:12px;font-size:46px}
@@ -232,13 +230,13 @@ h1 del{opacity:.62;background-size:100% .08em}
 .form{position:relative;max-width:50rem;container-type:inline-size;aspect-ratio:1344/1450;margin:-3rem -3rem -4rem max(-4vw,-3.3rem);overflow:clip;overflow-clip-margin:4rem}
 .form img:not(.tick){position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .form :is(.form-title,.label,.tick){position:absolute;z-index:2}
-.form-title{left:17.7%;top:13%;font-size:8.6cqi;line-height:1;font-weight:850;letter-spacing:-.025em}
+.form-title{left:17.7%;top:13%;font:700 9.2cqi/1 var(--head);letter-spacing:-.035em}
 .pdf .form{color:#12332a}
-.label{font-size:2.9cqi;font-weight:650;line-height:1}
+.label{font-size:2.8cqi;font-weight:500;line-height:1}
 .name-label{left:17.86%;top:34.2%}.adult-label{left:28.6%;top:54.6%}.state-label{left:17.86%;top:65.3%}
 /* The slips lie under the form and show through its windows. */
 .slip{position:absolute;height:7.6%;display:flex;align-items:center;overflow:hidden;color:var(--on-edit)}
-.slip b{flex:1;align-self:stretch;display:flex;align-items:center;padding-left:4.2cqi;font-size:4.3cqi;font-weight:750;white-space:nowrap;background:url(paper/fibre.webp) 0 0/384px,var(--edit);background-blend-mode:soft-light;transition:translate .5s var(--out)}
+.slip b{flex:1;align-self:stretch;display:flex;align-items:center;padding-left:4.2cqi;font-size:4.1cqi;font-weight:600;white-space:nowrap;background:url(paper/fibre.webp) 0 0/384px,var(--edit);background-blend-mode:soft-light;transition:translate .5s var(--out)}
 .name-slip{left:17.7%;top:38.2%;width:58.2%}.state-slip{left:17.7%;top:69.3%;width:26%}
 .form .empty b{translate:-103% 0}
 .tick{left:15.2%;top:44.6%;width:17%;height:auto;transition:translate .45s var(--out),opacity .2s,rotate .45s var(--out)}
@@ -247,7 +245,7 @@ h1 del{opacity:.62;background-size:100% .08em}
 
 .values{margin-top:1.5rem;padding:1.2rem 1.4rem 1.3rem;font:500 .95rem/1.7 var(--mono);color:var(--on-page);background:url(paper/fibre.webp) 0 0/384px,var(--page);background-blend-mode:soft-light;box-shadow:.1rem .15rem .2rem rgb(20 40 30/.2),.8rem 1rem 1.6rem rgb(20 40 30/.22)}
 [data-theme=night] :is(.values,.report){box-shadow:.1rem .15rem .2rem rgb(0 6 4/.4),.8rem 1rem 1.6rem rgb(0 6 4/.5)}
-.values .file{font:750 1rem Savate,system-ui,sans-serif;margin-bottom:.4rem}
+.values .file{font:600 1rem var(--text);margin-bottom:.4rem}
 .values .in{padding-left:1.6ch}
 .answer{white-space:nowrap}
 .answer :is(input,select){font:inherit;color:var(--on-edit);background-color:var(--edit);border:0;border-radius:0;padding:.28rem .4rem;margin:.2rem 0;min-height:2.3rem}
@@ -261,7 +259,7 @@ h1 del{opacity:.62;background-size:100% .08em}
 .fan img{position:absolute;inset:0;width:100%;height:100%}
 .slide{position:absolute;left:7.33%;top:41.5%;width:67.45%;height:43.1%;container-type:inline-size;color:#12332a}
 .box{position:absolute;border-radius:0}
-.box.title{left:6%;top:12%;width:50%;font-size:5.9cqi;line-height:1.02;font-weight:850;letter-spacing:-.02em}
+.box.title{left:6%;top:12%;width:50%;font:700 6.5cqi/1 var(--head);letter-spacing:-.03em}
 .box.text{left:6%;top:67%;width:46%;font-size:2.7cqi;line-height:1.35}
 .box.chart{right:4.6%;top:11%;width:38%;aspect-ratio:1}
 /* The handles of a selected object. */
@@ -278,12 +276,12 @@ h1 del{opacity:.62;background-size:100% .08em}
 .disc{fill:var(--page)}.slice{fill:var(--edit)}
 .edge{stroke:transparent;stroke-width:34;stroke-linecap:round;cursor:grab}
 .edge:active{cursor:grabbing}
-.chart text{font:800 17px Savate,system-ui,sans-serif;fill:var(--on-edit);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.chart text{font:700 18px var(--head);fill:var(--on-edit);text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .chart .other{fill:var(--on-page)}
 
 /* ---------------------------------------------------------------- the rest */
 
-.checks h2{max-width:17ch}
+.checks h2:lang(en){max-width:17ch}
 .columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 3.5rem;margin-top:3rem;font-size:1.25rem;line-height:1.45}
 .install{padding-top:0;padding-bottom:2rem;background-image:url(paper/fibre.webp),linear-gradient(var(--top),transparent 26rem),radial-gradient(120% 90% at 100% 100%,var(--c),transparent 66%);--top:#0b4638}
 [data-theme=night] .install{--top:#04201a}

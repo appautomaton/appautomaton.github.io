@@ -41,3 +41,22 @@ global project styles. Homepage guidance is in `sites/home/AGENTS.md`.
   `SEO`, `GEO`, and `GO` in commit messages and PR titles or descriptions.
 - Keep private plans and account-only observations in the parent App Automaton
   workspace, outside this public repository.
+
+## The look
+
+Every page has its own identity, and all of them meet one bar. The homepage,
+`latex-arxiv-SKILL` and `mlx-atomistic` set it. Put a new or changed page next to
+them before you publish it, and redo it when it looks weaker.
+
+- Headlines have one distinctive, well drawn typeface. Choose it by rendering
+  several candidates in the real page, for example from Fontshare. Avoid novelty
+  faces such as dots, pixels or reversed contrast. When the project already has a
+  typeface on its homepage poster, start from that one.
+- Everything people read is in a plain sans. Monospace is for code.
+- An English page shows only English. A visitor understands the headline without
+  knowing the project.
+- The content has a maximum width and stays in the middle. The ground fills the
+  window. Tall windows get no stretched gaps.
+- A WebGL picture has form, light and depth, and it shows what the project does.
+- Look at the page at 390, 1440 and 2560 pixels and at 1314 by 1289, by day and by
+  night, at rest and in motion.
