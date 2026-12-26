@@ -5,40 +5,36 @@
 Uncut Sans Regular and Medium by Kasper Nordkvist is self-hosted from
 https://github.com/kaspernordkvist/uncut_sans, revision
 `b3b42467781e3bd98c68f2d70eba325196e7d9c5`. Its SIL Open Font License is retained
-in `fonts/UncutSans-LICENSE.txt`. No Google Fonts request is used.
+in `fonts/UncutSans-LICENSE.txt`.
 
-The rounded-square outline and circular core adapt App Automaton's existing
-brand mark. Interface SVGs are authored in `scripts/interface.mjs`.
+The names on the six lead posters load from [Fontshare](https://www.fontshare.com/) under
+its [free font license](https://www.fontshare.com/licenses/itf-ffl). The font files are not
+stored here. No Google Fonts request is used.
 
-## Public model collection
+The rounded-square outline and circular core are App Automaton's own mark. Interface
+drawings are authored in `scripts/interface.mjs`.
 
-The `art/model-*.webp` images are our renders of public CC0 models from
-[Poly Haven](https://polyhaven.com/models). Model titles, individual artists,
-source pages, licenses, viewing angles, selected mesh objects, and image
-descriptions are recorded in `site/artwork.json`. The exact source files and
-SHA-256 checksums are recorded in `site/artwork-sources.json`.
+## Public models
 
-All source models are freely downloadable from their linked original pages.
-The public colophon provides a browsable gallery with artist credits.
-The lighting environment is [Studio Small 09](https://polyhaven.com/a/studio_small_09)
-by Sergej Majboroda, also CC0. These assets were selected for different
-silhouettes and materials, including optical instruments, paper, wood, shells,
-stone, bronze, and sound equipment.
+`posters/objects/*.bin.gz` are simplified meshes of public models from
+[Poly Haven](https://polyhaven.com/models), free for any use under
+[CC0](https://polyhaven.com/license). `site/artwork.json` records the title, the artists and
+the original page of each. `scripts/pack-objects.py` downloads and packs them. The media in
+`posters/media.js` are original. The colophon credits every model on the page.
 
-Source glTF files, binary buffers, textures, and intermediate PNGs live in the
-private brand workspace. They are not deployed or loaded in the browser.
-The page uses responsive 320, 480, and 720px WebP renders.
+## Lead posters
 
-## Original work
+The six modules in `posters/` are original. They draw from the projects themselves.
 
-The aperture, folio, wave, lens, knot, orbital instrument, and architectural
-scenes are original Blender work authored by `scripts/render-art.py`. Earlier
-SVG sculpture experiments remain in `scripts/sculptures.mjs`. Historical
-prototype assets retain their separate provenance under `src/plates/SOURCES.md`.
+- `atomistic`: a protein in water from an MLX Atomistic simulation, the same file as on that
+  project's page.
+- `setloom`: the notes of ALTUM, a song made with Setloom.
+- `mlx-speech`: syllables, loudness and pitch measured in the four-voice conversation on the MLX
+  Speech page by `mlx-speech.make.py`. The megaphone is [Megaphone 01](https://polyhaven.com/a/Megaphone_01) by Ethan
+  Simon-Law, CC0.
+- `delineate`: plants from Delineate's own drawing code, made by `delineate.make.ts`.
+- `latex-arxiv`: letters and positions from a review paper in the examples of latex-arxiv-SKILL,
+  packed by `latex-arxiv.make.py`.
+- `documents`: shapes cut and folded in code, without outside data.
 
-Floema (https://floema.com/en) informed the original spatial composition and
-editorial rhythm. None of its assets are redistributed.
-
-The share image combines the current artwork, original SVG brand mark, and
-licensed type. `scripts/social-preview.mjs` creates local export canvases that
-are excluded from publication.
+The share image is a picture of the wall.

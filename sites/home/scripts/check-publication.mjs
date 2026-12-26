@@ -1,87 +1,84 @@
 import assert from 'node:assert/strict'
-import {readFile,access} from 'node:fs/promises'
+import {access,readFile} from 'node:fs/promises'
 import {gzipSync} from 'node:zlib'
 import {catalog,ORIGIN,unitCount} from '../src/data/catalog.ts'
-import {servedFrom} from './catalog-policy.mjs'
-import {escapeHTML as e} from './interface.mjs'
 import {assignArtwork} from './artwork.mjs'
+import {servedFrom} from './catalog-policy.mjs'
 import {validateState} from './catalog-state.mjs'
-const html=await readFile('dist/index.html','utf8')
-const projects=catalog.flatMap(g=>g.items)
+import {escapeHTML as e} from './interface.mjs'
+
+const read=path=>readFile('dist/'+path,'utf8')
+const all=(text,pattern)=>[...text.matchAll(pattern)]
+const [html,colophon]=await Promise.all([read('index.html'),read('colophon.html')])
+const projects=catalog.flatMap(group=>group.items)
+
 assert.equal(ORIGIN,'https://appautomaton.com','Unexpected publication origin')
-assert.equal((html.match(/<article class="project"/g)||[]).length,unitCount,'The page omitted a catalog project')
-assert.equal((html.match(/<h1\b/g)||[]).length,1,'Expected one main heading')
+assert.equal(all(html,/<h1\b/g).length,1,'Expected one main heading')
 assert(html.includes('<meta name="robots" content="index, follow, max-image-preview:large">'),'Production must permit indexing and following')
 assert(html.includes('<link rel="canonical" href="https://appautomaton.com/">'),'Wrong homepage canonical')
 assert(!/fonts\.googleapis|fonts\.gstatic/.test(html),'Google Fonts are not allowed')
+assert(html.includes('href="https://appautomaton.renocrypt.com/"'),'Missing the related field guide')
+assert(colophon.includes('https://polyhaven.com/license'),'Missing model license provenance')
+
+// Every project has one poster on the wall and one entry in the catalog below it.
+const posters=all(html,/<article class="(?:lead|poster)[\s\S]*?<\/article>/g).map(match=>match[0])
+const entries=new Map(all(html,/<li id="project-([^"]+)">[\s\S]*?<\/li>/g).map(match=>[match[1],match[0]]))
+assert.equal(posters.length,unitCount,'The wall omitted a project')
+assert.equal(entries.size,unitCount,'The catalog omitted a project')
 for(const p of projects){
- assert(html.includes(`href="${e(p.source)}"`),`Missing source link: ${p.repo}`)
- if(p.site)assert(html.includes(`href="${e(p.site)}"`),`Missing project website: ${p.repo}`)
+ const entry=entries.get(e(p.repo)),link=`href="${e(p.site??p.source)}"`
+ assert(entry?.includes(link)&&entry.includes(`href="${e(p.source)}"`),`Missing a link in the catalog: ${p.repo}`)
+ assert(posters.some(poster=>poster.includes(link)&&poster.includes(`>${e(p.repo)}<`)),`Missing a poster: ${p.repo}`)
 }
-const articles=[...html.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(m=>m[0])
-for(const article of articles){
- assert(!/^<article[^>]*\bhidden(?:\s|=|>)/.test(article),'Project content must be visible before JavaScript')
- const destinations=[...article.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m=>m[1])
- assert.equal(destinations.length,new Set(destinations).size,'A project repeats links to the same destination')
- for(const anchor of article.matchAll(/<a\b([^>]*)>/gi)){
-  const rel=anchor[1].match(/\brel\s*=\s*(["'])(.*?)\1/i)?.[2]||''
-  assert(!/\b(nofollow|ugc|sponsored)\b/i.test(rel),'Project backlinks must follow normally')
- }
+for(const text of [...posters,...entries.values()]){
+ assert(!/^<\w+[^>]*\bhidden(?:\s|=|>)/.test(text),'Project content must be visible before JavaScript')
+ const links=all(text,/<a\b[^>]*href="([^"]+)"/g).map(match=>match[1])
+ assert.equal(links.length,new Set(links).size,'A project repeats links to the same destination')
+ assert(!/\brel\s*=\s*["'][^"']*\b(nofollow|ugc|sponsored)\b/i.test(text),'Project links must follow normally')
 }
+for(const [,label] of all(html,/<a\b[^>]*>([\s\S]*?)<\/a>/gi))assert(label.replace(/<svg\b[\s\S]*?<\/svg>/gi,'').replace(/<[^>]*>/g,'').trim(),'Every link needs text')
+
 const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
-const list=graph['@graph'].find(n=>n['@type']==='ItemList')
+const list=graph['@graph'].find(node=>node['@type']==='ItemList')
 assert.equal(list.numberOfItems,unitCount)
 assert.equal(list.itemListElement.length,unitCount)
-const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1])
-assert.equal(ids.length,new Set(ids).size,'Duplicate HTML or SVG IDs')
-for(const match of html.matchAll(/(?:href|src)="(assets\/[^"#?]+)"/g))await access('dist/'+match[1])
-for(const match of html.matchAll(/srcset="([^"]+)"/g))for(const candidate of match[1].split(','))await access('dist/'+candidate.trim().split(/\s+/)[0])
-for(const name of ['UncutSans-Regular.woff2','UncutSans-Medium.woff2','UncutSans-LICENSE.txt'])await access('dist/assets/fonts/'+name)
-const sitemap=await readFile('dist/sitemap.xml','utf8')
-const robots=await readFile('dist/robots.txt','utf8')
+for(const name of ['twitter:title','twitter:description','twitter:image','twitter:image:alt'])assert(html.includes(`name="${name}"`),'Missing social card field: '+name)
+const ids=all(html,/\bid="([^"]+)"/g).map(match=>match[1])
+assert.equal(ids.length,new Set(ids).size,'Duplicate HTML IDs')
+
+// Everything the page asks for from this host is there, and so are all the pictures.
+const folder=html.match(/data-posters="([^"]+)"/)[1]
+const wanted=[...html.matchAll(/(?:href|src)="(assets\/[^"#?]+)"/g)].map(match=>match[1])
+wanted.push('assets/fonts/UncutSans-Regular.woff2','assets/fonts/UncutSans-Medium.woff2','assets/fonts/UncutSans-LICENSE.txt',folder+'media.js')
+for(const [,lead] of all(html,/data-lead="([^"]+)"/g))wanted.push(`${folder}${lead}.js`,`${folder}${lead}.day.webp`,`${folder}${lead}.night.webp`)
+for(const [img] of all(html,/<img\b[^>]*>/g))assert(/\balt="[^"]{12,}"/.test(img),'A poster needs a description: '+img)
+for(const [,art] of all(html,/data-art="([^"]+)"/g))wanted.push(`${folder}objects/${JSON.parse(art.replaceAll('&quot;','"')).object}.bin.gz`)
+await Promise.all(wanted.map(path=>access('dist/'+path)))
+await assert.rejects(access(`dist/${folder}view.html`),'A tool for making posters must not be published')
+
+const [sitemap,robots]=await Promise.all([read('sitemap.xml'),read('robots.txt')])
 for(const url of [ORIGIN+'/',...projects.map(p=>p.site).filter(url=>servedFrom(ORIGIN,url)),ORIGIN+'/colophon.html'])assert(sitemap.includes(`<loc>${e(url)}</loc>`),`Sitemap omitted ${url}`)
 for(const url of [ORIGIN+'/sitemap.xml',...projects.map(p=>p.sitemap).filter(Boolean)])assert(robots.includes(`Sitemap: ${url}`),`robots.txt omitted ${url}`)
 assert(!/^Disallow:\s*\/$/m.test(robots),'Production blocks crawling')
-assert(html.includes('href="https://appautomaton.renocrypt.com/"'),'Missing the related field guide')
-for(const [file,budget] of [['app.js',8*1024],['style.css',10*1024]]){
+
+for(const [file,budget] of [['app.js',6*1024],['style.css',6*1024]]){
  const size=gzipSync(await readFile('site/assets/'+file)).length
  assert(size<=budget,`${file} exceeds its compressed delivery budget: ${size}/${budget}`)
  console.log(`${file}: ${size} bytes gzip, budget ${budget}`)
 }
-console.log(`verified ${unitCount} complete, followable project entries and production discovery files`)
+const share=html.match(/property="og:image" content="https:\/\/appautomaton\.com\/([^"]+)"/)[1]
+assert((await readFile('dist/'+share)).length<4e5,'The share image is too heavy')
+const touch=await readFile('dist/apple-touch-icon.png')
+assert.deepEqual([touch.readUInt32BE(16),touch.readUInt32BE(20)],[180,180],'Wrong size of the touch icon')
 
-for(const path of ['dist/social-preview.html','dist/icon-preview.html']) {
- const present=await access(path).then(()=>true,()=>false)
- assert(!present,'Local export canvas must not be published: '+path)
+const registry=validateState(JSON.parse(await read('catalog-state.json')))
+const saved=new Map(registry.entries.map(row=>[row.repoId,row]))
+const artwork=assignArtwork(projects,registry)
+assert.equal(new Set(projects.map(p=>p.repoId)).size,projects.length,'The catalog repeats a repository identity')
+for(const project of projects){
+ const entry=saved.get(project.repoId),{key,medium}=artwork.get(project.repo)
+ assert(entry&&entry.repo===project.repo,`Missing durable identity: ${project.repo}`)
+ assert.equal(entry.order,project.catalogOrder,'Snapshot and registry order differ')
+ assert.deepEqual([entry.artwork,entry.medium],[key,medium],`The saved artwork differs from the page: ${project.repo}`)
 }
-for(const [path,width,height] of [['dist/og.png',1200,630],['dist/apple-touch-icon.png',180,180]]) {
- const png=await readFile(path)
- assert.equal(png.readUInt32BE(16),width)
- assert.equal(png.readUInt32BE(20),height)
-}
-
-for(const anchor of html.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)) {
- const text=anchor[1].replace(/<svg\b[\s\S]*?<\/svg>/gi,'').replace(/<[^>]*>/g,'').trim()
- assert(text,'Every link needs descriptive HTML text, including image links')
-}
-for(const img of html.matchAll(/<img\b[^>]*>/gi))assert(/\balt="[^"]*"/.test(img[0]),'An image is missing its text alternative attribute')
-for(const name of ['twitter:title','twitter:description','twitter:image','twitter:image:alt'])assert(html.includes(`name="${name}"`),'Missing social card field: '+name)
-
-const registry=validateState(JSON.parse(await readFile('dist/catalog-state.json','utf8')));
-assert(registry.entries.length>=projects.length,'The published registry omitted project identities');
-const registryById=new Map(registry.entries.map(row=>[row.repoId,row]));
-const assignments=assignArtwork(catalog.flatMap(g=>g.items.map(p=>({...p,group:g.key}))),registry);
-for(const [index,project] of projects.entries()){
- const entry=registryById.get(project.repoId);
- assert(entry&&entry.repo===project.repo,`Missing durable identity: ${project.repo}`);
- assert.equal(entry.order,project.catalogOrder,'Snapshot and registry order differ');
- const artwork=assignments.get(project.repo);
- assert.equal(entry.artwork,artwork.key,'Snapshot and registry artwork differ');
- assert(articles[index].includes(`assets/objects/${artwork.file}.`),'Rendered artwork differs from the saved assignment');
-}
-assert.equal(new Set(projects.map(p=>p.repoId)).size,projects.length,'The catalog repeats a repository identity');
-for(const article of articles)assert(/<img[^>]*alt="[^"]+"/.test(article),'A catalog illustration needs a factual description');
-assert(html.includes('class="share-workshop"'),'Missing native sharing control');
-assert(!html.includes('<h3>No match.'),'Search status must not become a document heading');
-const colophon=await readFile('dist/colophon.html','utf8');
-assert(colophon.includes('https://polyhaven.com/license'),'Missing model license provenance');
+console.log(`verified ${unitCount} projects with their posters, links and discovery files`)

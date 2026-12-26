@@ -24,6 +24,8 @@ export type Project = {
   catalogOrder?: number
   repo: string
   description: string
+  /** The line under the name on the wall. */
+  line: string
   /** The project's own page on this domain. Absent when it publishes none. */
   site?: string
   /** The GitHub repository. Every project has one. */
@@ -63,6 +65,7 @@ function join(placement: Placement, letter: string, index: number): Project {
        where the catalog wants a sentence written for this page rather than
        for a search box. */
     description: placement.description ?? facts.description,
+    line: placement.line ?? (placement.description ?? facts.description).split(/(?<=[.!?])\s/)[0].replace(/\.$/, ''),
     site: facts.hasSite ? facts.homepage : undefined,
     source: `${GITHUB_ORG}/${placement.repo}`,
     chips: placement.chips ?? facts.topics.slice(0, 2),

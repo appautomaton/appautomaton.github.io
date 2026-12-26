@@ -10,7 +10,7 @@ export function validateState(state){
  for(const row of state.entries){
   if(!Number.isSafeInteger(row.repoId)||row.repoId<=0||ids.has(row.repoId))throw new Error('Invalid or duplicate repository ID in catalog state');
   if(!Number.isSafeInteger(row.order)||row.order<0||orders.has(row.order))throw new Error('Invalid or duplicate catalog order');
-  if(!/^[A-Za-z0-9_.-]+$/.test(row.repo)||!groupKeys.has(row.group)||!/^[a-z0-9-]+$/.test(row.artwork))throw new Error('Invalid catalog state entry');
+  if(!/^[A-Za-z0-9_.-]+$/.test(row.repo)||!groupKeys.has(row.group)||!/^[a-z0-9-]+$/.test(row.artwork)||!/^[a-z0-9-]*$/.test(row.medium??''))throw new Error('Invalid catalog state entry');
   ids.add(row.repoId);orders.add(row.order);
  }
  return state;
@@ -58,7 +58,11 @@ export function reconcileState(repos,selected,shelves,notShown,previous,legacyOr
  }
  const projects=selected.map(repo=>({repo:repo.name,repoId:repo.repoId,group:entries.get(repo.repoId).group,catalogOrder:entries.get(repo.repoId).order}));
  const assignments=assignArtwork(projects,previous);
- for(const project of projects)entries.get(project.repoId).artwork=assignments.get(project.repo).key;
+ for(const project of projects){
+  const {key,medium}=assignments.get(project.repo),entry=entries.get(project.repoId);
+  entry.artwork=key;
+  if(medium)entry.medium=medium;else delete entry.medium;
+ }
  const state=validateState({version:1,organization,entries:[...entries.values()].sort((a,b)=>a.order-b.order)});
  const facts=selected.map(repo=>{
   const row=entries.get(repo.repoId);
