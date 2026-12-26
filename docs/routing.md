@@ -47,11 +47,11 @@ runtime release, update its JSON-LD version, footer date, and sitemap `lastmod`
 together. The Docker site test checks that those fields stay in sync.
 
 MLX Atomistic's 263-file initial snapshot includes its generated technical
-documentation and Pagefind search assets. Its project repository retains the
-canonical documentation, docstrings, generator scripts, and Astro inputs;
-only its project Pages workflow is retired. A new validated build is submitted
-as a complete snapshot to the central module. See
-[the refresh guide](../sites/mlx-atomistic/README.md).
+documentation and Pagefind search assets. Its project repository keeps the guides
+and docstrings. The template and rendering scripts are in this repository. Later
+builds are prereleases here, and every deployment uses the one that
+`sites/mlx-atomistic/source.json` chooses. See
+[its guide](../sites/mlx-atomistic/README.md).
 
 ## Transfer another project
 

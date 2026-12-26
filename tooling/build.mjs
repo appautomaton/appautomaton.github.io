@@ -7,7 +7,7 @@ import {readJSON, validateRegistry, sourceOutput, copyModule, writeDiscovery, va
 
 export const workspaceRoot = resolve(fileURLToPath(new URL('..', import.meta.url)))
 
-async function promote(pairs, backupRoot) {
+export async function promote(pairs, backupRoot) {
   const saved = [], installed = []
   try {
     for (const [candidate, destination] of pairs) {
@@ -47,7 +47,7 @@ export async function buildWorkspace(root = workspaceRoot, registry) {
       for (const directory of [preview, production]) {
         const marker = join(directory, site.publicPath.slice(1), '.well-known')
         await mkdir(marker, {recursive: true})
-        await writeFile(join(marker, 'publisher.json'), JSON.stringify({repository: 'appautomaton/appautomaton.github.io', sourceRevision: revision.status === 0 ? revision.stdout.trim() : null, site: site.id, sourceDir: site.sourceDir}) + '\n')
+        await writeFile(join(marker, 'publisher.json'), JSON.stringify({repository: 'appautomaton/appautomaton.github.io', sourceRevision: revision.status === 0 ? revision.stdout.trim() : null, site: site.id, sourceDir: site.sourceDir, source: site.source}) + '\n')
       }
     }
     await writeDiscovery(preview, registry)

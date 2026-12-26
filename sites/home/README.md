@@ -48,7 +48,7 @@ publication until its disposition is reviewed. Access blocks, rate limits, and o
 known result and report a warning. A missing or incorrect canonical, an indexing prohibition, or an incorrect
 GitHub About URL fails the build. URLs come from the verified About field. The GitHub credential is sent only to the GitHub API.
 
-The daily publication must refresh the API successfully. An API failure in CI
+The scheduled publication must refresh the API successfully. An API failure in CI
 stops deployment, preserving the previous live site. Local work can use the
 committed snapshot. See [the discovery contract](docs/search-discovery.md).
 
@@ -87,7 +87,8 @@ contract](../../README.md#publication-boundary) when publishing. Run the root
 commands for a preview that includes the imported project sites.
 
 [Deploy to GitHub Pages](https://github.com/appautomaton/appautomaton.github.io/actions/workflows/deploy.yml)
-retains daily refresh at 05:17 UTC and manual dispatch. Pull requests build
+retains manual dispatch, and the MLX Atomistic refresh starts it at 05:17 UTC on
+odd days of the month. Pull requests build
 from known inputs; publication runs explicitly refresh catalog and sitemap data.
 
 Scheduled public workflows can be disabled after prolonged repository
