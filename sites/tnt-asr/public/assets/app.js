@@ -3,7 +3,7 @@
 // a function of one clock, so a frame costs two draw calls and a handful of numbers.
 const root = document.documentElement, $ = selector => document.querySelector(selector)
 const first = $('.first'), voice = $('.voice'), said = $('.said'), key = $('.key')
-const note = $('.note'), state = $('.state'), time = $('.time'), next = $('.next')
+const copyWords = $('[data-copy="#said"]'), note = $('.note'), state = $('.state'), time = $('.time'), next = $('.next')
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), dark = matchMedia('(prefers-color-scheme: dark)')
 const keep = name => { try { return localStorage.getItem(name) } catch { return null } }
 
@@ -190,6 +190,7 @@ function fit() {
 }
 
 let clock = 0, stop = NEVER, was = NEVER, running = false, phase = 'ready', press = {}
+let alone = false // the page pressed its own key
 function draw() {
   const {gl, ground, dots, plain, cloud, count} = glass
   gl.disable(gl.BLEND)
@@ -219,6 +220,7 @@ function bar() {
 }
 function tell() {
   const heard = words.filter(word => word.from < stop).length
+  copyWords.style.visibility = heard ? '' : 'hidden'
   note.textContent = !heard ? 'You stopped before the first word. Press Space again and wait a moment.'
     : heard < words.length ? 'You stopped early, so only the first part is here.'
     : 'TNT would have copied this for you by now. This demonstration copies nothing until you ask.'
@@ -227,6 +229,8 @@ function tell() {
 function start() {
   was = stop
   clock = 0; stop = NEVER; running = true
+  copyWords.style.visibility = ''
+  for (const {element} of words) element.classList.remove('unsaid')
   become('recording')
   // Without motion the result is there at once, and nothing needs to be drawn.
   if (!moves()) { stop = LAST; rest(); return }
@@ -238,15 +242,19 @@ function start() {
   wake()
 }
 function finish() { if (stop === NEVER) stop = Math.min(clock, LAST) }
+// A take that was stopped early leaves a shorter trace.
+function trace() {
+  const across = SPAN / columns()
+  voice.style.removeProperty('--trace')
+  if (stop < LAST) voice.style.setProperty('--trace', `"${marks().map((mark, n) => (n + .5) * across < stop ? mark : '\u2581').join('')}"`)
+}
 function rest() {
-  running = false
+  running = alone = false
   cancelAnimationFrame(request); request = 0
   if (stop === NEVER) stop = LAST
   first.classList.remove('playing')
   for (const {element, from} of words) element.classList.toggle('unsaid', from >= stop)
-  // A take that was stopped early leaves a shorter trace.
-  const across = SPAN / columns()
-  if (stop < LAST) voice.style.setProperty('--trace', `"${marks().map((mark, n) => (n + .5) * across < stop ? mark : '\u2581').join('')}"`)
+  trace()
   if (glass) glass.canvas.width = glass.canvas.height = 1
   become('ready')
 }
@@ -281,7 +289,7 @@ document.addEventListener('visibilitychange', wake)
 
 // The key works like the one in the app: a tap starts and the next tap stops, and a key that is held
 // records until it is let go. Enter and assistive tools arrive as a plain click.
-let since = 0, began = false, handled = 0, touched = false, alone = false
+let since = 0, began = false, handled = 0, touched = false
 function down(x) {
   touched = true
   key.classList.add('down')
@@ -302,10 +310,21 @@ function up() {
 key.addEventListener('pointerdown', event => { if (event.button === 0) { try { key.setPointerCapture(event.pointerId) } catch {} down(event.clientX - first.getBoundingClientRect().left) } })
 key.addEventListener('pointerup', up)
 // A thumb that lands on the key to scroll the page did not mean to press it.
-key.addEventListener('pointercancel', () => { key.classList.remove('down'); if (began && running && clock < .5) { stop = was; rest() } })
-key.addEventListener('keydown', event => { if (event.key === ' ') { event.preventDefault(); if (!event.repeat) down() } })
+key.addEventListener('pointercancel', () => { key.classList.remove('down'); if (began && running && clock < .5) { const none = was === NEVER; stop = was; rest(); if (none) note.textContent = DEMO } })
+key.addEventListener('keydown', event => {
+  if (event.key === ' ') { event.preventDefault(); if (!event.repeat) down() }
+  if (event.key === 'Enter' && event.repeat) event.preventDefault()
+})
 key.addEventListener('keyup', event => { if (event.key === ' ') { event.preventDefault(); up() } })
 key.addEventListener('blur', up)
+// The page says "Tap Space", so the space bar works while the first screen is in view and nothing else has the focus.
+const loose = event => event.key === ' ' && event.target === document.body && !(event.metaKey || event.ctrlKey || event.altKey || event.shiftKey)
+document.addEventListener('keydown', event => {
+  if (!loose(event) || scrollY > innerHeight * .25) return
+  event.preventDefault()
+  if (!event.repeat) down()
+})
+document.addEventListener('keyup', event => { if (loose(event)) up() })
 key.addEventListener('contextmenu', event => event.preventDefault())
 key.addEventListener('click', () => { if (performance.now() - handled > 500) { down(); key.classList.remove('down') } })
 
@@ -324,7 +343,7 @@ for (const button of document.querySelectorAll('[data-copy]')) {
 const toast = $('.toast')
 let toasting
 document.querySelectorAll('.transcript button').forEach((entry, n) => entry.addEventListener('click', async () => {
-  toast.textContent = await copy(entry.lastChild.data) ? `Copied #${n + 1} to clipboard.` : 'Clipboard not available.'
+  toast.textContent = await copy(entry.lastChild.textContent) ? `Copied #${n + 1} to clipboard.` : 'Clipboard not available.'
   clearTimeout(toasting)
   toasting = setTimeout(() => { toast.textContent = '' }, 3000)
 }))
@@ -335,20 +354,26 @@ function dress() {
   root.dataset.theme = night ? 'night' : 'day'
   root.dataset.motion = keep('aa-motion') === 'off' || calm.matches ? 'off' : 'on'
   bar()
-  if (running) moves() && glass ? fit() : rest()
+  if (running) moves() && glass ? again() : rest()
 }
+// A new size or colour empties the canvas, so it is drawn at once.
+function again() { fit(); draw() }
 dress()
+new ResizeObserver(() => { if (running && glass) again() }).observe(first)
 for (const query of [dark, calm]) query.addEventListener('change', dress)
 addEventListener('storage', dress)
 let width = innerWidth
-addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; if (running) fit(); else voice.style.removeProperty('--trace') } })
+addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; if (!running) trace() } })
 
-// The page presses its own key once, so that everybody sees what it does.
-const ready = document.fonts.load('100px "TNT Dots"', '先a').catch(() => {})
-ready.then(() => setTimeout(() => {
-  if (touched || !moves() || document.hidden || !seen || scrollY > innerHeight * .25) return
+// The page presses its own key once, so that everybody sees what it does. A tab that was opened in
+// the background waits until somebody looks at it.
+key.disabled = false
+function show() {
+  if (document.hidden) { document.addEventListener('visibilitychange', () => setTimeout(show, 1500), {once: true}); return }
+  if (touched || !moves() || !seen || scrollY > innerHeight * .25) return
   key.classList.add('down')
   alone = true
   start()
   setTimeout(() => key.classList.remove('down'), 160)
-}, 1500))
+}
+document.fonts.load('100px "TNT Dots"', '先a').catch(() => {}).then(() => setTimeout(show, 1500))

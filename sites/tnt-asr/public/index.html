@@ -68,7 +68,7 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
     <p>TNT is voice to text for the terminal on your Mac. Tap Space, talk, and tap Space again. The text is on your clipboard, and the audio never left your Mac.</p>
   </div>
   <div class="press">
-    <button class="key" type="button"><span class="cap"><span class="legend">space</span> <span class="cue"><span class="time" aria-hidden="true"></span><span class="state">ready</span> <span class="next">press to start</span></span></span></button>
+    <button class="key" type="button" disabled><span class="cap"><span class="legend">space</span> <span class="cue"><span class="time" aria-hidden="true"></span><span class="state">ready</span> <span class="next">press to start</span></span></span></button>
     <div class="after">
       <p class="note" role="status">This demonstration always says the same sentence. It never turns on your microphone.</p>
       <button class="copy" type="button" data-copy="#said">Copy the sentence</button>
@@ -107,9 +107,9 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
   <div class="tui" role="group" aria-label="TNT in a terminal, while recording">
     <p class="top"><span><b>TNT</b>  <i>R2T2</i></span><b class="rec">recording</b></p>
     <div class="transcript">
-      <button type="button"><span class="meta"><i>#1</i>  4.2s  14:32:01</span>把 int8 的 checkpoint 推上去，then update the README.</button>
-      <button type="button"><span class="meta"><i>#2</i>  2.8s  14:32:40</span>Why does the second run still read the old cache?</button>
-      <button type="button"><span class="meta"><i>#3</i>  3.6s  14:33:12</span>帮我看一下这个 error，I think the path is wrong.</button>
+      <button type="button"><span class="meta"><i>#1</i>  4.2s  14:32:01</span><span lang="zh-Hans">把 int8 的 checkpoint 推上去，then update the README.</span></button>
+      <button type="button"><span class="meta"><i>#2</i>  2.8s  14:32:40</span><span>Why does the second run still read the old cache?</span></button>
+      <button type="button"><span class="meta"><i>#3</i>  3.6s  14:33:12</span><span lang="zh-Hans">帮我看一下这个 error，I think the path is wrong.</span></button>
       <p><span lang="zh-Hans">先跑一遍</span> test,</p>
     </div>
     <div class="panel">
