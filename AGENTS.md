@@ -9,8 +9,8 @@ global project styles. Homepage guidance is in `sites/home/AGENTS.md`.
 - Every site is one of two kinds. Most are served as written: the browser opens
   the files in `public/`, and nothing builds them. The rest are built by GitHub,
   and nobody needs to build them locally. Prefer the first kind. A site that needs
-  packages installs them only in its own read-only workflow, so they cannot stop
-  the other sites from publishing.
+  packages installs them only in its own build job, which cannot write or publish,
+  so they cannot stop the other sites from publishing.
 - Read `registry/sites.json` before changing routes. It records public mounts,
   current publishers, sitemap leaves, and imported modules.
 - Publication ownership is explicit in `registry/sites.json`. `external` modules

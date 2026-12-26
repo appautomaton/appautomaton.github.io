@@ -48,8 +48,9 @@ together. The Docker site test checks that those fields stay in sync.
 
 MLX Atomistic's 263-file initial snapshot includes its generated technical
 documentation and Pagefind search assets. Its project repository keeps the guides
-and docstrings. The template and rendering scripts are in this repository, and a
-new build replaces the complete snapshot in a reviewed pull request. See
+and docstrings. The template and rendering scripts are in this repository. Later
+builds are prereleases here, and every deployment uses the one that
+`sites/mlx-atomistic/source.json` chooses. See
 [its guide](../sites/mlx-atomistic/README.md).
 
 ## Transfer another project

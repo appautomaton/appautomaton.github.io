@@ -36,8 +36,8 @@ No application runtime or model weights are included here.
 Use Node 24 or newer. No package installation is required.
 
 Fifteen sites are served as written. GitHub builds the homepage with Node alone,
-and builds [MLX Atomistic](sites/mlx-atomistic/README.md) in a separate read-only
-workflow because its documentation needs packages.
+and builds [MLX Atomistic](sites/mlx-atomistic/README.md) in a separate job
+because its documentation needs packages.
 
 ```sh
 npm run dev
@@ -96,7 +96,7 @@ sites/docker-for-apple-container/public/ Static HTML, styles, scripts, and asset
 sites/latex-arxiv-SKILL/public/ Static paper-review landing page and social-card helpers
 sites/markmaton/public/       Independent static HTML, styles, scripts, and assets
 sites/mlx-atomistic/site/    Astro template for the MLX Atomistic homepage and documentation
-sites/mlx-atomistic/public/  Published build of that template, with its search index
+sites/mlx-atomistic/public/  Build used until the first released one, with its search index
 sites/mlx-cv/public/         Independent static HTML, scripts, assets, and social-card helpers
 sites/mlx-h3/public/         Independent static HTML, styles, scripts, and assets
 sites/mlx-minimax-music3/public/ MiniMax Music 3 site, styles, and browser script
@@ -140,7 +140,8 @@ artifact available. Existing site removals or mount changes require review.
 ## Publication ownership
 
 Pull requests build the aggregate preview and attach it as `website-preview`.
-Main, scheduled, and manual runs refresh inputs, then upload the complete
+Main, scheduled, and manual runs refresh inputs and take the newest released build
+of MLX Atomistic, then upload the complete
 validated `dist-production/` artifact to Pages. All 17 registered modules are
 centrally owned. Each project's original public path is unchanged, and its
 former Pages configuration was retired after artifact and ordinary-route checks.
@@ -149,9 +150,10 @@ source while preserving application code, package release workflows, and
 technical documentation in their owning repositories.
 
 MLX Atomistic keeps its guides and docstrings in the project repository. Its
-template and rendering scripts live here, and its published files are a complete
-build of one project commit. Follow [its guide](sites/mlx-atomistic/README.md) to
-preview or replace that build.
+template and rendering scripts live here. Every other day GitHub takes the newest
+tested project commit, releases a build when the content changed, and deploys the
+whole website. [Its guide](sites/mlx-atomistic/README.md) explains how to refresh,
+preview, hold, or go back to a build.
 Edit other centrally published static site modules here.
 
 The site registry distinguishes `external`, `staged`, and `central` modules.

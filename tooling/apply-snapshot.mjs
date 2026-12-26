@@ -13,7 +13,8 @@ const redirectTarget = html => html.match(/<meta\s+http-equiv="refresh"\s+conten
 
 export async function applySnapshot(root, id, snapshot) {
   const build = join(snapshot, 'public')
-  const {repository, commit} = await readJSON(join(snapshot, 'source.json'))
+  const source = await readJSON(join(snapshot, 'source.json'))
+  const {repository, commit} = source
   const path = join(root, 'registry/sites.json')
   const registry = await readJSON(path)
   const site = registry.sites.find(site => site.id === id)
@@ -29,13 +30,17 @@ export async function applySnapshot(root, id, snapshot) {
   const local = route => join(build, routeFile(route).slice(site.publicPath.length))
   const maps = await Promise.all(site.sitemaps.map(async url => parseSitemap(await readFile(local(routeOf(url)), 'utf8'))))
   const pages = [...new Set(maps.flatMap(map => map.locations).map(url => routeOf(url)))].sort()
-  for (const route of site.pages.filter(route => !pages.includes(route))) {
+  // Every address that ever moved needs its redirect. The list travels with the snapshot,
+  // because the committed registry never sees pages that came and went between releases.
+  const known = new Set([...site.pages, ...(site.moved || []), ...(source.moved || [])])
+  const moved = [...known].filter(route => !pages.includes(route)).sort()
+  for (const route of moved) {
     const target = redirectTarget(await readFile(local(route), 'utf8').catch(() => ''))
     assert(target && pages.includes(routeOf(target, route)), `Removed page needs a redirect to a current page: ${route}`)
   }
 
-  const summary = {added: pages.filter(route => !site.pages.includes(route)), redirected: site.pages.filter(route => !pages.includes(route))}
-  Object.assign(site, {pages, source: {repository, commit}})
+  const summary = {added: pages.filter(route => !site.pages.includes(route)), redirected: moved}
+  Object.assign(site, {pages, moved, source: {repository, commit}})
   validateRegistry(registry)
 
   const scratch = join(root, '.build', randomUUID())
@@ -47,6 +52,7 @@ export async function applySnapshot(root, id, snapshot) {
   } finally {
     await rm(scratch, {recursive: true, force: true})
   }
+  await writeFile(join(snapshot, 'source.json'), JSON.stringify({...source, moved}, null, 2) + '\n')
   return {commit, ...summary}
 }
 

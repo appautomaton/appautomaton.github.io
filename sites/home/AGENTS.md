@@ -19,7 +19,7 @@ bare project directories.
   Refresh the checked-in checkpoint with `npm run sync`. Never sort published
   entries by API response order or silently reset the registry.
 - Keep production indexable and project links normally followable. Preserve
-  discovery checks, API pagination, daily/manual refresh, and failure behavior.
+  discovery checks, API pagination, scheduled/manual refresh, and failure behavior.
 - Use original or appropriately licensed artwork and licensed local fonts. No Google Fonts. Retain asset
   provenance. Historical fonts and plates under `src/` support the archived
   prototypes and are not part of the production asset pipeline.

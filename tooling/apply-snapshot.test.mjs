@@ -47,6 +47,8 @@ test('a build replaces the published files and records its routes and commit', a
   assert.deepEqual(home, homeBefore)
   assert.deepEqual(site.pages, ['/docs/', '/docs/guide/'])
   assert.deepEqual(site.source, {repository: 'appautomaton/docs', commit})
+  await rm(join(root, 'snapshot/public/plan'), {recursive: true})
+  await assert.rejects(apply(), /needs a redirect.*\/docs\/plan\//, 'a later build keeps the redirect')
 })
 
 test('a removed page without a working redirect leaves the published files alone', async t => {
@@ -57,6 +59,36 @@ test('a removed page without a working redirect leaves the published files alone
   await write('snapshot/public/plan/index.html', moved('https://elsewhere.example/docs/guide/'))
   await assert.rejects(apply(), /leaves the origin/)
   await unchanged()
+})
+
+test('a page that came and went between releases keeps its redirect on every fresh checkout', async t => {
+  const {root, write} = await fixture(t)
+  const committed = await readFile(join(root, 'registry/sites.json'), 'utf8')
+  const release = async (name, routes, redirects) => {
+    await write(`${name}/source.json`, JSON.stringify({repository: 'appautomaton/docs', commit}))
+    await write(`${name}/public/sitemap-0.xml`, mapXML(routes))
+    for (const route of routes) await write(name + '/public' + routeFile(route).slice('/docs'.length), 'page')
+    for (const [route, target] of Object.entries(redirects)) await write(name + '/public' + routeFile(route).slice('/docs'.length), moved(target))
+  }
+  // Each refresh starts from the committed registry and knows only the release before it.
+  const refresh = async (previous, next) => {
+    await write('registry/sites.json', committed)
+    if (previous) await applySnapshot(root, 'docs', join(root, previous))
+    return applySnapshot(root, 'docs', join(root, next))
+  }
+  const plan = {'/docs/plan/': '/docs/'}, guide = {'/docs/guide/': '/docs/'}
+  await release('first', ['/docs/', '/docs/guide/'], plan)
+  await refresh('', 'first')
+  await release('unannounced', ['/docs/'], plan)
+  await assert.rejects(refresh('first', 'unannounced'), /needs a redirect.*\/docs\/guide\//)
+  await release('second', ['/docs/'], {...plan, ...guide})
+  assert.deepEqual((await refresh('first', 'second')).redirected, ['/docs/guide/', '/docs/plan/'])
+  await release('third', ['/docs/', '/docs/new/'], {...plan, ...guide})
+  await refresh('second', 'third')
+  await release('forgetful', ['/docs/', '/docs/new/'], plan)
+  await assert.rejects(refresh('third', 'forgetful'), /needs a redirect.*\/docs\/guide\//)
+  await release('returned', ['/docs/', '/docs/guide/'], {...plan, '/docs/new/': '/docs/'})
+  assert.deepEqual((await refresh('third', 'returned')).redirected, ['/docs/new/', '/docs/plan/'])
 })
 
 test('a snapshot from another repository or without a full commit is refused', async t => {

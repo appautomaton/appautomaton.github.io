@@ -1,8 +1,11 @@
 name: Build MLX Atomistic
 
-# Renders the documentation from one commit of the public project, then checks
-# the whole website with it. This workflow only reads. It cannot publish, and the
-# deploy workflow does not depend on it or on the packages installed here.
+# preview  Renders the documentation from one commit of the public project and
+#          checks the whole website with it. It only reads.
+# refresh  Takes the newest tested project commit. When the rendered content or the
+#          template changed, it builds, releases and publishes the site.
+#
+# The schedule refreshes, and then deploys the whole website once in any case.
 
 on:
   pull_request:
@@ -12,57 +15,101 @@ on:
       - "!sites/mlx-atomistic/public/**"
       - tooling/apply-snapshot.mjs
       - tooling/build.mjs
+      - tooling/content-digest.mjs
+      - tooling/releases.mjs
+      - tooling/select-commit.mjs
       - tooling/sites.mjs
+  # The only scheduled deployment. It also brings new repositories, pages and
+  # descriptions into the catalog and the sitemap. It runs on odd days of the month,
+  # so the 1st follows the 31st, or 29 February, one day later.
+  schedule:
+    - cron: "17 5 */2 * *"
   workflow_dispatch:
     inputs:
+      mode:
+        description: Preview only reads. Refresh publishes, and runs only on main.
+        type: choice
+        options: [preview, refresh]
+        default: preview
       commit:
-        description: Full SHA on the project's main branch. Leave empty to use source.json.
+        description: Full SHA on the project's main branch. Leave empty to let the workflow choose.
         type: string
 
 permissions:
   contents: read
 
+# Refreshes wait for each other. A cancelled one could leave a release undeployed.
 concurrency:
-  group: mlx-atomistic-${{ github.ref }}
-  cancel-in-progress: true
+  group: mlx-atomistic-${{ (github.event_name == 'schedule' || inputs.mode == 'refresh') && 'refresh' || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  MODE: ${{ (github.event_name == 'schedule' || inputs.mode == 'refresh') && 'refresh' || 'preview' }}
 
 defaults:
   run:
     shell: bash
 
 jobs:
+  select:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      repository: ${{ steps.select.outputs.repository }}
+      commit: ${{ steps.select.outputs.commit }}
+      published: ${{ steps.select.outputs.published }}
+      content: ${{ steps.select.outputs.content }}
+      held: ${{ steps.select.outputs.held }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Refuse to publish from another branch
+        if: env.MODE == 'refresh' && github.ref != 'refs/heads/main'
+        run: echo "::error::A refresh publishes, so it runs only on main."; exit 1
+
+      # A rerun takes the current branch too, so an old template cannot come back.
+      - name: Check out this repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event_name != 'pull_request' && github.ref || '' }}
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Choose the project commit
+        id: select
+        env:
+          REQUESTED: ${{ inputs.commit }}
+        run: node tooling/select-commit.mjs mlx-atomistic | tee -a "$GITHUB_OUTPUT"
+
+      - name: Try the choice that a refresh would make
+        if: github.event_name == 'pull_request'
+        run: MODE=refresh node tooling/select-commit.mjs mlx-atomistic
+
   build:
+    needs: select
+    if: needs.select.outputs.commit != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
+      revision: ${{ steps.compare.outputs.revision }}
+      module: ${{ steps.compare.outputs.module }}
     steps:
       - name: Check out this repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.event_name != 'pull_request' && github.ref || '' }}
           persist-credentials: false
-
-      # GitHub also serves commits from forks under this repository's name, so a
-      # full SHA alone does not prove that the project merged it.
-      - name: Resolve the project commit
-        id: source
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REQUESTED: ${{ inputs.commit }}
-        run: |
-          repository=$(jq -r .repository sites/mlx-atomistic/source.json)
-          commit=${REQUESTED:-$(jq -r .commit sites/mlx-atomistic/source.json)}
-          [[ "$repository" =~ ^appautomaton/[A-Za-z0-9._-]+$ && "$commit" =~ ^[0-9a-f]{40}$ ]] \
-            || { echo "::error::source.json needs an appautomaton repository and a full commit SHA"; exit 1; }
-          status=$(gh api "repos/$repository/compare/main...$commit" --jq .status)
-          [[ "$status" == identical || "$status" == behind ]] \
-            || { echo "::error::$commit is not on the main branch of $repository"; exit 1; }
-          echo "repository=$repository" >> "$GITHUB_OUTPUT"
-          echo "commit=$commit" >> "$GITHUB_OUTPUT"
 
       - name: Check out the project
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: ${{ steps.source.outputs.repository }}
-          ref: ${{ steps.source.outputs.commit }}
+          repository: ${{ needs.select.outputs.repository }}
+          ref: ${{ needs.select.outputs.commit }}
           path: .build/project
           persist-credentials: false
 
@@ -94,7 +141,26 @@ jobs:
           uv run --locked --isolated --only-group docs python "$SCRIPTS/sync_site_docs.py" .
           uv run --locked --isolated --only-group docs python "$SCRIPTS/gen_api_docs.py" .
 
+      # The folder now holds the template, its locked packages and the rendered pages,
+      # which is everything the build reads. A project commit that changes none of
+      # them needs no packages and no build.
+      - name: Compare with the published build
+        id: compare
+        env:
+          PUBLISHED: ${{ needs.select.outputs.content }}
+        run: |
+          content=$(node tooling/content-digest.mjs sites/mlx-atomistic/site)
+          revision=$(git rev-parse HEAD)
+          module=$(git rev-parse HEAD:sites/mlx-atomistic)
+          changed=true
+          if [[ "$MODE" == refresh && "$content" == "$PUBLISHED" ]]; then
+            changed=false
+            echo "The documentation has not changed." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          printf '%s\n' "content=$content" "changed=$changed" "revision=$revision" "module=$module" >> "$GITHUB_OUTPUT"
+
       - name: Build the documentation
+        if: steps.compare.outputs.changed == 'true'
         working-directory: sites/mlx-atomistic/site
         env:
           ASTRO_TELEMETRY_DISABLED: "1"
@@ -103,21 +169,30 @@ jobs:
           npm run build
 
       - name: Check pages, links and search
+        if: steps.compare.outputs.changed == 'true'
         run: python3 sites/mlx-atomistic/scripts/check_site.py
 
+      # A refresh starts from the published build, so a page that it removes needs a
+      # redirect even when the committed files never had that page.
       - name: Assemble and check the whole website with this build
+        if: steps.compare.outputs.changed == 'true'
         env:
-          REPOSITORY: ${{ steps.source.outputs.repository }}
-          COMMIT: ${{ steps.source.outputs.commit }}
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ needs.select.outputs.repository }}
+          COMMIT: ${{ needs.select.outputs.commit }}
+          CONTENT: ${{ steps.compare.outputs.content }}
+          REVISION: ${{ steps.compare.outputs.revision }}
           SNAPSHOT: ${{ runner.temp }}/snapshot
         run: |
           mkdir "$SNAPSHOT"
           cp -R sites/mlx-atomistic/site/dist "$SNAPSHOT/public"
-          jq -n '{repository: env.REPOSITORY, commit: env.COMMIT}' > "$SNAPSHOT/source.json"
+          jq -n '{repository: env.REPOSITORY, commit: env.COMMIT, content: env.CONTENT, revision: env.REVISION}' > "$SNAPSHOT/source.json"
+          if [[ "$MODE" == refresh ]]; then node tooling/releases.mjs mlx-atomistic --apply; fi
           node tooling/apply-snapshot.mjs mlx-atomistic "$SNAPSHOT" | tee -a "$GITHUB_STEP_SUMMARY"
           npm run build
 
       - name: Save the preview of the whole website
+        if: env.MODE == 'preview'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mlx-atomistic-preview
@@ -126,10 +201,77 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Save the build for a reviewed update
+      - name: Hand the checked build to the release
+        if: env.MODE == 'refresh' && steps.compare.outputs.changed == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mlx-atomistic-snapshot
           path: ${{ runner.temp }}/snapshot
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7
+
+  # The only job that can write to this repository. It installs no packages and runs
+  # nothing from the project.
+  release:
+    needs: [select, build]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.mode == 'refresh') && needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+
+      - name: Get the checked build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: mlx-atomistic-snapshot
+          path: ${{ runner.temp }}/snapshot
+
+      # A prerelease is never the repository's latest release. Files are attached
+      # before it becomes public.
+      - name: Release the build
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISHED: ${{ needs.select.outputs.published }}
+          REPOSITORY: ${{ needs.select.outputs.repository }}
+          COMMIT: ${{ needs.select.outputs.commit }}
+          REVISION: ${{ needs.build.outputs.revision }}
+          MODULE: ${{ needs.build.outputs.module }}
+          TAG: mlx-atomistic-build-${{ github.run_number }}-${{ github.run_attempt }}
+        run: |
+          # Assigned first, because a failed command inside [[ ]] would not stop the job.
+          module=$(git rev-parse HEAD:sites/mlx-atomistic)
+          current=$(node tooling/releases.mjs mlx-atomistic)
+          [[ "$module" == "$MODULE" ]] \
+            || { echo "::error::The template or source.json changed since this build started. Refresh again."; exit 1; }
+          [[ "$current" == "$PUBLISHED" ]] \
+            || { echo "::error::Another build was released since this one started. Refresh again."; exit 1; }
+          tar -czf "$RUNNER_TEMP/snapshot.tar.gz" -C "$RUNNER_TEMP/snapshot" source.json public
+          gh release create "$TAG" "$RUNNER_TEMP/snapshot.tar.gz" --prerelease \
+            --title "MLX Atomistic website from ${COMMIT:0:7}" \
+            --notes "Website files for https://github.com/$REPOSITORY/commit/$COMMIT, built with $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$REVISION/sites/mlx-atomistic. This is not a software release."
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+  # A refresh by hand deploys only a build that it released. The schedule deploys even
+  # when the documentation failed, so the catalog and the other sites are not held up.
+  # The website then keeps its last build, and the failed job marks this run as failed.
+  publish:
+    needs: [select, build, release]
+    if: >-
+      ${{ !cancelled() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule'
+      || (inputs.mode == 'refresh' && needs.release.result == 'success' && needs.select.outputs.held == '')) }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      release: ${{ needs.release.outputs.tag }}
