@@ -1,3 +1,5 @@
+import {stamp} from './opening.js'
+
 const root = document.documentElement
 const $ = (query, from = document) => from.querySelector(query), $$ = (query, from = document) => [...from.querySelectorAll(query)]
 const zh = root.lang.startsWith('zh')
@@ -27,31 +29,23 @@ const name = $('#author'), lines = $$('[data-author]'), empty = lines[0].textCon
 function sign() {
   const text = name.value.trim()
   for (const line of lines) { line.textContent = text || empty; line.classList.toggle('signed', !!text) }
+  // A long name is written smaller, so all of it stays in sight.
+  name.style.fontSize = ''
+  if (name.scrollWidth > name.clientWidth) name.style.fontSize = `${Math.max(.45, name.clientWidth / name.scrollWidth * .98) * parseFloat(getComputedStyle(name).fontSize)}px`
 }
-name.addEventListener('input', sign); sign()
+name.addEventListener('input', sign); addEventListener('resize', sign); document.fonts.ready.then(sign); sign()
 $('.printed').addEventListener('click', () => name.focus())
 
 // ---------------------------------------------------------------- the paper
 
-const stage = $('.first'), image = $('.paper img'), canvas = $('.first canvas'), count = $('.count'), back = $('.back'), forth = $('.forth')
+const stage = $('.first'), image = $('.paper img'), canvas = $('.first > canvas'), count = $('.count'), back = $('.back'), forth = $('.forth')
 const pages = [1, 2, 3, 4, 5, 6, 7].map(n => new URL(`pages/${n}.webp`, import.meta.url).href)
 const paint = value => { const pen = document.createElement('canvas').getContext('2d'); pen.fillStyle = value; pen.fillRect(0, 0, 1, 1); return [...pen.getImageData(0, 0, 1, 1).data].slice(0, 3).map(v => v / 255) }
 const {printout} = await import('./sheets.js')
 const paper = printout({
   stage, image, canvas, pages, moves,
   colours: () => { const style = getComputedStyle(root); return {sheet: paint(style.getPropertyValue('--sheet')), shade: paint(style.getPropertyValue('--shade'))} },
-  // Every page shows the staple. The name turns over with its page.
-  stamp(pen, n, wide) {
-    pen.save(); pen.translate(wide * .054, wide * .044); pen.rotate(-.733); pen.shadowColor = 'rgb(0 0 0/.4)'; pen.shadowOffsetY = wide * .002; pen.shadowBlur = wide * .003
-    const steel = pen.createLinearGradient(0, -wide * .0027, 0, wide * .0027); steel.addColorStop(0, '#f5f6f7'); steel.addColorStop(.55, '#8f959c'); steel.addColorStop(1, '#4a4f56')
-    pen.fillStyle = steel; pen.fillRect(-wide * .02, -wide * .0027, wide * .04, wide * .0054); pen.restore()
-    if (n) return
-    const line = $('.printed'), box = line.getBoundingClientRect(), page = image.getBoundingClientRect(), k = wide / page.width, style = getComputedStyle(line)
-    pen.fillStyle = getComputedStyle(root).getPropertyValue('--mark'); pen.fillRect((box.left - page.left) * k, (box.top - page.top) * k, box.width * k, box.height * k)
-    pen.font = `${parseFloat(style.fontSize) * k}px ${style.fontFamily}`; pen.fillStyle = '#000'; pen.textAlign = 'center'; pen.textBaseline = 'alphabetic'
-    const letters = pen.measureText(line.textContent), middle = (box.top + box.bottom) / 2 - page.top + .01 * parseFloat(style.fontSize)
-    pen.fillText(line.textContent, wide / 2, middle * k + (letters.fontBoundingBoxAscent - letters.fontBoundingBoxDescent) / 2)
-  },
+  stamp(pen, n, wide) { if (!n) stamp(pen, wide) },
   turned(n, going) {
     stage.dataset.page = going ? 'turning' : n + 1
     if (going) return
@@ -65,42 +59,35 @@ back.addEventListener('click', () => paper.turn(-1)); forth.addEventListener('cl
 image.addEventListener('pointerenter', paper.ready, {once: true}); forth.addEventListener('pointerenter', paper.ready, {once: true}); forth.addEventListener('focus', paper.ready, {once: true})
 back.hidden = forth.hidden = false
 
-// ---------------------------------------------------------------- the box that has to be ticked
+// ---------------------------------------------------------------- the paper comes apart once it is seen
 
-const box = $('#gate'), gate = $('.gate')
-box.checked = false
-function check() { gate.classList.toggle('open', box.checked); $('.printout').textContent = $(box.checked ? '#yes' : '#no').content.textContent.trim() }
-box.addEventListener('change', check); check()
+new IntersectionObserver((entries, watch) => { for (const e of entries) if (e.isIntersecting) { watch.disconnect(); e.target.classList.add('apart') } }, {threshold: .35}).observe($('.layers'))
 
-// ---------------------------------------------------------------- threads from a citation to its source
+// ---------------------------------------------------------------- the sources and what connects them
 
-const real = $('.real'), web = $('.threads'), cites = $$('.excerpt a')
-const threads = cites.map(cite => {
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path'), source = document.getElementById(cite.hash.slice(1))
-  path.setAttribute('pathLength', 1); web.append(path)
-  const lit = on => { path.classList.toggle('lit', on); source.classList.toggle('lit', on); cite.classList.toggle('lit', on) }
-  for (const end of [cite, source]) { end.addEventListener('pointerenter', () => lit(true)); end.addEventListener('pointerleave', () => lit(false)); end.addEventListener('focus', () => lit(true)); end.addEventListener('blur', () => lit(false)) }
-  return {cite, source, path}
-})
-function tie() {
-  const all = real.getBoundingClientRect()
-  web.setAttribute('viewBox', `0 0 ${all.width} ${all.height}`)
-  for (const {cite, source, path} of threads) {
-    const a = cite.getBoundingClientRect(), b = source.getClientRects()[0]
-    const x = a.left + a.width / 2 - all.left, y = a.bottom - all.top + 2, u = b.left - all.left + Math.min(14, b.width / 2), v = b.top - all.top + 3, drop = (v - y) * .5
-    path.setAttribute('d', `M${x} ${y}C${x} ${y + drop} ${u} ${v - drop} ${u} ${v}`)
+const about = zh ? {
+  by: p => `${p.author} 等，${p.date.slice(0, 4)} 年`, ours: p => '这个 agent 写的，2025 年 12 月', cites: n => n ? `引用了其中 ${n} 篇` : '没有引用其中任何一篇', cited: n => n ? `被其中 ${n} 篇引用` : '没有被其中任何一篇引用', now: t => `现在叫 ${t}`,
+} : {
+  by: p => `${p.author} et al., ${p.date.slice(0, 4)}`, ours: p => 'Written by the agent, December 2025', cites: n => n ? `cites ${n} of these` : 'cites none of these', cited: n => n ? `cited by ${n}` : 'cited by none', now: t => `Now called ${t}`,
+}
+const clean = text => text.replace(/[&<>]/g, c => `&#${c.charCodeAt()};`)
+const words = (p, ours) => {
+  const by = ours ? about.ours(p) : about.by(p), links = [about.cites(p.cites.length), ...ours ? [] : [about.cited(p.cited.length)]]
+  return {
+    lines: [['b', clean(p.title) + '. '], ['i', clean(by)], ['span', links.map(l => `<u>${l}</u>`).join('')], ...p.now ? [['em', clean(about.now(p.now))]] : []],
+    aloud: [p.title, by, ...links, ...p.now ? [about.now(p.now)] : []].join('. '),
   }
 }
-// On a phone the list opens with a button, or when something in its hidden part gets the focus.
-const wall = $('.wall'), all = $('.all')
-wall.classList.add('short')
-const unfold = () => wall.classList.remove('short')
-all.addEventListener('click', () => { unfold(); $('a:nth-of-type(24)', wall).focus({preventScroll: true}) })
-wall.addEventListener('focusin', unfold)
-const aim = () => { if ($(':target')?.closest('.wall')) { unfold(); $(':target').scrollIntoView({block: 'center'}) } }
+const list = $('.titles'), sky = $('.space')
+const scene = new Promise(done => new IntersectionObserver((entries, watch) => { if (entries.some(e => e.isIntersecting)) { watch.disconnect(); import('./space.js').then(({space}) => done(space({stage: sky, tell: $$('.tell > *'), card: $('.card'), live: $('.real .unseen'), words, moves}))) } }, {rootMargin: '100%'}).observe(sky))
+// A link to a title shows that paper in the scene. The list below opens at it, and is all there is without WebGL.
+const aim = async () => {
+  const link = location.hash.length > 1 && document.getElementById(location.hash.slice(1))
+  if (!link || !link.closest('.titles')) return
+  list.open = true; sky.scrollIntoView({block: 'center'})
+  const drawn = await scene; drawn ? drawn.show(link.href.split('/abs/')[1]) : link.scrollIntoView({block: 'center'})
+}
 addEventListener('hashchange', aim); aim()
-new ResizeObserver(tie).observe(real); document.fonts.ready.then(tie)
-new IntersectionObserver((entries, watch) => { if (entries.some(e => e.isIntersecting)) { watch.disconnect(); web.classList.add('tied') } }, {rootMargin: '0px 0px -35%'}).observe($('.excerpt'))
 
 // ---------------------------------------------------------------- copying the commands
 

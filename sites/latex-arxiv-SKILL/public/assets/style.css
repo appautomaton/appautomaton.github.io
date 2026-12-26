@@ -1,4 +1,5 @@
-@font-face{font-family:"Tall Modern";src:url(fonts/tall-modern.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-moda.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-moda-italic.woff2) format("woff2");font-style:italic;font-display:swap}
 @font-face{font-family:Uncut;src:url(fonts/UncutSans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Uncut;src:url(fonts/UncutSans-Medium.woff2) format("woff2");font-weight:500 700;font-display:swap}
 /* The headlines of the Chinese edition. The file holds only their characters. */
@@ -6,14 +7,14 @@
 
 /* White paper, black print, ballpoint blue and one yellow highlighter. The highlighter marks
    what is still open or has changed, and nothing else on the page is yellow.
-   The tall letters are for headlines. What comes from a paper is set like the paper. Everything
-   else that people read is in a plain sans. */
+   Bodoni is for headlines and for the name of the author. What comes from a paper is set like the
+   paper. Everything else that people read is in a plain sans. */
 :root{
   color-scheme:light;
   --ground:#0a50e6;--ink:#fff;--sheet:#fff;--print:#0c0d10;--mark:#fff133;--on-mark:#0c0d10;--wall:#fff;--tint:#eef1f6;--line:#d3d9e2;--thread:#0a50e6;--shade:#03164a;--quiet:#5a616b;--bar:#0a50e6;
   --times:"Nimbus Roman","Times New Roman",Times,"Songti SC","Noto Serif CJK SC",serif;
-  --text:Uncut,system-ui,sans-serif;--head:"Tall Modern","CMU Serif",Georgia,serif;--code:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --edge:clamp(1.15rem,5vw,6rem);
+  --text:Uncut,system-ui,sans-serif;--head:"Bodoni Moda",Didot,"Bodoni MT",Georgia,serif;--code:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --edge:clamp(1.15rem,5vw,6rem);--fine:1.4px;
 }
 [data-theme=night]{color-scheme:dark;--ground:#08265f;--ink:#e9edf6;--sheet:#cdd0d4;--print:#dcdfe4;--mark:#f7e52e;--wall:#14161a;--tint:#23272e;--line:#383e47;--thread:#82afff;--shade:#01061f;--quiet:#9ba1a9;--bar:#08265f}
 @media (color-gamut:p3){
@@ -26,10 +27,10 @@ html{font-size:max(100%,.62rem + .44vw);-webkit-text-size-adjust:none;text-size-
 body{margin:0;font:400 1.1rem/1.5 var(--text);color:var(--ink);background:var(--ground)}
 h1,h2,h3,p,pre,ol,ul,dl,dd,figure{margin:0;padding:0}
 ol,ul{list-style:none}
-h1,h2{font:400 1em/1 var(--head);letter-spacing:-.022em;text-wrap:balance}
-h1{font-size:clamp(4rem,7.6vw,13rem);line-height:1.04}
-h2{font-size:clamp(3rem,1.6rem + 4.6vw,7rem);line-height:1.1}
-:is(.prompts,.gate,.before) h2{font-size:clamp(min(2.9rem,12.6vw),1rem + 3.85vw,6rem);line-height:1.16}
+/* The optical size is chosen by eye. The thin strokes should be as thin as they can be and still hold. */
+h1,h2{font:400 1em/1 var(--head);font-variation-settings:"opsz" 17;letter-spacing:-.04em;word-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(2.7rem,1.5rem + 4.3vw,7rem);line-height:1.06}
+:is(.prompts,.before) h2{font-size:clamp(min(2.9rem,12.6vw),1rem + 3.85vw,6rem)}
 h3{font:500 1.3rem/1.3 var(--text)}
 p{text-wrap:pretty}
 a{color:inherit;text-decoration-thickness:.07em;text-underline-offset:.2em}
@@ -42,58 +43,107 @@ button{font:inherit;color:inherit;cursor:pointer}
 .skip{position:absolute;left:1rem;top:-5rem;z-index:9;padding:.6rem 1rem;background:var(--mark);color:var(--on-mark)}
 .skip:focus{top:1rem}
 section{position:relative;padding:clamp(4.5rem,9vw,9rem) var(--edge)}
-section>p,.words p,.gate>div:not(.plan)>p{max-width:36rem}
-section>p,.gate>div:not(.plan)>p{font-size:1.2rem;line-height:1.5}
+section>p,.words p{max-width:36rem}
+section>p{font-size:1.2rem;line-height:1.5}
 h2+p{margin-top:1.5rem}
 p+p{margin-top:1rem}
 
 /* The Chinese edition. */
 body:lang(zh-Hans){font-family:Uncut,"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif;line-height:1.7}
-:is(h1,h2,.byline):lang(zh-Hans){font-family:"Tall Modern",Headlines,"FangSong","STFangsong","Songti SC",serif;letter-spacing:0;word-break:keep-all;overflow-wrap:anywhere}
-h1:lang(zh-Hans){font-size:clamp(3.6rem,6.7vw,11.5rem);line-height:1.16}
+:is(h1,h2,.byline):lang(zh-Hans){font-family:"Bodoni Moda",Headlines,"FangSong","STFangsong","Songti SC",serif;letter-spacing:0;word-break:keep-all;overflow-wrap:anywhere}
 h2:lang(zh-Hans){font-size:clamp(2.7rem,1.5rem + 4vw,6.2rem);line-height:1.2}
-:is(.prompts,.gate,.before) h2:lang(zh-Hans){font-size:clamp(2.5rem,1.1rem + 3.4vw,5.4rem);line-height:1.24}
-.lede:lang(zh-Hans),section>p:lang(zh-Hans),.gate>div:not(.plan)>p:lang(zh-Hans),.before>div:lang(zh-Hans){line-height:1.7}
+:is(.prompts,.before) h2:lang(zh-Hans){font-size:clamp(2.5rem,1.1rem + 3.4vw,5.4rem);line-height:1.24}
+.lede:lang(zh-Hans),section>p:lang(zh-Hans),.before>div:lang(zh-Hans){line-height:1.7}
 
 /* ---------------------------------------------------------------- the first screen */
 
-.first{display:grid;grid-template-columns:minmax(0,1fr) min(53vw,62rem);column-gap:clamp(1.5rem,4vw,5rem);padding-top:0;padding-bottom:clamp(3rem,6vw,6rem);overflow:clip}
+/* It is set like a title page: the title over the full width, the line for the author, and the
+   imprint at the foot. The line runs from the visitor's name to the author line on the paper, so
+   the height of --axis is the height of that line. cqw is a hundredth of the width of the page
+   without its margins. */
+.first{--wide:55.5;--axis:calc(var(--wide)*.2521*1cqw);--size:calc(100cqw/10.89);--over:calc(var(--air) + var(--size)*1.3);--air:clamp(.9rem,2.6vh,2.4rem);
+  container-type:inline-size;display:grid;grid-template-columns:minmax(0,40fr) minmax(0,55.5fr);column-gap:4.5%;padding-top:0;padding-bottom:clamp(3rem,6vw,6rem);overflow:clip;
+  background:radial-gradient(130% 62rem at 8% -6%,color-mix(in srgb,var(--ground),#fff 11%),transparent 62%),linear-gradient(transparent 30%,rgb(from var(--shade) r g b/.13)),var(--ground)}
 .first>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
-header{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 2rem;padding:1.4rem 0 1.6rem}
-header a{display:inline-block;padding:.5rem 0;text-decoration:none}
-header a:hover{text-decoration:underline}
+h1{grid-column:1/-1;padding-top:var(--air);height:var(--over);font-size:var(--size);line-height:1;font-variation-settings:"opsz" 28;letter-spacing:-.04em;word-spacing:-.03em;white-space:nowrap;margin-left:-.015em}
+/* A Chinese full stop leaves half of its square empty, so the line may be a little longer. */
+.first:lang(zh-Hans){--size:calc(100cqw/10.45)}
+h1 wbr{display:none}
+.words{align-self:start;display:flex;flex-direction:column;min-height:calc(100svh - var(--over) - 2.2rem)}
+.sign{position:relative;max-width:none!important;height:var(--axis);display:flex;flex-direction:column;justify-content:flex-end}
+.sign label{margin-bottom:.3rem;font-weight:500}
+/* The first letter leans out of its box, so the box starts a little further left. */
+.sign input{width:calc(100% + .1em);margin-left:-.1em;padding:.02em 0 .13em .1em;border:0;border-radius:0;outline:0;background:none;color:inherit;caret-color:var(--mark);font:italic 400 clamp(2.1rem,3.7cqw,5rem)/1.2 var(--head),"Kaiti SC",KaiTi,STKaiti,serif;font-synthesis-style:none;letter-spacing:-.012em;text-overflow:ellipsis}
+.sign input::placeholder{color:inherit;opacity:.8}
+.sign input:focus::placeholder{opacity:.45}
+.lede{margin-top:1.7rem;font-size:1.1rem;line-height:1.5;text-wrap:balance}
+.lede:lang(zh-Hans){text-wrap:wrap}
+
+/* The controls. The button is a slip of the same paper, and its corner rolls up. */
+@property --fold{syntax:"<length>";inherits:true;initial-value:11px}
+.turner{position:relative;z-index:2;display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1.5rem;margin-top:1.7rem;font-weight:500;white-space:nowrap}
+.turner button{position:relative;height:max(2.75rem,44px);padding:0;border:0;background:none}
+.turner button:disabled{cursor:default}
+.forth{isolation:isolate;padding:0 1.5rem 0 1.25rem!important;color:#0a47d2}
+.forth::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sheet);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--fold)),calc(100% - var(--fold)) 100%,0 100%)}
+.forth::after{content:"";position:absolute;right:0;bottom:0;width:var(--fold);height:var(--fold);border-top-left-radius:18%;background:linear-gradient(135deg,#fff,#eef4ff 18%,#b3c8f3 36%,#fff 45%,#86a3e0 51%,transparent 52%);filter:drop-shadow(-1px -1px 1.5px rgb(3 22 74/.45))}
+.forth:enabled:is(:hover,:focus-visible){--fold:19px}
+.forth:enabled:active{--fold:27px}
+.forth:focus-visible{outline-color:var(--ink)}
+[data-motion=on] .forth{transition:--fold .38s cubic-bezier(.2,1.1,.3,1)}
+.turner .back{width:44px;margin:0 -.95rem 0 -.8rem;display:grid;place-items:center}
+.back svg{width:1.55rem;fill:none;stroke:currentColor;stroke-width:1.4}
+[data-motion=on] .back svg{transition:translate .3s cubic-bezier(.2,.9,.2,1)}
+.back:enabled:hover svg{translate:-.25rem}
+.turner button:disabled{opacity:.45}
+.turner a{padding:.6rem 0}
+.count{font-variant-numeric:lining-nums tabular-nums}
+
+header{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;margin-top:auto;padding-top:2rem}
+.name{font:400 1.75rem/1.2 var(--head);font-variation-settings:"opsz" 11;letter-spacing:-.02em;text-decoration:none}
+header nav{display:flex;flex-wrap:wrap;gap:0 1.5rem}
+header nav a{padding:.35rem 0;text-decoration-color:transparent}
+:is(.name,header nav a):hover{text-decoration:underline;text-decoration-thickness:.07em;text-decoration-color:currentColor}
 /* Only readers of Chinese are offered it. */
 .js:not(.reads-chinese) header a[hreflang^=zh]{display:none}
-header nav{display:flex;flex-wrap:wrap;gap:0 1.7rem}
-.name{font-weight:500}
-.words{align-self:start;position:sticky;top:clamp(1rem,5vh,4rem);padding-top:clamp(0rem,3vh,3rem)}
-.lede{margin-top:1.9rem;font-size:1.2rem;line-height:1.5}
-.sign{margin-top:1.9rem}
-.sign label{display:block;font-weight:500;margin-bottom:.5rem}
-.sign input{display:block;width:100%;max-width:26rem;font:400 clamp(1.5rem,2.3vw,2.4rem)/1.2 var(--times);text-align:center;color:var(--on-mark);background:var(--mark);border:0;border-radius:0;padding:.42em .5em}
-.sign input::placeholder{color:inherit;opacity:1}
-.sign input:focus{outline:3px solid var(--ink);outline-offset:3px}
-.sign input:focus::placeholder{opacity:.45}
 
 .paper{position:relative;z-index:1;container-type:inline-size;align-self:start}
-.paper>div{position:relative;aspect-ratio:1224/1584;background:var(--sheet);box-shadow:1px 1px 0 color-mix(in srgb,var(--sheet),var(--shade) 16%),2px 3px 0 var(--sheet),3px 4px 0 color-mix(in srgb,var(--sheet),var(--shade) 20%),4px 6px 0 var(--sheet),5px 7px 0 color-mix(in srgb,var(--sheet),var(--shade) 22%),.5rem .8rem 1.2rem rgb(from var(--shade) r g b/.22),1.6rem 3rem 5rem rgb(from var(--shade) r g b/.3)}
+.paper>div{position:relative;aspect-ratio:1224/1584;background:var(--sheet)}
+/* The shadow is a layer of its own, so it can come with the paper. */
+.paper>div::before{content:"";position:absolute;inset:0;z-index:-1;box-shadow:1px 1px 0 color-mix(in srgb,var(--sheet),var(--shade) 16%),2px 3px 0 var(--sheet),3px 4px 0 color-mix(in srgb,var(--sheet),var(--shade) 20%),4px 6px 0 var(--sheet),5px 7px 0 color-mix(in srgb,var(--sheet),var(--shade) 22%),.3rem .6rem 1rem rgb(from var(--shade) r g b/.3),.6rem 2.2rem 3.4rem rgb(from var(--shade) r g b/.3),1.4rem 5rem 8rem rgb(from var(--shade) r g b/.34)}
 .paper img{display:block;width:100%;height:100%;mix-blend-mode:multiply;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;cursor:grab}
 .paper img:active{cursor:grabbing}
 [data-page="7"] .paper img{cursor:default}
 .printed{position:absolute;left:50%;top:18.55%;translate:-50% 0;padding:.12em .5em .1em;font:400 1.76cqw/1.15 var(--times);white-space:nowrap;color:#000;background:var(--mark);cursor:text}
 .first:not([data-page="1"]) .printed{visibility:hidden}
+/* One line, white on the ground and blue on the paper. The 80.18% are the width of the words. */
+.rule{--pen:#0a50e6;position:absolute;top:25.21cqw;left:-80.18%;right:50%;height:var(--fine);translate:0 -50%;pointer-events:none;background:linear-gradient(90deg,var(--ink) 61.59%,var(--pen) 0)}
+.first:not([data-page="1"]) .rule{--pen:transparent}
+.first:has(.sign input:focus) .rule{height:2.6px}
 .staple{position:absolute;left:3.4%;top:3.2%;width:4%;height:.42%;rotate:-42deg;background:linear-gradient(#f5f6f7,#8f959c 55%,#4a4f56);border-radius:1px;box-shadow:.08em .16em .2em rgb(from var(--shade) r g b/.5)}
-.turner{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1.2rem;margin-top:2.2rem!important}
-.turner button{min-height:2.9rem;padding:0 1.1rem;border:2px solid;background:none;font-weight:500}
-.turner button:hover:enabled{background:var(--ink);color:var(--ground);border-color:var(--ink)}
-.turner button:disabled{opacity:.35;cursor:default}
-.count{font-variant-numeric:lining-nums tabular-nums}
+/* When a page has been turned, the stapled corner is folded to the back with it. The paper ends at a
+   diagonal, where it bends away, and the shadow follows it. The numbers match `leaf` in sheets.js. */
+.folded .staple{visibility:hidden}
+.folded .paper img{clip-path:polygon(calc(15cqw + .7px) 0,100% 0,100% 100%,0 100%,0 calc(15cqw + .7px))}
+.folded .paper>div{background:linear-gradient(135deg,rgb(from var(--shade) r g b/0) 10.903cqw,rgb(from var(--shade) r g b/.02) 11.303cqw,rgb(from var(--shade) r g b/.065) 11.703cqw,rgb(from var(--shade) r g b/.11) 12.103cqw,rgb(from var(--shade) r g b/.13) 12.503cqw,rgb(from var(--shade) r g b/.11) 13.403cqw,rgb(from var(--shade) r g b/.065) 14.303cqw,rgb(from var(--shade) r g b/.02) 15.203cqw,rgb(from var(--shade) r g b/0) 16.103cqw),linear-gradient(135deg,transparent calc(10.607cqw - .5px),color-mix(in srgb,var(--sheet),#fff 50%) calc(10.607cqw + .3px),color-mix(in srgb,var(--sheet),#fff 25%) 11.303cqw,var(--sheet) 12.003cqw)}
+.folded .paper>div::before{background:linear-gradient(135deg,transparent 10.607cqw,var(--sheet) calc(10.607cqw + 1px));box-shadow:1px 1px 0 color-mix(in srgb,var(--sheet),var(--shade) 16%),2px 3px 0 var(--sheet),3px 4px 0 color-mix(in srgb,var(--sheet),var(--shade) 20%),4px 6px 0 var(--sheet),5px 7px 0 color-mix(in srgb,var(--sheet),var(--shade) 22%);filter:drop-shadow(.3rem .6rem .5rem rgb(from var(--shade) r g b/.28)) drop-shadow(.6rem 2.2rem 1.7rem rgb(from var(--shade) r g b/.25)) drop-shadow(1.4rem 5rem 4rem rgb(from var(--shade) r g b/.27))}
+
+/* The opening is drawn by opening.js. Until it starts, the window is as blank as the paper. If it
+   never starts, the cover goes by itself. */
+.first>.opening-view{z-index:5}
+.opening .first::after{content:"";position:absolute;inset:0;z-index:6;background:var(--sheet);animation:uncover .4s 1.5s both}
+[data-theme=night].opening .first::after{background:color-mix(in srgb,var(--sheet) 30%,#010308)}
+@keyframes uncover{to{opacity:0;visibility:hidden}}
+.landing .paper>div>*{visibility:hidden!important}
+.landing .paper>div{background:none}
+.landing .paper>div::before{opacity:0}
+.landing.landed .paper>div::before{opacity:1;transition:opacity .6s}
+.landing.landed .rule{visibility:visible!important}
+.landing:not(.ruled) .rule{clip-path:inset(0 100% 0 0)}
 
 /* ---------------------------------------------------------------- two prompts */
 
 .prompts{background:var(--wall);color:var(--print);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:3rem clamp(2rem,6vw,7rem);align-items:start}
-/* Here a p stands above the apostrophe. */
-.prompts h2:lang(en){line-height:1.3;margin-top:-.07em}
 .chat{max-width:44rem;display:grid;row-gap:2.2rem;font-size:1.2rem}
 .chat li{display:grid;justify-items:start;row-gap:.55rem;max-width:88%}
 .chat .you{justify-self:end;justify-items:end}
@@ -107,62 +157,121 @@ header nav{display:flex;flex-wrap:wrap;gap:0 1.7rem}
 .thumb img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
 .thumb i{display:block;height:2px;margin:.5rem 0 -.1rem .5rem;max-width:calc(100% - 1rem);background:#9aa1ab}
 
-/* ---------------------------------------------------------------- the gate */
+/* ---------------------------------------------------------------- the paper, taken apart */
 
-.gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:3rem clamp(2rem,6vw,7rem);align-items:start}
-.gate .ask{font-weight:500}
-.plan{background:var(--sheet);color:var(--on-mark);padding:clamp(1.3rem,2.2vw,2.2rem);font:400 clamp(.86rem,.98vw,1.05rem)/1.65 var(--code);box-shadow:.5rem .8rem 1.6rem rgb(from var(--shade) r g b/.3)}
-.plan p+p{margin-top:.7rem}
-.plan .path{color:#4b5158;overflow-wrap:anywhere}
-.plan label{display:block;cursor:pointer;background:var(--mark);padding:.35rem .5rem;margin:.5rem -.5rem}
-.plan input{appearance:none;font:inherit;margin:0;width:3ch;height:1.65em;vertical-align:top;color:inherit;cursor:pointer}
-.plan input::before{content:"[ ]"}.plan input:checked::before{content:"[x]"}
-.plan label:has(:focus-visible){outline:3px solid var(--on-mark);outline-offset:2px}
-.plan input:focus-visible{outline:0}
-.printout{border-top:1px solid #aab0b8;margin-top:1.1rem!important;padding-top:1rem;min-height:7.6em;overflow-wrap:anywhere}
-.jobs{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem clamp(1.5rem,4vw,4rem)}
-.jobs h3{padding-bottom:.7rem}
-.jobs li{display:flex;gap:1rem;align-items:baseline;padding:.6rem 0;border-top:1px solid color-mix(in srgb,currentColor,transparent 68%);line-height:1.35}
-.jobs code{flex:0 0 2.2em;opacity:.75}
-/* The list appears when the box is ticked. */
-.js .gate:not(.open) .jobs{display:none}
-@keyframes written{from{opacity:0}}
-[data-motion=on] .open .jobs li{animation:written .05s calc(var(--n)*55ms) backwards}
+.made{background:var(--wall);color:var(--print);padding-top:clamp(1rem,3vw,3rem);overflow:clip}
+.made .layers{margin-top:clamp(2.5rem,4vw,4rem)}
+
+/* The exploded drawing. --pen stays ballpoint blue at night, because the sheets stay light.
+   --u keeps the labels at their size when the drawing gets smaller. --w does it for the lines, by less,
+   so the detail stays open. */
+.layers{--pen:#0a50e6;--rule:color-mix(in srgb,var(--pen),var(--thread));--on:var(--on-mark);--u:1;--w:1;max-width:min(100rem,max(1340px,155vh));margin-inline:auto}
+@media (color-gamut:p3){.layers{--pen:color(display-p3 .1 .32 .9)}}
+.layers svg{overflow:visible;user-select:none;-webkit-user-select:none}
+.layers>svg{display:block;width:100%;height:auto;aspect-ratio:var(--wide)}
+.layers .l-tall{display:none}
+
+/* Three weights: outline, detail, hairline. */
+.layers path{fill:none;stroke:var(--pen);stroke-width:calc(.6px*var(--w));stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+.layers .l-face{fill:var(--sheet);stroke-width:calc(1.25px*var(--w))}
+.layers .l-edge{fill:var(--sheet);stroke-width:calc(.5px*var(--w))}
+.layers .l-line{stroke-width:calc(.8px*var(--w))}
+.layers .l-hair{stroke-width:calc(.45px*var(--w))}
+.layers .l-shade{fill:color-mix(in srgb,var(--sheet),var(--shade) 8%);stroke:none}
+.layers .l-mark{fill:var(--mark);stroke:none}
+.layers :is(.l-block,.l-ink){stroke:var(--on);stroke-width:calc(.65px*var(--w))}
+.layers .l-block{fill:color-mix(in srgb,var(--sheet),var(--pen) 7%)}
+.layers .l-clip{stroke:var(--on);stroke-width:calc(1.6px*var(--w))}
+.layers .l-bar{stroke-width:2.6px;stroke-linecap:butt}
+.layers .l-thread{stroke-width:calc(.55px*var(--w))}
+.layers .l-dot{stroke-width:4.4px}
+.layers .l-hole{stroke:var(--sheet);stroke-width:3px}
+.layers :is(.l-frame,.l-axis){stroke-dasharray:calc(4px*var(--w)) calc(3px*var(--w));stroke-linecap:butt}
+.layers :is(.l-axis,.l-leader){stroke:var(--rule)}
+
+.layers text{fill:var(--on);pointer-events:none}
+.layers .l-times{font-family:var(--times)}
+.layers .l-helv{font-family:Helvetica,Arial,sans-serif}
+.layers .l-mono{font-family:var(--code)}
+.layers .l-b{font-weight:700}
+.layers .l-i{font-style:italic}
+.layers .l-label{fill:var(--quiet);font-family:inherit;font-size:calc(17px*var(--u));pointer-events:all}
+.layers .l-wide .l-label{transform:translateY(calc((var(--u) - 1)*13px))}
+
+/* The closed stack opens once. Without a script, or without motion, it is open. */
+.js[data-motion=on] .layers .l-sheet{transition:transform 1.05s cubic-bezier(.45,0,.1,1) calc(var(--late)*.08s),translate .25s ease-out}
+.js[data-motion=on] .layers :is(.l-axis,.l-leader,.l-label){transition:opacity .4s .75s,fill .2s}
+.js[data-motion=on] .layers:not(.apart) .l-sheet{transform:translate(var(--x),var(--y))}
+.js[data-motion=on] .layers:not(.apart) :is(.l-axis,.l-leader,.l-label){opacity:0}
+
+.layers .l-layer .l-hit{stroke:none;pointer-events:all}
+@media (hover:hover){.layers .l-layer:hover .l-sheet{translate:0 -.6rem}.layers .l-layer:hover .l-label{fill:var(--print)}}
+
+@media (max-width:85rem){.layers{--u:1.2;--w:1.08}}
+@media (max-width:70rem){.layers{--u:1.46;--w:1.2}}
+@media (max-width:57.5rem){.layers{--u:1.76;--w:1.3}}
+@media (max-width:48rem){
+  .layers{--u:1;--w:1;max-width:27rem}
+  .layers>svg{aspect-ratio:var(--tall)}
+  .layers .l-wide{display:none}
+  .layers .l-tall{display:inline}
+  .layers .l-face{stroke-width:1px}
+  .layers .l-thread{stroke-width:.4px}
+  .layers .l-dot{stroke-width:2.7px}.layers .l-hole{stroke-width:1.7px}.layers .l-bar{stroke-width:2px}
+  .layers :is(.l-block,.l-ink,.l-line){stroke-width:.5px}.layers .l-hair{stroke-width:.35px}
+  .layers .l-label{paint-order:stroke;stroke:var(--wall);stroke-width:7px;stroke-linejoin:round}
+}
+@media (max-width:22.5rem){.layers{--u:1.12}.layers .l-tall .l-label{transform:translateY(-3px)}}
 
 /* ---------------------------------------------------------------- the references */
 
-.real{background:var(--wall);color:var(--print);isolation:isolate}
-.excerpt{margin-top:clamp(3rem,6vw,6rem);max-width:none!important;font:400 clamp(1.5rem,.8rem + 2.5vw,3.5rem)/1.32 var(--times);letter-spacing:-.008em}
-.excerpt a{text-decoration:none;color:var(--thread);padding:.02em .06em;white-space:nowrap}
-.excerpt a.lit{background:var(--thread);color:var(--wall)}
-.real>p>mark{white-space:nowrap}
-.from{margin-top:1.2rem!important;color:var(--quiet)}
-.wall{margin-top:clamp(5rem,11vw,11rem);max-width:none!important;font:400 clamp(1.08rem,.84rem + .6vw,1.6rem)/1.6 var(--times);text-align:justify;hyphens:auto;text-wrap:wrap}
-.wall a{text-decoration:none}
-.wall a:hover{text-decoration:underline}
-.wall a[id]:not(#r22){text-decoration:underline;text-decoration-color:var(--thread);text-decoration-thickness:.12em}
-.wall a.lit{background:var(--thread);color:var(--wall)}
-.wall mark,.words mark,.key mark{background:var(--mark);color:var(--on-mark);padding:.06em .18em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.wall i{color:var(--quiet)}
-.wall span::before{content:" "}
-.all{display:none;margin-top:1rem;min-height:2.9rem;padding:0 1.1rem;border:2px solid;background:none;font-weight:500}
-.threads{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}
-.threads path{fill:none;stroke:var(--thread);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1}
-.threads.tied path{stroke-dashoffset:0}
-.threads path.lit{stroke-width:4}
-[data-motion=on] .threads.tied path{transition:stroke-dashoffset 1.3s cubic-bezier(.4,0,.1,1)}
-[data-motion=on] .threads path:nth-child(2){transition-delay:.12s}[data-motion=on] .threads path:nth-child(3){transition-delay:.24s}[data-motion=on] .threads path:nth-child(4){transition-delay:.36s}[data-motion=on] .threads path:nth-child(5){transition-delay:.48s}
-
-/* ---------------------------------------------------------------- the second paper */
-
-.second{overflow:clip;padding-bottom:clamp(3rem,6vw,6rem)}
-.fan{display:flex;margin:clamp(3rem,6vw,6rem) calc(-1*var(--edge)) 0;padding:1rem var(--edge) 4rem;justify-content:space-between}
-.fan li{flex:0 0 min(22vw,24rem);margin-right:calc(-1*(min(22vw,24rem) - (100vw - 2*var(--edge) - min(22vw,24rem))/10));rotate:calc((var(--n) - 5)*.9deg);translate:0 calc((var(--n) - 5)*(var(--n) - 5)*.16rem);transform-origin:50% 120%}
-.fan li:last-child{margin-right:0}
-.fan a{display:block;background:var(--sheet);box-shadow:-.4rem .3rem 1rem rgb(from var(--shade) r g b/.2),-1rem 1.6rem 2.6rem rgb(from var(--shade) r g b/.18)}
-.fan img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
-[data-motion=on] .fan a{transition:translate .35s cubic-bezier(.2,.9,.2,1)}
-.fan a:is(:hover,:focus-visible){translate:0 -2.2rem}
+/* The sources on their spiral. The scene lies behind the words and fills the section. */
+.real{--space-ground:var(--ground);--space-deep:#043bb4;--space-sheet:var(--sheet);--space-shade:#a5cdf5;--space-print:#0c0d10;--space-mark:var(--mark);--space-thread:#8fd8ff;display:grid;padding:0;background:var(--ground);color:var(--ink);isolation:isolate;overflow:clip}
+[data-theme=night] .real{--space-deep:#020b26;--space-shade:#3f5a80;--space-thread:#4fa6ff}
+.space{grid-area:1/1;position:relative;height:clamp(40rem,100svh,82rem);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.space.held{cursor:grabbing}
+.space:focus-visible{outline-offset:-6px}
+.space canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+/* The still picture is only for browsers that can’t draw the scene. */
+html:not(.js) .space,.space.still{cursor:default;background:url(space.day.webp) 78% 50%/cover;mask:linear-gradient(#0000,#000 9% 91%,#0000)}
+[data-theme=night]:not(.js) .space,[data-theme=night] .space.still{background-image:url(space.night.webp)}
+.tell{grid-area:1/1;z-index:1;display:flex;flex-direction:column;justify-content:space-between;gap:2rem;padding:clamp(3.5rem,7vw,7rem) var(--edge) clamp(2.5rem,4.5vw,4.5rem);pointer-events:none}
+.tell>*{width:fit-content}
+.tell h2{max-width:min(9.4em,60vw)}
+.tell h2:lang(zh-Hans){max-width:5.2em}
+.tell div{max-width:33rem;font-size:1.12rem;line-height:1.5}
+.tell p+p{margin-top:.8rem}
+.real>.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tell mark{background:var(--mark);color:var(--on-mark);padding:.06em .18em;white-space:nowrap}
+.card{position:absolute;left:0;top:0;width:max-content;max-width:min(25rem,calc(100% - 1.5rem));padding:.5rem .8rem .55rem;background:var(--ink);color:var(--space-print);font-size:.92rem;line-height:1.4;text-decoration:none;pointer-events:none}
+[data-theme=night] .card{background:var(--sheet)}
+.card b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.card i{display:block;font-style:normal;font-weight:500}
+.card span{display:flex;flex-wrap:wrap;gap:0 1rem;font-variant-numeric:lining-nums tabular-nums}
+/* The two kinds of thread, as they look in the scene. */
+.card u{text-decoration:none;white-space:nowrap}
+.card u::before{content:"";display:inline-block;width:1.7rem;margin-right:.45rem;vertical-align:.28em;border-top:.14em solid #0a50e6}
+.card u+u::before{border-top-style:dotted}
+.card em{display:block;margin:.35rem -.3rem 0;padding:.1rem .3rem;font-style:normal;background:var(--mark)}
+.titles{grid-row:2;padding:1.4rem var(--edge) clamp(2.5rem,5vw,5rem)}
+.titles summary{width:fit-content;font-weight:500;cursor:pointer;padding-block:.5rem}
+.titles ol{columns:22rem auto;column-gap:clamp(2rem,4vw,4rem);margin-top:1.4rem;font:400 1.05rem/1.35 var(--times)}
+.titles li{break-inside:avoid;padding-block:.32rem}
+.titles a{text-decoration:none}
+.titles a:hover{text-decoration:underline}
+.titles a:target{background:var(--ink);color:var(--ground)}
+.titles mark{background:var(--mark);color:var(--on-mark);padding:.06em .18em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.titles i{opacity:.8}
+@media (max-width:900px),(max-aspect-ratio:1/1){
+  .real{grid-template-rows:auto}
+  .tell{grid-row:1;padding-block:4rem 0;justify-content:flex-start}
+  .tell h2:lang(en){max-width:none}
+  .tell div{font-size:1.15rem}
+  .space{grid-row:2;height:min(138vw,88svh)}
+  .titles{grid-row:3}
+}
+@media (forced-colors:active){.card{border:1px solid}}
+@media print{.space{display:none}}
 
 /* ---------------------------------------------------------------- before it is signed */
 
@@ -170,11 +279,10 @@ header nav{display:flex;flex-wrap:wrap;gap:0 1.7rem}
 .before>div{font-size:1.15rem;line-height:1.5;align-self:end}
 .before>div p{max-width:33rem}
 .before>div p:first-child{font-size:1.55rem;line-height:1.4}
-.wall a:target{background:var(--thread);color:var(--wall)}
 
 /* ---------------------------------------------------------------- yours */
 
-.yours{background:var(--wall);color:var(--print);padding-bottom:2rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3.2rem clamp(2rem,6vw,7rem)}
+.yours{overflow:clip;background:var(--wall);color:var(--print);padding-bottom:2rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3.2rem clamp(2rem,6vw,7rem)}
 .yours h2{grid-column:1/-1}
 .yours h2+div{margin-top:0}
 .yours pre{margin-top:1.3rem;padding:1.2rem 1.4rem;background:var(--tint);border-radius:.9rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.98rem;line-height:1.7}
@@ -184,10 +292,15 @@ header nav{display:flex;flex-wrap:wrap;gap:0 1.7rem}
 .files dt{font:400 .98rem/1.5 var(--code)}
 .files dd{margin-top:.15rem;color:var(--quiet)}
 .yours p{max-width:34rem}
-.byline{grid-column:1/-1;margin-top:clamp(2rem,6vw,6rem);font:400 clamp(3.2rem,1rem + 8.6vw,12rem)/1.16 var(--head);letter-spacing:-.025em;max-width:none!important;overflow-wrap:anywhere}
-.byline:lang(zh-Hans){line-height:1.3}
-.byline span{display:inline-block;max-width:100%;font:400 .74em/1.2 var(--times);letter-spacing:-.02em;background:var(--mark);color:#000;padding:.1em .3em .12em}
-footer{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.3rem 2.4rem;justify-content:space-between;border-top:1px solid var(--line);padding-top:1.2rem;margin-top:1rem;font-size:.98rem;color:var(--quiet)}
+/* The headline of the first screen once more. This time the name is written with the pen. */
+.byline{grid-column:1/-1;margin-top:clamp(2.5rem,7vw,8rem);border-bottom:var(--fine) solid var(--thread);font:400 calc((100vw - 2*var(--edge))/8.5)/1.1 var(--head);font-variation-settings:"opsz" 28;letter-spacing:-.04em;word-spacing:-.03em;max-width:none!important}
+.byline:lang(zh-Hans){font-size:calc((100vw - 2*var(--edge))/9.05);line-height:1.2}
+.line{position:relative;display:block;width:fit-content;max-width:100%}
+.byline [data-author]{display:inline-block;max-width:100%;padding:.12em .04em .1em 0;font:italic 400 .6em/1.2 var(--head),"Kaiti SC",KaiTi,STKaiti,serif;font-synthesis-style:none;letter-spacing:-.015em;word-spacing:0;color:var(--thread);overflow-wrap:anywhere}
+/* The pen waits at the end of the name, and moves along when the name grows. */
+.pen{position:absolute;left:calc(100% + .04em);bottom:.085em;width:max(22rem,min(39vw,44rem));height:auto;transform-origin:.4% 58%;rotate:-11deg;filter:drop-shadow(.5rem 1.1rem .7rem rgb(from var(--shade) r g b/.28));pointer-events:none}
+[data-theme=night] .pen{filter:brightness(.86) drop-shadow(.5rem 1.1rem .7rem rgb(0 0 0/.6))}
+footer{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.3rem 2.4rem;justify-content:space-between;margin-top:-1.4rem;font-size:.98rem;color:var(--quiet)}
 footer p{margin:0;max-width:44rem}
 
 /* The poster on the homepage grows into the first screen. */
@@ -197,39 +310,40 @@ footer p{margin:0;max-width:44rem}
 ::view-transition-old(poster){object-position:50% 50%}
 .arriving .first{view-transition-name:poster}
 
-/* On a low window the words shrink with it, so the buttons stay on the first screen. */
-@media (min-width:60.01rem) and (max-height:64rem){
-  .first header{padding:clamp(.5rem,1.6vh,1.4rem) 0 clamp(.6rem,1.8vh,1.6rem)}
-  .words{padding-top:clamp(0rem,(100vh - 44rem)*.2,3rem)}
-  h1,h1:lang(zh-Hans){font-size:clamp(3rem,min(7.4vw,12vh),13rem)}
-  .lede{margin-top:clamp(.8rem,2vh,1.9rem);font-size:clamp(1rem,2.1vh,1.2rem)}
-  .sign{margin-top:clamp(.8rem,2vh,1.9rem)}
-  .sign input{font-size:clamp(1.4rem,min(2.3vw,3.6vh),2.4rem)}
-  .turner{margin-top:clamp(.8rem,2.2vh,2.2rem)!important}
-}
+/* The thin strokes of a very large headline can be thinner. */
+@media (min-width:112rem){h1,.byline{font-variation-settings:"opsz" 36}}
+@media (min-width:60.01rem) and (max-width:75rem){.turner{gap:.4rem .9rem;font-size:.95rem}.forth{padding:0 1.3rem 0 .95rem!important}}
 @media (max-width:60rem){
-  .first{grid-template-columns:minmax(0,1fr)}
-  /* The buttons go below the paper. */
+  /* Here the paper comes right after the name, so the visitor sees it arrive there. */
+  .first{grid-template-columns:minmax(0,1fr);padding-top:1.1rem;padding-bottom:2.4rem}
   .words{display:contents}
-  .words h1{padding-top:.5rem}
-  .paper{margin-top:2.6rem;order:1}
+  h1{padding:0;height:auto;font-size:calc(100cqw/6.9);line-height:.98;white-space:normal}
+  h1:lang(zh-Hans){font-size:calc(100cqw/6.3);line-height:1.1}
+  h1 wbr{display:inline}
+  .sign{height:auto;margin-top:1.6rem;border-bottom:var(--fine) solid}
+  .rule{display:none}
+  .paper{order:1;margin-top:1.8rem}
   .turner{order:2}
-  .prompts,.gate,.before,.yours{grid-template-columns:minmax(0,1fr)}
-  .jobs{grid-template-columns:minmax(0,1fr)}
-  .fan{padding-bottom:2.5rem}
-  .fan li{flex-basis:34vw;margin-right:calc(-1*(34vw - (100vw - 2*var(--edge) - 34vw)/10))}
-  .wall{text-align:left}
+  .lede{order:3}
+  header{order:4;padding-top:1.4rem}
+  .prompts,.before,.yours{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:40rem){
-  header nav{gap:0 1.05rem}
-  /* The list is long on a phone, so its end waits behind a button. */
-  .wall.short{max-height:66rem;overflow:clip;mask:linear-gradient(#000 calc(100% - 6rem),transparent)}
-  .wall.short+.all{display:block}
+  h1{font-size:calc(100cqw/4.6);font-variation-settings:"opsz" 20}
+  h1:lang(zh-Hans){font-size:calc(100cqw/4.7)}
+  .sign input{font-size:min(2.3rem,100cqw/9.7)}
+  .turner{gap:.3rem .72rem;font-size:.92rem}
+  .forth{padding:0 1.3rem 0 .95rem!important}
+  .byline{font-size:calc((100vw - 2*var(--edge))/5);line-height:1.04;font-variation-settings:"opsz" 20}
+  .byline:lang(zh-Hans){font-size:calc((100vw - 2*var(--edge))/5.1)}
+  .byline [data-author]{font-size:.52em}
+
   .paper{margin-inline:calc(-1*var(--edge) + .6rem)}
-  .sign input{max-width:none}
+  .pen{left:3%;bottom:auto;top:calc(100% + 1.1rem);width:min(21rem,82vw);rotate:-6deg}
+  footer{margin-top:3.6rem}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 [data-motion=off] *,[data-motion=off] ::before,[data-motion=off] ::after{animation:none!important;transition:none!important}
-html:not(.js) :is(.sign,.ask){display:none}
-@media (forced-colors:active){.paper>div,.fan a{forced-color-adjust:none;background:#fff}.printed,.sign input,.plan label{border:1px solid}.threads path{stroke:CanvasText}}
-@media print{.first>canvas,.turner,.threads{display:none}}
+html:not(.js) :is(.sign,.rule){display:none}
+@media (forced-colors:active){.paper>div{forced-color-adjust:none;background:#fff}.printed,.sign input{border:1px solid}}
+@media print{.first>canvas,.turner{display:none}}

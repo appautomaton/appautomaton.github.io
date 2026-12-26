@@ -75,10 +75,10 @@ const SIDE = SHEET[0] - EDGE.right
 const depths = [.06, ...Array(4).fill(CELL[1]), .06]
 
 const editions = {
-  day: {ground: '#1f45dc', frame: '#2a52ee', strip: '#2f59f5', edit: '#ff6414', page: '#f8f5f0',
-    lamp: [-5.4, 5, 5.6], aim: [2, 1.4, .2], radius: .5, key: [1.42, 1.36, 1.2], zenith: [.25, .25, .38], horizon: [.2, .19, .3], pool: [3.6, 15], spread: .42},
-  night: {ground: '#07443f', frame: '#0a5b54', strip: '#0a5b54', edit: '#ffb21a', page: '#ffe2c6',
-    lamp: [-3.6, 3.6, 4.2], aim: [2, 1.3, .2], radius: .36, key: [2, 1.45, .95], zenith: [.08, .08, .19], horizon: [.12, .07, .17], pool: [2.2, 7.4], spread: .62},
+  day: {ground: '#213253', frame: '#2b416a', strip: '#314a78', edit: '#ff6414', page: '#faf5ea',
+    lamp: [-5.4, 5, 5.6], aim: [2, 1.4, .2], radius: .5, key: [1.42, 1.36, 1.2], zenith: [.27, .28, .34], horizon: [.22, .22, .24], pool: [3.6, 15], spread: .42},
+  night: {ground: '#142443', frame: '#1d3259', strip: '#203863', edit: '#ff8a2e', page: '#ffe9cf',
+    lamp: [-3.6, 3.6, 4.2], aim: [2, 1.3, .2], radius: .36, key: [1.9, 1.5, 1.1], zenith: [.08, .1, .15], horizon: [.09, .09, .1], pool: [2.2, 7.4], spread: .62},
 }
 
 function build() {

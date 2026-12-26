@@ -8,7 +8,7 @@ export const type = {
   weight: 800,
   size: 0.84,
   spacing: '-0.035em',
-  ink: {day: '#14205c', night: '#ffe3c4'},
+  ink: {day: '#fbf3e4', night: '#f3e0c0'},
 }
 
 const COLUMNS = 256
@@ -105,19 +105,19 @@ function trace(point) {
 
 const editions = {
   day: {
-    ground: '#ffdc1c', page: '#f8f5f0', text: '#1b2468', ink: '#2348e0', grid: '#1f46dc', form: '#7fdcbb', ear: '#c4f3e0', edit: '#ff6414',
-    fan: ['#ff98d2', '#ff3790'], fanBack: '#ffb9dc', pie: '#fff4ee',
+    ground: '#295a4a', page: '#faf5ea', text: '#17352d', ink: '#2f4f8e', grid: '#2b477e', form: '#b7ccb4', ear: '#e4eedd', edit: '#ff6414',
+    fan: ['#e3cbc1', '#b68e83'], fanBack: '#edddd5', pie: '#fbf5ea',
     lamp: [-10.8, -4.2, 7.2], aim: [.2, .2, .4], radius: .6, key: [1.72, 1.62, 1.44],
-    zenith: [.44, .41, .52], horizon: [.54, .34, .36], pool: [3, 24], spread: .32,
+    zenith: [.42, .43, .48], horizon: [.44, .42, .38], pool: [3, 24], spread: .32,
     // Another visit finds slightly different stock on the shelf.
-    other: {fan: ['#ffa3b0', '#ff5a6e'], form: '#a5dba0', ear: '#dcf5cf', grid: '#3a3fe0', ground: '#ffd418'},
+    other: {fan: ['#e1c9b8', '#b38c77'], form: '#c0cdae', ear: '#e8edd6', grid: '#2c4f74', ground: '#2a5a52'},
   },
   night: {
-    ground: '#43194f', page: '#ffe2c6', text: '#5a1c50', ink: '#12938a', grid: '#0f8a80', form: '#7f8cf0', ear: '#b9c1ff', edit: '#ffb21a',
-    fan: ['#e566b6', '#a02f9e'], fanBack: '#f0a0d4', pie: '#ffe2c6',
-    lamp: [-4.4, -1.9, 4.3], aim: [.3, .2, .3], radius: .3, key: [1.72, 1.2, .74],
-    zenith: [.07, .065, .18], horizon: [.11, .055, .17], pool: [1.6, 6.8], spread: .78,
-    other: {fan: ['#f07a9a', '#c2407a'], form: '#6fb0e8', ear: '#b4dcff', grid: '#1a7a9a', ground: '#38194f'},
+    ground: '#1a392f', page: '#ffe9cf', text: '#24382f', ink: '#3f66a6', grid: '#264a80', form: '#7ea38b', ear: '#c0d5bd', edit: '#ff8a2e',
+    fan: ['#c09c91', '#714c44'], fanBack: '#d2b4aa', pie: '#ffe9cf',
+    lamp: [-4.4, -1.9, 4.3], aim: [.3, .2, .3], radius: .3, key: [1.66, 1.32, .96],
+    zenith: [.06, .085, .11], horizon: [.075, .08, .075], pool: [1.6, 6.8], spread: .78,
+    other: {fan: ['#c99b84', '#7d503f'], form: '#8aa57c', ear: '#cad6b2', grid: '#27566e', ground: '#193734'},
   },
 }
 

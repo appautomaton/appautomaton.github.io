@@ -7,6 +7,13 @@ const copyWords = $('[data-copy="#said"]'), note = $('.note'), state = $('.state
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), dark = matchMedia('(prefers-color-scheme: dark)')
 const keep = name => { try { return localStorage.getItem(name) } catch { return null } }
 
+// The mark says it again, from left to right, when somebody points at the name. It always finishes.
+const title = $('.name'), voices = [1, 3, 2].map(n => $(`.voices path:nth-of-type(${n})`)), easing = 'cubic-bezier(.45, 0, .2, 1)'
+const speak = () => {
+  if (root.dataset.motion === 'on' && !title.getAnimations({subtree: true}).length) voices.forEach((path, n) => path.animate([1, .3, 1.05, 1].map((size, i) => ({transform: `scaleY(${size})`, offset: [0, .35, .72, 1][i], easing})), {duration: 1000, delay: n * 100}))
+}
+for (const event of ['pointerenter', 'focus']) title.addEventListener(event, speak)
+
 // Seconds. A take ends by itself at LAST here, and after 3 minutes in the app.
 const SPAN = 4.6, LAST = 4.2, CLOSING = .2, WRITING = .7, FLOOD = .75, NEVER = 1e3
 const words = [...said.querySelectorAll('[data-w]')].map(element => {

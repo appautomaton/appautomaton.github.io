@@ -5,45 +5,38 @@
 /* The headings of the Chinese edition. The file holds only their characters. */
 @font-face{font-family:Title;src:url(fonts/title-zh.woff2) format("woff2");font-weight:200 900;font-display:swap}
 
-/* One colour of card for each document. Orange is always the agent: what it wrote, changed or filled in. */
+/* One family of card, one sheet for each document. The dark sheets carry a warm white ink and the
+   light ones a green that is almost black. Orange is always the agent: what it wrote, changed or filled in. */
 :root{
   color-scheme:light;
-  --ink:#14205c;--edit:#ff6414;--strike:#c8480a;--on-edit:#14205c;--page:#f8f5f0;--on-page:#1b2468;
-  --word:#ffce00;--word-light:#ffda33;--word-deep:#f7ba00;
-  --excel:#2349e6;--on-excel:#f8f5f0;
-  --pdf:#46c099;--pdf-light:#63d3ae;--pdf-deep:#2fae86;
-  --slides:#ff5fa2;--slides-light:#ff7fb6;--slides-deep:#f1428c;
-  --checks:#f8f5f0;--checks-light:#fffdfa;--checks-deep:#efe8dc;
-  --shade:90 40 0;
+  --light:#fbf3e4;--dark:#12332a;
+  --ink:var(--light);--edit:#ff6414;--strike:#c8480a;--on-edit:#0c2a22;--page:#faf5ea;--on-page:var(--dark);
+  --word:#0f5a48;--word-light:#17705a;--word-deep:#0a4436;
+  --excel:#22365f;
+  --pdf:#c8d6c4;--pdf-light:#d8e3d3;--pdf-deep:#b5c7b2;
+  --slides:#d8ab9f;--slides-light:#e4beb3;--slides-deep:#c9968b;
+  --checks:#f6efe1;--checks-light:#fdf9f0;--checks-deep:#ebe1ce;
+  --shade:0 25 18;
   --contract:url(paper/contract.day.webp);--strip:url(paper/strip.day.webp);
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
   --out:cubic-bezier(.2,.8,.25,1);
 }
 :root[data-theme=night]{
   color-scheme:dark;
-  --ink:#ffe3c4;--strike:#a84300;--edit:#ffb21a;--on-edit:#3c1238;--page:#ffdcb8;--on-page:#4a1642;
-  --word:#4e1550;--word-light:#7a226d;--word-deep:#2a0d36;
-  --excel:#0d6f67;--on-excel:#ffe9d2;
-  --pdf:#3a43a4;--pdf-light:#5059c4;--pdf-deep:#262c78;
-  --slides:#6b1a58;--slides-light:#8a2872;--slides-deep:#43103d;
-  --checks:#1f0b2b;--checks-light:#2f1340;--checks-deep:#150620;
-  --shade:12 0 24;
+  --light:#f3e0c0;--dark:#1b2a22;
+  --strike:#a84300;--edit:#ff8a2e;--on-edit:#1c0f04;--page:#f0dcbb;
+  --word:#072f26;--word-light:#0d4636;--word-deep:#04201a;
+  --excel:#101d36;
+  --pdf:#33503f;--pdf-light:#416350;--pdf-deep:#253d30;
+  --slides:#5f342e;--slides-light:#75443c;--slides-deep:#472520;
+  --checks:#2a261d;--checks-light:#373126;--checks-deep:#1d1a13;
+  --shade:0 10 7;
   --contract:url(paper/contract.night.webp);--strip:url(paper/strip.night.webp);
 }
-/* The photographs hold deeper colours than sRGB. Where the screen shows them, so does the page. */
+/* The photographs hold a deeper orange than sRGB. Where the screen shows it, so does the page. */
 @media (color-gamut:p3){
-  :root{
-    --edit:color(display-p3 .99 .39 .08);
-    --word:color(display-p3 .99 .806 .09);--word-light:color(display-p3 1 .855 .22);--word-deep:color(display-p3 .965 .735 .02);
-    --pdf:color(display-p3 .36 .76 .6);--pdf-light:color(display-p3 .46 .83 .68);--pdf-deep:color(display-p3 .27 .67 .52);
-    --slides:color(display-p3 .97 .36 .62);--slides-light:color(display-p3 .99 .49 .7);--slides-deep:color(display-p3 .91 .27 .54);
-  }
-  :root[data-theme=night]{
-    --edit:color(display-p3 .99 .66 .12);
-    --word:color(display-p3 .29 .085 .3);--word-light:color(display-p3 .45 .14 .41);--word-deep:color(display-p3 .15 .05 .2);
-    --pdf:color(display-p3 .235 .265 .64);--pdf-light:color(display-p3 .32 .35 .77);--pdf-deep:color(display-p3 .15 .175 .47);
-    --slides:color(display-p3 .4 .11 .34);--slides-light:color(display-p3 .52 .17 .44);--slides-deep:color(display-p3 .25 .06 .23);
-  }
+  :root{--edit:color(display-p3 .99 .39 .08)}
+  :root[data-theme=night]{--edit:color(display-p3 .97 .55 .24)}
 }
 .night{display:none}
 [data-theme=night] .night{display:block}
@@ -51,7 +44,7 @@
 
 *{box-sizing:border-box}
 html{font-size:max(100%,.6rem + .46vw);-webkit-text-size-adjust:none;text-size-adjust:none;background:var(--word)}
-body{margin:0;font:380 1.125rem/1.5 Savate,system-ui,sans-serif;color:var(--ink)}
+body{margin:0;font:380 1.125rem/1.5 Savate,system-ui,sans-serif}
 main{overflow-x:clip}
 h1,h2,h3,p,pre,table{margin:0}
 p{text-wrap:pretty}
@@ -61,7 +54,7 @@ h3{font-size:1.5rem;line-height:1.15;font-weight:800;letter-spacing:-.01em}
 a{color:inherit;text-decoration-thickness:.09em;text-underline-offset:.18em}
 a:hover{text-decoration-thickness:.16em}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:2px}
-::selection{background:var(--edit);color:var(--on-edit)}
+::selection{background:var(--dark);color:var(--light)}
 .skip{position:absolute;left:1rem;top:-4rem;z-index:9;padding:.6rem 1rem;background:var(--page);color:var(--on-page)}
 .skip:focus{top:1rem}
 .words>p+p,.words h2+p,.aside p+p,.aside h2+p{margin-top:1.1rem}
@@ -82,28 +75,38 @@ h3:lang(zh-Hans){letter-spacing:0;line-height:1.35}
 /* The page is a stack of coloured card. Each sheet slides over the one before it. */
 .card{
   --a:var(--word);--b:var(--word-light);--c:var(--word-deep);
+  color:var(--ink);
   position:sticky;top:min(0px,100svh - var(--tall,99999px));
   padding:clamp(4rem,9vw,8.5rem) clamp(1.15rem,5vw,5.5rem);
   background:url(paper/fibre.webp) 0 0/384px,radial-gradient(130% 90% at 18% 0,var(--b),transparent 62%),radial-gradient(120% 90% at 100% 100%,var(--c),transparent 66%),var(--a);
   background-blend-mode:soft-light,normal,normal,normal;
 }
 .card+.card::before{content:"";position:absolute;inset:auto 0 100%;height:5rem;pointer-events:none;background:linear-gradient(to top,rgb(var(--shade)/.34),rgb(var(--shade)/.1) 38%,transparent)}
+:root:not([data-theme=night]) :is(.pdf,.slides,.checks){--ink:var(--dark)}
 .pdf{--a:var(--pdf);--b:var(--pdf-light);--c:var(--pdf-deep)}
 .slides{--a:var(--slides);--b:var(--slides-light);--c:var(--slides-deep)}
 .checks{--a:var(--checks);--b:var(--checks-light);--c:var(--checks-deep)}
-.excel{background:var(--excel);color:var(--on-excel)}
+.excel{background:var(--excel)}
 
 /* ---------------------------------------------------------------- Word */
 
-.word{padding-top:1.4rem;padding-bottom:clamp(2rem,5vw,5rem);display:grid;column-gap:2rem;grid-template-columns:minmax(0,1fr) min(57vw,60rem);grid-template-rows:auto auto 1fr}
-.word>header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;justify-content:space-between;align-items:center;position:relative;z-index:2}
-.word header a{display:inline-block;padding:.6rem 0;text-decoration:none}
-.word header a:hover{text-decoration:underline}
+.word{padding-top:1.35rem;padding-bottom:clamp(2rem,5vw,5rem);display:grid;column-gap:2rem;grid-template-columns:minmax(0,1fr) min(57vw,60rem);grid-template-rows:auto auto 1fr}
+.word>header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.2rem 2rem;justify-content:space-between;align-items:baseline;position:relative;z-index:2}
+header a{text-decoration:none}
+.name{white-space:nowrap;font-weight:850;font-size:2rem;line-height:1;letter-spacing:-.026em}
+.mark{height:1.9em;margin-right:.36em;vertical-align:-.56em;overflow:visible}
+nav{display:flex;gap:2.4rem}
+nav a{display:inline-flex;align-items:center;position:relative;min-height:2.75rem;margin:0 -.45rem;padding:0 .45rem;font-weight:450;white-space:nowrap}
+/* A fine line draws itself under a link and leaves on the other side. */
+nav a::before{content:"";position:absolute;inset:calc(50% + .72em) .45rem auto;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:100% 0;transition:transform .45s var(--out)}
+nav a:is(:hover,:focus-visible)::before{transform:none;transform-origin:0 0}
+nav a:active::before{height:3px}
+/* The strip of the agent slides through the sheet once. page.js repeats it when somebody points at the name. */
+[data-motion=on] .mark .strip{animation:slide .9s .15s cubic-bezier(.6,.02,.14,1) backwards}
+@keyframes slide{from{transform:translateX(-24.2px)}}
 /* Only readers of Chinese are offered it. */
 .js:not(.reads-chinese) header a[hreflang^=zh]{display:none}
-.name{font-weight:800;font-size:1.25rem;letter-spacing:-.01em}
-nav{display:flex;gap:1.6rem}
-.opening{grid-column:1;padding-top:clamp(2rem,6.5vh,5rem);position:relative;z-index:1}
+.opening{grid-column:1;padding-top:clamp(1.4rem,4.4vh,4rem);position:relative;z-index:1}
 .opening h1{margin-right:-3rem}
 .opening p{max-width:27rem}
 .lede{margin-top:1.8rem;font-size:1.3rem;line-height:1.42}
@@ -124,6 +127,9 @@ nav{display:flex;gap:1.6rem}
 .clause{position:relative;margin-top:3.1cqi}
 .zh{font-weight:700;font-size:2.55cqi;letter-spacing:.02em}
 .heading+.clause{margin-top:4.6cqi}
+/* The English page has one language, so its lines are larger and stand further apart. */
+html:lang(en) .sheet{font-size:max(1rem,3.15cqi)}
+html:lang(en) .clause{margin-top:5.4cqi}
 
 /* Old words are struck out. New words come on a strip of orange paper, woven through the page. */
 del,ins{text-decoration:none;position:relative}
@@ -159,7 +165,7 @@ h1 del{opacity:.62;background-size:100% .08em}
   box-shadow:inset 4px 0 var(--edit),.1rem .15rem .2rem rgb(var(--shade)/.22),.6rem .8rem 1.3rem rgb(var(--shade)/.3);
 }
 .note p{margin-bottom:.55rem}
-.note button{appearance:none;border:0;min-height:2.75rem;padding:0 .8rem;font:750 .98rem Savate,system-ui,sans-serif;cursor:pointer;color:var(--on-edit);background:var(--edit)}
+.note button{appearance:none;border:0;min-height:2.75rem;padding:0 .8rem;font:750 .98rem Savate,system-ui,sans-serif;cursor:pointer;color:var(--page);background:var(--on-page)}
 .note button+button{margin-left:.4rem;color:var(--on-page);background:none;box-shadow:inset 0 0 0 2px currentColor}
 .note button[data-answer=open]{margin-left:0}
 .note button:hover{text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.2em}
@@ -194,7 +200,7 @@ h1 del{opacity:.62;background-size:100% .08em}
 .report{
   padding:1.1rem 1.3rem 1.2rem;width:min(100%,21rem);white-space:pre-wrap;
   font:500 .84rem/1.5 var(--mono);color:var(--on-page);background:url(paper/fibre.webp) 0 0/384px,var(--page);background-blend-mode:soft-light;
-  box-shadow:.1rem .15rem .2rem rgb(0 10 60/.25),.8rem 1rem 1.6rem rgb(0 10 60/.36);transform:rotate(-1.2deg);
+  box-shadow:.1rem .15rem .2rem rgb(0 8 30/.25),.8rem 1rem 1.6rem rgb(0 8 30/.36);transform:rotate(-1.2deg);
 }
 .report mark{background:var(--edit);color:var(--on-edit)}
 .plan{grid-column:2;grid-row:1/3;min-height:clamp(24rem,64vh,46rem);margin:0 -3.5vw 0 -2vw}
@@ -223,8 +229,7 @@ h1 del{opacity:.62;background-size:100% .08em}
 .form img:not(.tick){position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .form :is(.form-title,.label,.tick){position:absolute;z-index:2}
 .form-title{left:17.7%;top:13%;font-size:8.6cqi;line-height:1;font-weight:850;letter-spacing:-.025em}
-.pdf .form{color:#14205c}
-[data-theme=night] .pdf .form{color:#1c0f3c}
+.pdf .form{color:#12332a}
 .label{font-size:2.9cqi;font-weight:650;line-height:1}
 .name-label{left:17.86%;top:34.2%}.adult-label{left:28.6%;top:54.6%}.state-label{left:17.86%;top:65.3%}
 /* The slips lie under the form and show through its windows. */
@@ -236,8 +241,8 @@ h1 del{opacity:.62;background-size:100% .08em}
 .form.off .tick{translate:14% -46%;rotate:14deg;opacity:0}
 .form.refused .slip b{transition-duration:.25s}
 
-.values{margin-top:1.5rem;padding:1.2rem 1.4rem 1.3rem;font:500 .95rem/1.7 var(--mono);color:var(--on-page);background:url(paper/fibre.webp) 0 0/384px,var(--page);background-blend-mode:soft-light;box-shadow:.1rem .15rem .2rem rgb(0 50 40/.25),.8rem 1rem 1.6rem rgb(0 50 40/.3)}
-[data-theme=night] :is(.values,.report){box-shadow:.1rem .15rem .2rem rgb(8 0 30/.4),.8rem 1rem 1.6rem rgb(8 0 30/.5)}
+.values{margin-top:1.5rem;padding:1.2rem 1.4rem 1.3rem;font:500 .95rem/1.7 var(--mono);color:var(--on-page);background:url(paper/fibre.webp) 0 0/384px,var(--page);background-blend-mode:soft-light;box-shadow:.1rem .15rem .2rem rgb(20 40 30/.2),.8rem 1rem 1.6rem rgb(20 40 30/.22)}
+[data-theme=night] :is(.values,.report){box-shadow:.1rem .15rem .2rem rgb(0 6 4/.4),.8rem 1rem 1.6rem rgb(0 6 4/.5)}
 .values .file{font:750 1rem Savate,system-ui,sans-serif;margin-bottom:.4rem}
 .values .in{padding-left:1.6ch}
 .answer{white-space:nowrap}
@@ -250,14 +255,13 @@ h1 del{opacity:.62;background-size:100% .08em}
 .slides{display:grid;grid-template-columns:minmax(0,25rem) minmax(0,1fr);gap:2rem 2rem;align-items:center;overflow-x:clip}
 .fan{position:relative;width:100%;max-width:64rem;justify-self:end;aspect-ratio:1637/1440;margin:-3rem clamp(-9rem,-7vw,0rem) -5rem -2rem}
 .fan img{position:absolute;inset:0;width:100%;height:100%}
-.slide{position:absolute;left:7.33%;top:41.5%;width:67.45%;height:43.1%;container-type:inline-size;color:#14205c}
-[data-theme=night] .slide{color:#33062b}
+.slide{position:absolute;left:7.33%;top:41.5%;width:67.45%;height:43.1%;container-type:inline-size;color:#12332a}
 .box{position:absolute;border-radius:0}
 .box.title{left:6%;top:12%;width:50%;font-size:5.9cqi;line-height:1.02;font-weight:850;letter-spacing:-.02em}
 .box.text{left:6%;top:67%;width:46%;font-size:2.7cqi;line-height:1.35}
 .box.chart{right:4.6%;top:11%;width:38%;aspect-ratio:1}
 /* The handles of a selected object. */
-.box:is([contenteditable]):hover{outline:2px solid rgb(20 32 92/.4);outline-offset:.5cqi}
+.box:is([contenteditable]):hover{outline:2px solid rgb(18 51 42/.4);outline-offset:.5cqi}
 .box:is(:focus,:focus-within){
   --h:calc(100% + 1cqi + 8px);outline:2px solid currentColor;outline-offset:.5cqi;
 }
@@ -277,8 +281,8 @@ h1 del{opacity:.62;background-size:100% .08em}
 
 .checks h2{max-width:17ch}
 .columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 3.5rem;margin-top:3rem;font-size:1.25rem;line-height:1.45}
-.install{padding-top:0;padding-bottom:2rem;background-image:url(paper/fibre.webp),linear-gradient(var(--top),transparent 26rem),radial-gradient(120% 90% at 100% 100%,var(--c),transparent 66%);--top:#d9b000}
-[data-theme=night] .install{--top:#12061d;--a:#33103a}
+.install{padding-top:0;padding-bottom:2rem;background-image:url(paper/fibre.webp),linear-gradient(var(--top),transparent 26rem),radial-gradient(120% 90% at 100% 100%,var(--c),transparent 66%);--top:#0b4638}
+[data-theme=night] .install{--top:#04201a}
 .install>img{width:calc(100% + 2*clamp(1.15rem,5vw,5.5rem));max-width:none;height:auto;margin:0 calc(-1*clamp(1.15rem,5vw,5.5rem)) -17%;mask:linear-gradient(transparent,#000 9%,#000 60%,transparent 96%),linear-gradient(to right,transparent,#000 14%,#000 72%,transparent 92%);mask-composite:intersect}
 .ways{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6rem 4rem}
 .ways h2{grid-column:1/-1}
@@ -299,6 +303,9 @@ footer{margin-top:5rem;display:grid;gap:.5rem;font-size:1.05rem}
 html:not(.js) :is(.ask,.note button),.excel.flat .ask{display:none}
 
 @media (min-width:68.01rem) and (max-width:80rem){.contract{margin-right:-4rem}}
+/* The links end where the paper of the contract ends. */
+@media (min-width:68.01rem){.word nav{margin-right:calc(.228*(min(57vw,60rem) + 5rem) - 4rem)}}
+@media (min-width:80.01rem){.word nav{margin-right:calc(.228*(min(57vw,60rem) + 8rem) - 7rem)}}
 @media (max-width:68rem){
   .word{grid-template-columns:minmax(0,1fr)}
   .contract,.aside,.opening{grid-column:1;grid-row:auto}
@@ -326,7 +333,8 @@ html:not(.js) :is(.ask,.note button),.excel.flat .ask{display:none}
   .zh{font-size:max(1.1rem,3.3cqi)}
   .note{position:static;width:auto;margin-top:.9rem}
   .note button{min-width:5.5rem}
-  nav{gap:1.1rem}
+  .name{font-size:1.75rem}
+  nav{flex:1 0 100%;gap:clamp(1rem,5.4vw,2.2rem);font-size:clamp(.94rem,4.4vw,1.125rem)}
   .plan{min-height:92vw}
   .excel{padding-left:1.15rem;padding-right:1.15rem}
   .form{margin:-1.5rem -20vw -1rem -11vw}
