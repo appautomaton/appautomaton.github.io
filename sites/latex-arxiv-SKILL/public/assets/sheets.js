@@ -1,6 +1,7 @@
 // The printed paper, stapled in one corner. A page that is turned rolls up from the opposite
-// corner, passes over the staple and goes to the back. The picture is made only while a page
-// moves. At rest the page shows an ordinary image.
+// corner until the fold meets the staple, and then swings around that fold to the back of the
+// stack. The corner with the staple stays flat all the time.
+// The picture is made only while a page moves. At rest the page shows an ordinary image.
 const TALL = 1584 / 1224, STAPLE = .1, SPAN = Math.SQRT1_2 * (1 + TALL)
 
 const VERTEX = `#version 300 es
@@ -22,25 +23,27 @@ void main() {
   #define AT(s) (way * (s) + side * t)
   vec4 c = vec4(0.);
   // The page below, in the shade of the roll.
-  float reach = max(x - f - r, 0.), near = smoothstep(.12, -.02, off(AT(f + 3.1416 * r)));
-  c = lay(c, print(under, p) * sheet * (1. - .42 * near * exp(-reach / (r * 1.3 + .004))), on(p));
+  float reach = max(x - f - r, 0.), near = smoothstep(.12, -.02, off(AT(f + 3.1416 * r))), here = smoothstep(0., .3, over), thin = max(over, .001), limp = .9 * (1. - over);
+  c = lay(c, print(under, p) * sheet * (1. - .42 * here * near * exp(-reach / (r * 1.3 + .004))), on(p));
   // What still lies flat.
   if (x <= f) c = lay(c, print(top, p) * sheet, on(p));
   // The soft shadow of the part that has been turned over.
-  vec2 q = p - vec2(.35, .8) * r; float back = f + 3.1416 * r + (f - dot(q, way)) / over, s = dot(q, side), blur = r * 1.5 + .004;
+  // On its way to the back that part turns its edge to the reader and hangs down at the far end,
+  // so it looks narrower and narrower.
+  vec2 q = p - vec2(.35, .8) * r; float u = max(f - dot(q, way), 0.) / thin, back = f + 3.1416 * r + u + limp * u * u, s = dot(q, side), blur = r * 1.5 + .004;
   float dark = smoothstep(blur, -blur, off(way * back + side * s)) * smoothstep(f + r, f - r * .2, dot(q, way)) * .34 * over;
   c.rgb = mix(c.rgb, c.rgb * (1. - dark), c.a); c = mix(vec4(shade, 1.) * vec4(1., 1., 1., dark), c, c.a) ; c.a = max(c.a, dark);
   // The roll itself: its inner front, then its outer back.
   if (x > f && x < f + r + one) {
     float a = asin(clamp((x - f) / r, 0., 1.)), edge = clamp((f + r - x) * page.z + .5, 0., 1.);
-    c = lay(c, print(top, AT(f + r * a)) * sheet * (1. - .5 * a * a / 2.4674), on(AT(f + r * a)) * edge);
+    c = lay(c, print(top, AT(f + r * a)) * sheet * (1. - .5 * a * a / 2.4674), on(AT(f + r * a)) * edge * here);
     float b = 3.1416 - a, light = .80 + .23 * sin(clamp((b - 1.2) / 1.95, 0., 1.) * 3.1416);
     vec2 w = AT(f + r * b);
-    c = lay(c, mix(vec3(1.), print(top, w), .07) * sheet * light, on(w) * edge);
+    c = lay(c, mix(vec3(1.), print(top, w), .07) * sheet * light, on(w) * edge * here);
   }
   if (x <= f) {
-    float d = (f - x) / max(over, .001); vec2 w = AT(f + 3.1416 * r + d);
-    c = lay(c, mix(vec3(1.), print(top, w), .07) * sheet * mix(.62, .97 - .17 * exp(-d / (r * 1.2 + .002)), over), on(w));
+    float d = (f - x) / thin; d += limp * d * d; vec2 w = AT(f + 3.1416 * r + d);
+    c = lay(c, mix(vec3(1.), print(top, w), .07) * sheet * (.97 - .17 * exp(-d / (r * 1.2 + .002))) * mix(.74, 1., over), on(w) * smoothstep(0., .04, over));
   }
   result = vec4(c.rgb * c.a, c.a);
 }`
@@ -96,7 +99,7 @@ export function printout({stage, image, canvas, pages, colours, moves, stamp, tu
     turned(n); canvas.hidden = true; busy = false
     if (pages[n + 1]) load(n + 1).catch(() => {})
   }
-  const flat = {f: SPAN + .02, r: .1, angle: Math.PI / 4}, gone = {f: STAPLE, r: .012, angle: Math.PI / 4}
+  const flat = {f: SPAN + .02, r: .1, angle: Math.PI / 4}, gone = {f: STAPLE, r: .002, angle: Math.PI / 4}
   // Everything is a place between a start and an end, so a pull that is let go carries on from there.
   function glide(from, to, over, time) {
     return new Promise(done => {
@@ -109,7 +112,7 @@ export function printout({stage, image, canvas, pages, colours, moves, stamp, tu
       request = requestAnimationFrame(step)
     })
   }
-  const rise = k => Math.min(1, (1 - k) / .16)
+  const rise = k => ease(Math.min(1, (1 - k) / .42))
   async function turn(by) {
     const next = at + by
     if (busy || next < 0 || next >= pages.length) return
@@ -117,7 +120,7 @@ export function printout({stage, image, canvas, pages, colours, moves, stamp, tu
     const top = Math.min(at, next)
     if (!moves() || !await begin(top).catch(() => false)) return end(next)
     draw(by > 0 ? flat : {...gone, over: 0}); canvas.hidden = false; turned(by > 0 ? next : at, true)
-    if (by > 0) await glide(flat, gone, rise, 850); else await glide(gone, flat, k => Math.min(1, k / .16), 750)
+    if (by > 0) await glide(flat, gone, rise, 1050); else await glide(gone, flat, k => ease(Math.min(1, k / .42)), 950)
     await end(next)
   }
 
@@ -150,7 +153,7 @@ export function printout({stage, image, canvas, pages, colours, moves, stamp, tu
   async function finish(p) {
     cancelAnimationFrame(request); request = 0
     const from = bend(p.now)
-    if (from.f < SPAN * .62) { await glide(from, gone, rise, 600); await end(at + 1) } else { await glide(from, {...flat, angle: from.angle, f: Math.cos(from.angle) + Math.sin(from.angle) * TALL + .02}, () => 1, 420); await end(at) }
+    if (from.f < SPAN * .62) { await glide(from, gone, rise, 800); await end(at + 1) } else { await glide(from, {...flat, angle: from.angle, f: Math.cos(from.angle) + Math.sin(from.angle) * TALL + .02}, () => 1, 420); await end(at) }
   }
   for (const kind of ['pointerup', 'pointercancel']) addEventListener(kind, event => {
     if (!pull || event.pointerId !== pull.id) return

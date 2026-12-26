@@ -38,10 +38,10 @@ const {printout} = await import('./sheets.js')
 const paper = printout({
   stage, image, canvas, pages, moves,
   colours: () => { const style = getComputedStyle(root); return {sheet: paint(style.getPropertyValue('--sheet')), shade: paint(style.getPropertyValue('--shade'))} },
-  // The name turns over with its page.
+  // Every page shows the staple. The name turns over with its page.
   stamp(pen, n, wide) {
-    pen.save(); pen.translate(wide * .054, wide * .044); pen.rotate(-.733); pen.shadowColor = 'rgb(28 17 80/.5)'; pen.shadowOffsetY = wide * .002; pen.shadowBlur = wide * .003
-    const steel = pen.createLinearGradient(0, -wide * .0027, 0, wide * .0027); steel.addColorStop(0, '#f4f3fb'); steel.addColorStop(.55, '#8d88ad'); steel.addColorStop(1, '#4b456f')
+    pen.save(); pen.translate(wide * .054, wide * .044); pen.rotate(-.733); pen.shadowColor = 'rgb(0 0 0/.4)'; pen.shadowOffsetY = wide * .002; pen.shadowBlur = wide * .003
+    const steel = pen.createLinearGradient(0, -wide * .0027, 0, wide * .0027); steel.addColorStop(0, '#f5f6f7'); steel.addColorStop(.55, '#8f959c'); steel.addColorStop(1, '#4a4f56')
     pen.fillStyle = steel; pen.fillRect(-wide * .02, -wide * .0027, wide * .04, wide * .0054); pen.restore()
     if (n) return
     const line = $('.printed'), box = line.getBoundingClientRect(), page = image.getBoundingClientRect(), k = wide / page.width, style = getComputedStyle(line)

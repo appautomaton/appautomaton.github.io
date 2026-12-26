@@ -6,18 +6,19 @@
 /* The headlines of the Chinese edition. The file holds only their characters. */
 @font-face{font-family:Headlines;src:url(fonts/zhuque-headlines.woff2) format("woff2");font-display:swap}
 
-/* Ink on lilac, and one highlighter. The highlighter marks what is still open or has changed. */
+/* White paper, black print, ballpoint blue and one yellow highlighter. The highlighter marks
+   what is still open or has changed. */
 :root{
   color-scheme:light;
-  --ground:#d5cdf6;--ink:#1c1150;--sheet:#fff;--mark:#d8fb3c;--on-mark:#1c1150;--deep:#271775;--on-deep:#ddd6fb;--wall:#fff;--thread:#6a45ff;--shade:#1c1150;--quiet:#5a4d9a;--bar:#d5cdf6;--field:#e2f56b;
+  --ground:#1546e8;--ink:#fff;--sheet:#fff;--print:#0c0d10;--mark:#fff133;--on-mark:#0c0d10;--deep:#0c0d10;--on-deep:#f1f2f3;--wall:#fff;--thread:#1546e8;--shade:#04124f;--quiet:#565c63;--bar:#1546e8;--field:#fff04a;
   --times:"Nimbus Roman","Times New Roman",Times,"Songti SC","Noto Serif CJK SC",serif;
   --text:Concrete,Georgia,serif;--head:"Tall Modern","CMU Serif",Georgia,serif;--type:Typewriter,ui-monospace,Menlo,monospace;
   --edge:clamp(1.15rem,5vw,6rem);
 }
-[data-theme=night]{color-scheme:dark;--ground:#1d1247;--ink:#e3dcff;--sheet:#c9c0ee;--mark:#d2f53a;--on-mark:#1c1150;--deep:#0f0829;--on-deep:#d9d1fb;--wall:#150c36;--thread:#a48cff;--shade:#05021a;--quiet:#a79bdc;--bar:#1d1247}
+[data-theme=night]{color-scheme:dark;--ground:#0b2167;--ink:#e9edf6;--sheet:#cdd0d4;--print:#d9dce1;--mark:#f7e52e;--deep:#0b0c0f;--on-deep:#d9dce1;--wall:#14161a;--thread:#86aaff;--shade:#01061f;--quiet:#9ba1a9;--bar:#0b2167}
 @media (color-gamut:p3){
-  :root{--ground:color(display-p3 .83 .805 .955);--mark:color(display-p3 .87 .99 .2);--field:color(display-p3 .895 .96 .47);--thread:color(display-p3 .4 .27 1);--deep:color(display-p3 .145 .09 .45)}
-  [data-theme=night]{--ground:color(display-p3 .108 .072 .27);--mark:color(display-p3 .84 .97 .2);--thread:color(display-p3 .64 .55 1);--deep:color(display-p3 .055 .032 .155)}
+  :root{--ground:color(display-p3 .13 .27 .92);--thread:color(display-p3 .13 .27 .92);--mark:color(display-p3 1 .95 .25);--field:color(display-p3 .995 .94 .34)}
+  [data-theme=night]{--ground:color(display-p3 .06 .13 .4);--thread:color(display-p3 .55 .67 1);--mark:color(display-p3 .96 .9 .25)}
 }
 
 *{box-sizing:border-box}
@@ -79,10 +80,7 @@ header nav{display:flex;flex-wrap:wrap;gap:0 1.7rem}
 [data-page="7"] .paper img{cursor:default}
 .printed{position:absolute;left:50%;top:18.55%;translate:-50% 0;padding:.12em .5em .1em;font:400 1.76cqw/1.15 var(--times);white-space:nowrap;color:#000;background:var(--mark);cursor:text}
 .first:not([data-page="1"]) .printed{visibility:hidden}
-.staple{position:absolute;left:3.4%;top:3.2%;width:4%;height:.42%;rotate:-42deg;background:linear-gradient(#f4f3fb,#8d88ad 55%,#4b456f);border-radius:1px;box-shadow:.08em .16em .2em rgb(from var(--shade) r g b/.5)}
-/* The corner of the pages that have gone to the back. */
-.turned{position:absolute;left:0;top:0;width:14.1%;aspect-ratio:1;clip-path:polygon(0 0,100% 0,0 100%);background:linear-gradient(135deg,var(--sheet) 32%,color-mix(in srgb,var(--sheet),var(--shade) 10%) 45%,color-mix(in srgb,var(--sheet),var(--shade) 34%) 50%)}
-.first:is([data-page="1"],[data-page=turning]) .turned{visibility:hidden}
+.staple{position:absolute;left:3.4%;top:3.2%;width:4%;height:.42%;rotate:-42deg;background:linear-gradient(#f5f6f7,#8f959c 55%,#4a4f56);border-radius:1px;box-shadow:.08em .16em .2em rgb(from var(--shade) r g b/.5)}
 .turner{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1.2rem;margin-top:2.2rem!important}
 .turner button{min-height:2.9rem;padding:0 1.1rem;border:2px solid;background:none;font-weight:700}
 .turner button:hover:enabled{background:var(--ink);color:var(--ground);border-color:var(--ink)}
@@ -102,15 +100,16 @@ header nav{display:flex;flex-wrap:wrap;gap:0 1.7rem}
 /* ---------------------------------------------------------------- the gate */
 
 .gate{background:var(--deep);color:var(--on-deep);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:3rem clamp(2rem,6vw,7rem);align-items:start}
+[data-theme=night] .gate{background:var(--ground);color:var(--ink)}
 .gate .ask{font-weight:700;color:var(--mark)}
-.plan{background:var(--sheet);color:#1c1150;padding:clamp(1.3rem,2.4vw,2.4rem);font:400 clamp(.98rem,1.25vw,1.3rem)/1.6 var(--type);box-shadow:1rem 1.6rem 3rem rgb(0 0 0/.35)}
+.plan{background:var(--sheet);color:var(--on-mark);padding:clamp(1.3rem,2.4vw,2.4rem);font:400 clamp(.98rem,1.25vw,1.3rem)/1.6 var(--type);box-shadow:1rem 1.6rem 3rem rgb(0 0 0/.35)}
 .plan p{max-width:none;margin:0}
 .plan p+p{margin-top:.7rem}
-.plan .file{color:#5a4d9a}
+.plan .file{color:#4b5158}
 .plan label{display:block;cursor:pointer;background:linear-gradient(var(--mark),var(--mark)) no-repeat 0 50%/100% 100%;padding:.35rem .5rem;margin:0 -.5rem}
 .plan input{appearance:none;font:inherit;margin:0;width:3ch;height:1.6em;vertical-align:top;color:inherit;cursor:pointer}
 .plan input::before{content:"[ ]"}.plan input:checked::before{content:"[x]"}
-.plan label:has(:focus-visible){outline:3px solid #1c1150;outline-offset:2px}
+.plan label:has(:focus-visible){outline:3px solid var(--on-mark);outline-offset:2px}
 .plan input:focus-visible{outline:0}
 .printout{border-top:2px solid;margin-top:1.1rem!important;padding-top:1rem;min-height:7.4em;overflow-wrap:anywhere}
 .jobs{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem clamp(1.5rem,4vw,4rem)}
@@ -125,7 +124,7 @@ header nav{display:flex;flex-wrap:wrap;gap:0 1.7rem}
 
 /* ---------------------------------------------------------------- the references */
 
-.real{background:var(--wall);isolation:isolate}
+.real{background:var(--wall);color:var(--print);isolation:isolate}
 .excerpt{margin-top:clamp(3rem,6vw,6rem);max-width:none!important;font:400 clamp(1.5rem,.8rem + 2.5vw,3.5rem)/1.32 var(--times);letter-spacing:-.008em}
 .excerpt a{text-decoration:none;color:var(--thread);padding:.02em .06em;white-space:nowrap}
 .excerpt a.lit{background:var(--thread);color:var(--wall)}
@@ -163,7 +162,7 @@ header nav{display:flex;flex-wrap:wrap;gap:0 1.7rem}
 .before>div{font-size:1.3rem;line-height:1.5;align-self:end}
 .before>div p{max-width:33rem}
 .before>div p:first-child{font-size:1.75rem;line-height:1.36}
-.before a[href='#r22']{color:var(--thread);text-decoration:none}
+.before a[href='#r22']{color:var(--mark);text-decoration:none}
 .wall a:target{background:var(--thread);color:var(--wall)}
 
 /* ---------------------------------------------------------------- yours */
@@ -171,7 +170,7 @@ header nav{display:flex;flex-wrap:wrap;gap:0 1.7rem}
 .yours{background:var(--field);color:var(--on-mark);padding-bottom:2rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3.2rem clamp(2rem,6vw,7rem)}
 .yours h2{grid-column:1/-1}
 .yours h2+div{margin-top:0}
-.yours pre{margin-top:1.3rem;padding:1.3rem 1.5rem;background:var(--ink);color:#f0ecff;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.02rem;line-height:1.7}
+.yours pre{margin-top:1.3rem;padding:1.3rem 1.5rem;background:var(--deep);color:var(--on-deep);white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.02rem;line-height:1.7}
 [data-theme=night] .yours pre{background:#000}
 .copy{margin-top:.6rem;padding:.5rem 0;border:0;background:none;text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.2em;font-weight:700}
 .files{margin-top:1.3rem}
@@ -180,7 +179,7 @@ header nav{display:flex;flex-wrap:wrap;gap:0 1.7rem}
 .files dd{margin-top:.2rem}
 .yours p{max-width:34rem}
 .byline{grid-column:1/-1;margin-top:clamp(2rem,6vw,6rem);font:400 clamp(3.2rem,1rem + 8.6vw,12rem)/1.16 var(--head);letter-spacing:-.025em;max-width:none!important;overflow-wrap:anywhere}
-.byline span{display:inline-block;max-width:100%;font:400 .74em/1.2 var(--times);letter-spacing:-.02em;background:#fff;color:#1c1150;padding:.12em .3em .14em;box-shadow:.06em .1em .22em rgb(28 17 80/.25)}
+.byline span{display:inline-block;max-width:100%;font:400 .74em/1.2 var(--times);letter-spacing:-.02em;background:var(--sheet);color:#000;padding:.12em .3em .14em;box-shadow:.06em .1em .22em rgb(0 0 0/.22)}
 footer{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.3rem 2.4rem;justify-content:space-between;border-top:2px solid;padding-top:1.2rem;margin-top:1rem;font-size:1.02rem}
 footer p{margin:0;max-width:44rem}
 

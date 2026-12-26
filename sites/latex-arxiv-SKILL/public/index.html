@@ -9,7 +9,7 @@
 <link rel="alternate" hreflang="en" href="https://appautomaton.com/latex-arxiv-SKILL/">
 <link rel="alternate" hreflang="zh-Hans" href="https://appautomaton.com/latex-arxiv-SKILL/zh/">
 <link rel="alternate" hreflang="x-default" href="https://appautomaton.com/latex-arxiv-SKILL/">
-<meta name="theme-color" content="#d5cdf6">
+<meta name="theme-color" content="#1546e8">
 <meta property="og:type" content="website">
 <meta property="og:title" content="An agent wrote this paper">
 <meta property="og:description" content="It got two prompts. Turn the pages, check the references, and put your name on it.">
@@ -41,7 +41,7 @@
 // The poster on the homepage grows into the first screen of this page.
 const carry=(e,url)=>{const v=e.viewTransition;if(!v)return;if(r.dataset.motion==='off'||!url||new URL(url).pathname!=='/'||scrollY>innerHeight)return v.skipTransition();r.classList.add('arriving');v.finished.finally(()=>r.classList.remove('arriving'))}
 addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.url));addEventListener('pageswap',e=>carry(e,e.activation?.entry.url))})()</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23271775'/%3E%3Cpath d='M8 5h16v22H8z' fill='%23fff'/%3E%3Cpath d='M6 11h20v5H6z' fill='%23d8fb3c'/%3E%3Cpath d='M11 20h10M11 23h7' stroke='%231c1150' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231546e8'/%3E%3Cpath d='M8 5h16v22H8z' fill='%23fff'/%3E%3Cpath d='M6 11h20v5H6z' fill='%23fff133'/%3E%3Cpath d='M11 20h10M11 23h7' stroke='%230c0d10' stroke-width='1.4'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/tall-modern.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/concrete.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
@@ -72,7 +72,7 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
     <div>
       <img src="assets/pages/1.webp" width="1224" height="1584" alt="Page 1 of 7 of the paper" draggable="false" fetchpriority="high">
       <span class="printed" data-author aria-hidden="true">Author Name(s) TBD</span>
-      <span class="turned"></span><span class="staple"></span>
+      <span class="staple"></span>
     </div>
   </div>
 </section>
