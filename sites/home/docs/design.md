@@ -35,7 +35,8 @@ Then a plain catalog lists every project by field, with its description and its 
 ## Drawing costs nothing at rest
 
 A poster is drawn once, when it comes near the screen. After that it is drawn again only while
-it moves. The six lead posters settle in after the page opens. On a touch screen, the poster
+it moves. A moving poster gets thirty pictures a second on any screen, while the page around it moves
+and scrolls at the full rate of the screen. A poster out of sight waits. The six lead posters settle in after the page opens. On a touch screen, the poster
 in the middle of the screen moves for a few seconds. The small posters share one WebGL
 context. A canvas never holds more than 2.8 million pixels.
 

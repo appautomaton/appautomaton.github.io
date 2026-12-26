@@ -8,7 +8,7 @@ const moves = () => root.dataset.motion === 'on'
 
 const tiles = [...document.querySelectorAll('canvas[data-lead], canvas[data-art]')].map(canvas => {
   const {lead, art} = canvas.dataset
-  return {canvas, link: canvas.closest('a'), lead, art: art && JSON.parse(art), made: null, losses: 0, looked: false, time: 0, near: 0, life: 0, x: 0, y: 0, towards: [0, 0]}
+  return {canvas, link: canvas.closest('a'), lead, art: art && JSON.parse(art), made: null, losses: 0, seen: false, looked: false, time: 0, near: 0, life: 0, x: 0, y: 0, towards: [0, 0]}
 })
 
 const paint = tile => tile.made.draw({time: tile.time, near: tile.near, x: tile.x, y: tile.y, night: root.dataset.theme === 'night'})
@@ -49,28 +49,39 @@ function again(tile) {
   if (++tile.losses < 3) near.observe(tile.link)
 }
 
+// A moving poster gets thirty pictures a second on any screen. The beat keeps its own time, so
+// that a screen whose refresh rate is no multiple of thirty still gets thirty on average.
+const BEAT = 1000 / 30
 const awake = new Set()
-let request = 0, last = 0
+let request = 0, last = 0, due = 0
+const moving = tile => tile.looked || Math.max(tile.near, tile.life, Math.abs(tile.x), Math.abs(tile.y)) >= .004
 function wake(tile) {
-  if (!tile.made || !moves()) return
+  if (!tile.made || !tile.seen || document.hidden || !moves()) return
   awake.add(tile)
   request ||= requestAnimationFrame(frame)
 }
 function frame(now) {
-  const passed = Math.min((now - (last || now)) / 1000, .05), ease = pace => 1 - Math.exp(-passed * pace)
+  if (document.hidden) { request = 0; return }
+  request = requestAnimationFrame(frame)
+  if (now < due - 2) return
+  // After a pause the beat starts afresh and the posters go on from where they stood.
+  due = now - due > BEAT ? now + BEAT : due + BEAT
+  const gap = now - last, passed = (gap < 100 ? gap : BEAT) / 1000, ease = pace => 1 - Math.exp(-passed * pace)
   last = now
   for (const tile of awake) {
+    if (!tile.seen) { awake.delete(tile); continue }
     const target = tile.looked ? 1 : 0
     tile.near += (target - tile.near) * ease(5)
     tile.life += (target - tile.life) * ease(tile.looked ? 5 : 1.4)
     tile.x += (tile.towards[0] - tile.x) * ease(6)
     tile.y += (tile.towards[1] - tile.y) * ease(6)
     tile.time += passed * tile.life
-    if (!tile.looked && Math.max(tile.near, tile.life, Math.abs(tile.x), Math.abs(tile.y)) < .004) rest(tile)
+    if (!moving(tile)) rest(tile)
     paint(tile)
   }
-  request = awake.size ? requestAnimationFrame(frame) : 0
-  if (!request) last = 0
+  if (awake.size) return
+  cancelAnimationFrame(request)
+  request = 0
 }
 function rest(tile) {
   tile.near = tile.life = tile.x = tile.y = 0
@@ -100,6 +111,17 @@ const near = new IntersectionObserver(entries => {
   for (const {target, isIntersecting} of entries) if (isIntersecting) { near.unobserve(target); hang(of(target)) }
 }, {rootMargin: '60% 0px'})
 for (const tile of tiles) near.observe(tile.link)
+
+// A poster out of sight waits, and goes on when it is back.
+const sight = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) {
+    const tile = of(target)
+    tile.seen = isIntersecting
+    if (isIntersecting && moving(tile)) wake(tile)
+  }
+})
+for (const tile of tiles) sight.observe(tile.link)
+document.addEventListener('visibilitychange', () => { for (const tile of tiles) if (moving(tile)) wake(tile) })
 
 // Without a mouse, the poster in the middle of the screen is the one that is looked at.
 if (matchMedia('(hover: none)').matches) {
@@ -142,7 +164,11 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
 function allow(on) {
   root.dataset.motion = on ? 'on' : 'off'
   show()
-  if (!on) for (const tile of [...awake]) { rest(tile); paint(tile) }
+  for (const tile of tiles) {
+    if (!tile.made || !moving(tile)) continue
+    if (on) wake(tile)
+    else { rest(tile); paint(tile) }
+  }
 }
 motion.addEventListener('click', () => { const on = !moves(); keep('aa-motion', on ? 'on' : 'off'); allow(on) })
 calm.addEventListener('change', event => allow(!event.matches))
