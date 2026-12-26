@@ -78,10 +78,11 @@ async function start() {
   let painted = '', time = 0, energy = still ? 0 : 1, gather = still ? 1 : 0, last = 0, due = 0, request = 0
 
   function arrange() {
-    const wide = canvas.clientWidth, high = canvas.clientHeight
+    // The words stop at 1200 pixels. In a wider window the protein stays next to them.
+    const wide = canvas.clientWidth, high = canvas.clientHeight, page = Math.min(wide, 1400)
     layout = wide < 820
       ? {centre: [wide * .56, high - Math.min(wide * .56, 290)], scale: Math.min(wide / 52, 10), open: [.2, -.98]}
-      : {centre: [wide * .755, high * .5], scale: Math.min(wide / 106, high / 57, 19), open: [.58, -.815]}
+      : {centre: [wide / 2 + page * .255, high * .5], scale: Math.min(page / 106, high / 57), open: [.58, -.815]}
     rooms = dryRooms()
   }
 

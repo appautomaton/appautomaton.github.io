@@ -289,7 +289,8 @@ export async function space({stage, tell, card, live, words, moves, base = new U
     const e = 1 - (1 - 1.1 * t * t / (t + .1)) ** 3.2
     cam = t < 1 ? {...blend(START, home, e), dist: START.dist * (home.dist / START.dist) ** e, focus: START.focus * (home.focus / START.focus) ** e} : home
     // Turned away from its first side, the spiral moves to the middle, so that both ends stay in the picture.
-    const w = (1 - cos(yaw)) / 2; cam.look = cam.look.map((v, i) => mix(v, [0, 0, -3.4][i], w)); cam.dist += 1.6 * w; cam.focus += 1.4 * w; cam.shift = [mix(cam.shift[0], .06, w), cam.shift[1]]
+    const w = (1 - cos(yaw)) / 2; cam.look = cam.look.map((v, i) => mix(v, [0, 0, -3.4][i], w)); cam.dist += 1.6 * w; cam.focus += 1.4 * w; // The words stop at a fixed width. In a wider window the spiral stays next to them.
+    cam.shift = [mix(cam.shift[0], .06, w) * min(1, 1500 / box.width), cam.shift[1]]
     cam.yaw += yaw; cam.pitch = clamp(cam.pitch + pitch, -1.2, 1.3)
     const a = cam.yaw, b = cam.pitch, r = cam.roll, f = 1 / Math.tan(cam.lens / 2), n = .05, z = 60
     back = [sin(a) * cos(b), sin(b), cos(a) * cos(b)]; const x = [cos(a), 0, -sin(a)], y = [-sin(a) * sin(b), cos(b), -cos(a) * sin(b)]
