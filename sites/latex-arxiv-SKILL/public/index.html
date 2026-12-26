@@ -603,12 +603,22 @@
 
   (function(){
     var aura=document.getElementById('aura'); if(!aura) return;
-    try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(e){}
-    var tx=innerWidth/2, ty=innerHeight*0.32, ax=tx, ay=ty;
-    addEventListener('pointermove',function(e){tx=e.clientX; ty=e.clientY;},{passive:true});
-    (function loop(){ ax+=(tx-ax)*0.08; ay+=(ty-ay)*0.08;
-      aura.style.transform='translate3d('+ax.toFixed(1)+'px,'+ay.toFixed(1)+'px,0) translate(-50%,-50%)';
-      requestAnimationFrame(loop); })();
+    var calm=matchMedia('(prefers-reduced-motion: reduce)');
+    var tx=innerWidth/2, ty=innerHeight*0.32, ax=tx, ay=ty, asked=0, last=0;
+    function place(){ aura.style.transform='translate3d('+ax.toFixed(1)+'px,'+ay.toFixed(1)+'px,0) translate(-50%,-50%)'; }
+    // Follows the pointer at the same pace on every screen, and stops once it is there.
+    function follow(now){
+      asked=0; if(document.hidden || calm.matches) return;
+      var gap=now-last, ease=1-Math.exp(-(last&&gap<100?gap:16)/100); last=now;
+      ax+=(tx-ax)*ease; ay+=(ty-ay)*ease;
+      if(Math.abs(tx-ax)+Math.abs(ty-ay)<0.2){ ax=tx; ay=ty; last=0; } else wake();
+      place();
+    }
+    function wake(){ if(!asked && !document.hidden && !calm.matches) asked=requestAnimationFrame(follow); }
+    addEventListener('pointermove',function(e){tx=e.clientX; ty=e.clientY; wake();},{passive:true});
+    document.addEventListener('visibilitychange',wake);
+    calm.addEventListener('change',wake);
+    if(!calm.matches) place();
   })();
 
   (function(){

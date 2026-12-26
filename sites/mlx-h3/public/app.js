@@ -388,28 +388,33 @@
     }, 150);
   });
 
-  // Only run the loop while the instrument is on screen.
+  // Only run the loop while the instrument is on screen and the page is shown.
   const figure = document.getElementById('instrument');
-  if (figure && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting && !reduced.matches) {
-            if (!running) play(0);
-          } else {
-            stop();
-          }
-        }
-      },
-      { threshold: 0.25 }
-    );
-    io.observe(figure);
-  } else if (!reduced.matches) {
-    play(0);
+  const watch = figure && 'IntersectionObserver' in window;
+  let seen = !watch;
+
+  function resume(from = 0) {
+    if (!seen || document.hidden || reduced.matches) stop();
+    else if (!running) play(from);
   }
 
+  if (watch) {
+    // It starts at a quarter. The zero also ends a run that a preset began below that.
+    new IntersectionObserver(
+      (entries) => {
+        seen = entries[entries.length - 1].intersectionRatio >= 0.25;
+        resume();
+      },
+      { threshold: [0, 0.25] }
+    ).observe(figure);
+  } else {
+    resume();
+  }
+
+  document.addEventListener('visibilitychange', () => resume(stepNow));
+
   reduced.addEventListener('change', () => {
-    if (reduced.matches) { stop(); setStep(STEPS); } else { play(0); }
+    if (reduced.matches) { stop(); setStep(STEPS); } else { resume(); }
   });
 
   /* ── copy buttons ─────────────────────────────────────────────────── */
