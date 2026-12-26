@@ -15,7 +15,7 @@ files. Application and library code stays in its original project repository.
 | Docker for Apple Container | `/docker-for-apple-container/` | Docker CLI translator guide |
 | LaTeX arXiv Review Harness | `/latex-arxiv-SKILL/` | arXiv paper-review skill landing page |
 | Markmaton | `/markmaton/` | CLI output transformation guide |
-| MLX Atomistic | `/mlx-atomistic/` | Apple Silicon atomistic simulation site |
+| [MLX Atomistic](sites/mlx-atomistic/README.md) | `/mlx-atomistic/` | Apple Silicon atomistic simulation site |
 | MLX CV | `/mlx-cv/` | Apple Silicon computer vision guide |
 | MLX H3 | `/mlx-h3/` | MiniMax H3 video and stereo audio generation guide |
 | MLX MiniMax Music 3 | `/mlx-minimax-music3/` | MiniMax Music 3 in pure MLX |
@@ -34,6 +34,10 @@ No application runtime or model weights are included here.
 ## Develop and review
 
 Use Node 24 or newer. No package installation is required.
+
+Fifteen sites are served as written. GitHub builds the homepage with Node alone,
+and builds [MLX Atomistic](sites/mlx-atomistic/README.md) in a separate read-only
+workflow because its documentation needs packages.
 
 ```sh
 npm run dev
@@ -91,7 +95,8 @@ sites/document-SKILLs/public/ Independent static HTML and sitemap
 sites/docker-for-apple-container/public/ Static HTML, styles, scripts, and assets
 sites/latex-arxiv-SKILL/public/ Static paper-review landing page and social-card helpers
 sites/markmaton/public/       Independent static HTML, styles, scripts, and assets
-sites/mlx-atomistic/public/  Deployed Astro output, API and narrative pages, and Pagefind assets
+sites/mlx-atomistic/site/    Astro template for the MLX Atomistic homepage and documentation
+sites/mlx-atomistic/public/  Published build of that template, with its search index
 sites/mlx-cv/public/         Independent static HTML, scripts, assets, and social-card helpers
 sites/mlx-h3/public/         Independent static HTML, styles, scripts, and assets
 sites/mlx-minimax-music3/public/ MiniMax Music 3 site, styles, and browser script
@@ -143,10 +148,10 @@ Cleanup changes remove website-only publishing workflows and redundant static
 source while preserving application code, package release workflows, and
 technical documentation in their owning repositories.
 
-MLX Atomistic retains its canonical documentation, docstrings, generators, and
-Astro build inputs in the project repository. Its central module is a validated
-generated snapshot. Follow [its refresh guide](sites/mlx-atomistic/README.md) to
-replace that complete snapshot, including the matching Pagefind search files.
+MLX Atomistic keeps its guides and docstrings in the project repository. Its
+template and rendering scripts live here, and its published files are a complete
+build of one project commit. Follow [its guide](sites/mlx-atomistic/README.md) to
+preview or replace that build.
 Edit other centrally published static site modules here.
 
 The site registry distinguishes `external`, `staged`, and `central` modules.

@@ -1,19 +1,68 @@
 # MLX Atomistic website
 
-The module publishes `public/` at `https://appautomaton.com/mlx-atomistic/`.
-The initial import preserves all 263 files from the successful project
-deployment at source revision `933f00fdda9139bd545f56fe032789c801854e46`.
-Historical file hashes are recorded in `registry/baselines.json`.
+Public address: `https://appautomaton.com/mlx-atomistic/`. GitHub builds this
+site. Nobody needs to install packages or build it on their own machine.
 
-Canonical technical documentation, package docstrings, generator scripts, and
-Astro inputs remain in `appautomaton/mlx-atomistic`. Follow that repository's
-[`site/README.md`](https://github.com/appautomaton/mlx-atomistic/blob/main/site/README.md)
-to generate and validate updated output. Replace this module's complete `public/`
-tree with the validated `site/dist/` output in a central PR. Always transfer the
-Pagefind entry, metadata, index, and fragment files from the same build.
+## Who owns what
 
-Run the central build and publication checks and document intentional differences
-from the historical baseline. Keep the existing public mount, route set, and
-sitemap contract unless the change explicitly updates them. Runtime commits do
-not automatically refresh the published snapshot. This central repository is
-the sole public publisher; do not re-enable project Pages.
+| Change | Where |
+| --- | --- |
+| Code, docstrings, guides and benchmark reports | [`appautomaton/mlx-atomistic`](https://github.com/appautomaton/mlx-atomistic) |
+| Homepage, layout, navigation, styles and page routes | This folder |
+
+| Path | Purpose |
+| --- | --- |
+| `site/` | Astro and Starlight template. `src/pages/index.astro` is the homepage |
+| `scripts/` | Render the guides and docstrings, and check the finished build |
+| `source.json` | Project commit that the build reads |
+| `public/` | Published files. The deploy workflow serves these |
+
+## How a build works
+
+The [`Build MLX Atomistic`](../../.github/workflows/mlx-atomistic.yml) workflow
+runs on pull requests that change the template, the scripts or `source.json`. It
+can also be started by hand with another commit. It checks that the commit is on
+the project's main branch, renders the pages, builds the site, and then checks
+the whole website with the new files in place. It has read access only and
+cannot publish.
+
+From the project it reads `docs/`, `src/mlx_atomistic/`, `pyproject.toml`,
+`uv.lock` and `.python-version`. It needs a full checkout, because guides link to
+other files in the repository and a missing target stops the build.
+
+A guide in `docs/` is published without a change here. Names that start with
+`dft-` go to Density Functional Theory, names that start with `md-` go to
+Molecular Mechanics, and the rest go to Project. `scripts/sync_site_docs.py`
+lists the exceptions.
+
+## Preview
+
+Download the preview from the workflow run and serve it. This needs Node 24 and
+no packages:
+
+```sh
+rm -rf dist
+gh run download <run-id> --name mlx-atomistic-preview --dir dist
+node tooling/serve.mjs
+# http://127.0.0.1:8748/mlx-atomistic/
+```
+
+## Update the published files
+
+Publishing stays a reviewed pull request that replaces `public/`:
+
+```sh
+rm -rf sites/mlx-atomistic/public registry/sites.json
+gh run download <run-id> --name mlx-atomistic-snapshot --dir .
+```
+
+The download also updates this site's routes and source commit in
+`registry/sites.json`. After publication, `.well-known/publisher.json` on the
+site names that commit. To go back, revert the pull request.
+
+A page can leave the site only when a redirect replaces it. Add one under
+`site/public/`, as `dft/dft-roadmap/` does. The build stops when a listed page
+disappears without one.
+
+`registry/sites.json` records the project commit behind the current `public/`, and
+`registry/baselines.json` records its first import.

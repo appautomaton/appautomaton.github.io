@@ -200,7 +200,11 @@
       ],
       "knownMissingLinks": [
         "https://appautomaton.com/mlx-atomistic/404/"
-      ]
+      ],
+      "source": {
+        "repository": "appautomaton/mlx-atomistic",
+        "commit": "933f00fdda9139bd545f56fe032789c801854e46"
+      }
     },
     {
       "id": "mlx-cv",

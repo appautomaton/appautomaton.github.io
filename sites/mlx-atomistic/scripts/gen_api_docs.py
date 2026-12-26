@@ -2,13 +2,10 @@
 """Generate Starlight API-reference pages from mlx_atomistic docstrings.
 
 Static-only: this uses Griffe's AST loader, so it never imports the package and
-needs neither MLX nor a Metal GPU. That keeps it runnable on Linux Pages CI.
+needs neither MLX nor a Metal GPU. Run it from the project checkout, whose locked
+``docs`` group provides Griffe:
 
-    # Apple Silicon, with the project's docs group:
-    uv run --group docs python scripts/gen_api_docs.py
-
-    # Anywhere (Linux CI), isolated, without installing the project / MLX:
-    uv run --locked --isolated --only-group docs python scripts/gen_api_docs.py
+    uv run --locked --isolated --only-group docs python path/to/gen_api_docs.py .
 
 Docstrings are parsed as Google style: ``Args:`` descriptions are merged with the
 real signature (types/defaults come from the code), and ``Returns:``/``Raises:``/
@@ -19,20 +16,18 @@ from source every time.
 
 from __future__ import annotations
 
+import argparse
 import logging
-import os
 import re
 import sys
-import tempfile
 from pathlib import Path
 
 import griffe
 from griffe import DocstringSectionKind as Kind
 from griffe import ParameterKind, Parser
+from pages import CONTENT, write_pages
 
-ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "src"
-OUT = ROOT / "site" / "src" / "content" / "docs" / "api"
+OUT = CONTENT / "api"
 PACKAGE = "mlx_atomistic"
 
 # Subpackages whose internals we do not surface as reference pages.
@@ -466,133 +461,13 @@ class _DriftHandler(logging.Handler):
             self.drift.append(message)
 
 
-def _atomic_write_bytes(target: Path, payload: bytes) -> None:
-    """Write ``payload`` to ``target`` via same-directory temp file replace."""
-
-    tmp_path: Path | None = None
-    try:
-        with tempfile.NamedTemporaryFile(
-            mode="wb",
-            dir=target.parent,
-            prefix=f".{target.name}.tmp-",
-            delete=False,
-        ) as handle:
-            tmp_path = Path(handle.name)
-            handle.write(payload)
-            handle.flush()
-        os.replace(tmp_path, target)
-        tmp_path = None
-    finally:
-        if tmp_path is not None:
-            tmp_path.unlink(missing_ok=True)
-
-
-def _reject_symlinks_in_scope(out_dir: Path, expected: dict[Path, str]) -> None:
-    """Fail closed if any symlink appears inside the generated API directory."""
-
-    out_abs = os.path.abspath(str(out_dir))
-    root_abs = os.path.abspath(str(ROOT))
-    if os.path.islink(out_abs):
-        msg = f"refusing to manage symlinked output directory: {out_abs}"
-        raise RuntimeError(msg)
-    try:
-        rel_out = os.path.relpath(out_abs, root_abs)
-    except ValueError:
-        rel_out = ".."
-    if rel_out != ".." and not rel_out.startswith(".." + os.sep):
-        cursor = root_abs
-        for part in Path(rel_out).parts:
-            cursor = os.path.join(cursor, part)
-            if os.path.islink(cursor):
-                msg = f"refusing to write through symlinked path component: {cursor}"
-                raise RuntimeError(msg)
-
-    for target in expected:
-        target_abs = os.path.abspath(str(target))
-        if os.path.islink(target_abs):
-            msg = f"refusing to overwrite symlinked file: {target_abs}"
-            raise RuntimeError(msg)
-        try:
-            rel_target = os.path.relpath(target_abs, out_abs)
-        except ValueError:
-            rel_target = ".."
-        if rel_target != ".." and not rel_target.startswith(".." + os.sep):
-            cursor = out_abs
-            for part in Path(rel_target).parts:
-                cursor = os.path.join(cursor, part)
-                if os.path.islink(cursor):
-                    msg = f"refusing to write through symlinked path component: {cursor}"
-                    raise RuntimeError(msg)
-
-    if not os.path.exists(out_abs):
-        return
-    for dirpath, dirnames, filenames in os.walk(out_abs, followlinks=False):
-        if os.path.islink(dirpath):
-            msg = f"refusing to traverse symlinked directory: {dirpath}"
-            raise RuntimeError(msg)
-        for dirname in dirnames:
-            full_dir = os.path.join(dirpath, dirname)
-            if os.path.islink(full_dir):
-                msg = f"refusing to manage symlinked directory: {full_dir}"
-                raise RuntimeError(msg)
-        for filename in filenames:
-            full_file = os.path.join(dirpath, filename)
-            if os.path.islink(full_file):
-                msg = f"refusing to manage symlinked file: {full_file}"
-                raise RuntimeError(msg)
-
-
-def _sync_generated_tree(out_dir: Path, expected: dict[Path, str]) -> tuple[int, int]:
-    """Incrementally sync generated API files without touching unchanged bytes."""
-
-    out_abs = os.path.abspath(str(out_dir))
-    _reject_symlinks_in_scope(out_dir, expected)
-    expected_abs = {os.path.abspath(str(path)) for path in expected}
-    updated = 0
-    pruned = 0
-
-    for target, content in expected.items():
-        target_abs = Path(os.path.abspath(str(target)))
-        payload = content.encode("utf-8")
-        if (
-            target_abs.is_file()
-            and not os.path.islink(target_abs)
-            and target_abs.read_bytes() == payload
-        ):
-            continue
-        target_abs.parent.mkdir(parents=True, exist_ok=True)
-        _atomic_write_bytes(target_abs, payload)
-        updated += 1
-
-    if os.path.isdir(out_abs) and not os.path.islink(out_abs):
-        stale_md: list[str] = []
-        for dirpath, _dirnames, filenames in os.walk(out_abs, followlinks=False):
-            if os.path.islink(dirpath):
-                continue
-            for filename in filenames:
-                if not filename.endswith(".md"):
-                    continue
-                full_file = os.path.join(dirpath, filename)
-                if os.path.islink(full_file) or not os.path.isfile(full_file):
-                    continue
-                if full_file not in expected_abs:
-                    stale_md.append(full_file)
-        for orphan_abs in sorted(stale_md):
-            if not os.path.islink(orphan_abs):
-                os.unlink(orphan_abs)
-                pruned += 1
-        for dirpath, _dirnames, _filenames in os.walk(out_abs, topdown=False, followlinks=False):
-            if dirpath == out_abs or os.path.islink(dirpath):
-                continue
-            try:
-                os.rmdir(dirpath)
-            except OSError:
-                continue
-
-    return updated, pruned
-
-
 def main() -> None:
+    """Generate the API pages from a project checkout."""
+
+    parser = argparse.ArgumentParser(description="Render the API reference.")
+    parser.add_argument("project", type=Path, help="mlx-atomistic checkout to read")
+    source = parser.parse_args().project.resolve() / "src"
+
     # Fail the build if a docstring documents a parameter the signature no longer
     # has. Structural auto-sync cannot catch rename-style drift.
     drift = _DriftHandler()
@@ -600,7 +475,7 @@ def main() -> None:
     griffe_logger.addHandler(drift)
     griffe_logger.setLevel(logging.WARNING)
 
-    package = griffe.load(PACKAGE, search_paths=[str(SRC)], docstring_parser=Parser.google)
+    package = griffe.load(PACKAGE, search_paths=[str(source)], docstring_parser=Parser.google)
     modules = sorted(set(iter_target_modules(package)), key=lambda m: order_for(m.path))
 
     expected: dict[Path, str] = {}
@@ -655,11 +530,8 @@ def main() -> None:
             print(f"  - {message}", file=sys.stderr)
         sys.exit(1)
 
-    updated, pruned = _sync_generated_tree(OUT, expected)
-    print(
-        f"Generated {len(written)} API page(s) into {OUT.relative_to(ROOT)} "
-        f"({updated} updated, {pruned} pruned)"
-    )
+    updated, removed = write_pages(OUT, (".",), expected)
+    print(f"Generated {len(written)} API page(s) ({updated} updated, {removed} removed)")
 
 
 if __name__ == "__main__":

@@ -47,7 +47,7 @@ export async function buildWorkspace(root = workspaceRoot, registry) {
       for (const directory of [preview, production]) {
         const marker = join(directory, site.publicPath.slice(1), '.well-known')
         await mkdir(marker, {recursive: true})
-        await writeFile(join(marker, 'publisher.json'), JSON.stringify({repository: 'appautomaton/appautomaton.github.io', sourceRevision: revision.status === 0 ? revision.stdout.trim() : null, site: site.id, sourceDir: site.sourceDir}) + '\n')
+        await writeFile(join(marker, 'publisher.json'), JSON.stringify({repository: 'appautomaton/appautomaton.github.io', sourceRevision: revision.status === 0 ? revision.stdout.trim() : null, site: site.id, sourceDir: site.sourceDir, source: site.source}) + '\n')
       }
     }
     await writeDiscovery(preview, registry)
