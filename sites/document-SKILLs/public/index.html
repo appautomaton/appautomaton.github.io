@@ -46,7 +46,8 @@ const carry=(e,url)=>{const v=e.viewTransition;if(!v)return;if(r.dataset.motion=
 addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.url));addEventListener('pageswap',e=>carry(e,e.activation?.entry.url))})()</script>
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
 <link rel="apple-touch-icon" href="assets/touch-icon.png">
-<link rel="preload" href="assets/fonts/savate.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f%5B0%5D=cabinet-grotesk@500,700&amp;f%5B1%5D=switzer@400,500,600&amp;display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <script type="module" src="assets/page.js"></script>
 </head>
@@ -230,7 +231,7 @@ for s in docx pdf pptx xlsx; do ln -s "$PWD/$s" ~/.codex/skills/$s; done</code><
   </div>
   <footer>
     <p>The skills are free under the <a href="https://github.com/appautomaton/document-SKILLs/blob/master/LICENSE">MIT license</a> and adapted from <a href="https://github.com/anthropics/skills">Anthropic’s skills</a>. The four files on this page were made with them.</p>
-    <p>Set in <a href="https://github.com/maxesnee/savate">Savate</a> by Max Esnée. The contract is in Noto Serif SC and Source Serif.</p>
+    <p>Set in Cabinet Grotesk and Switzer from <a href="https://www.fontshare.com/">Fontshare</a>. The contract is in Source Serif.</p>
     <p><a href="https://appautomaton.com/">More from App Automaton</a></p>
   </footer>
 </section>

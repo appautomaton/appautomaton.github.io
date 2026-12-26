@@ -44,8 +44,8 @@ const carry=(e,url)=>{const v=e.viewTransition;if(!v)return;if(r.dataset.motion=
 addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.url));addEventListener('pageswap',e=>carry(e,e.activation?.entry.url))})()</script>
 <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
 <link rel="apple-touch-icon" href="../assets/touch-icon.png">
-<link rel="preload" href="../assets/fonts/savate.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/title-zh.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f%5B0%5D=cabinet-grotesk@500,700&amp;f%5B1%5D=switzer@400,500,600&amp;display=swap">
 <link rel="stylesheet" href="../assets/style.css">
 <script type="module" src="../assets/page.js"></script>
 </head>
@@ -233,7 +233,7 @@ for s in docx pdf pptx xlsx; do ln -s "$PWD/$s" ~/.codex/skills/$s; done</code><
   </div>
   <footer>
     <p>这些 skill 以 <a href="https://github.com/appautomaton/document-SKILLs/blob/master/LICENSE">MIT 许可证</a>开源，改编自 <a href="https://github.com/anthropics/skills">Anthropic 的 skill</a>。页面上的四个文件都是用它们做的。</p>
-    <p>西文用的是 Max Esnée 设计的 <a href="https://github.com/maxesnee/savate">Savate</a>，中文标题用的是 Dela Gothic One，合同用的是 Noto Serif SC 和 Source Serif。</p>
+    <p>西文字体是 <a href="https://www.fontshare.com/">Fontshare</a> 的 Cabinet Grotesk 和 Switzer，合同用的是 Noto Serif SC 和 Source Serif。</p>
     <p><a href="https://appautomaton.com/">App Automaton 的其他项目</a></p>
   </footer>
 </section>

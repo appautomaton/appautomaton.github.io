@@ -37,14 +37,13 @@ them again when the headline or a colour changes.
 
 ## Type
 
-Savate by Max Esnée, Noto Serif SC and Source Serif 4 are under the SIL Open Font License. The
-licences are next to the fonts. The two serif files hold only the letters of the contract, so
-new words in the contract need new files.
+Headings are in Cabinet Grotesk, which the poster on the homepage uses too. Everything people
+read is in Switzer. Both load from [Fontshare](https://www.fontshare.com/) under its free font
+license, and their files are not in this repository. Chinese text is in the font of the system.
 
-The headings of the Chinese edition are in Dela Gothic One, under the same license.
-`title-zh.woff2` holds only the characters of those headings, so a new heading needs a new
-file. The font is Japanese and lacks some simplified characters, 查 and 给 among them. Check a
-heading before you settle on it.
+Noto Serif SC and Source Serif 4 are under the SIL Open Font License. The licences are next to
+the fonts. The two serif files hold only the letters of the contract, so
+new words in the contract need new files.
 
 ## The two editions
 
