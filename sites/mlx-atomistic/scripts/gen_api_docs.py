@@ -125,6 +125,9 @@ _PREP_INTEGRATION_MODULES = frozenset(
     }
 )
 
+# The longest signature that stays on one line, in characters.
+SIGNATURE_WIDTH = 64
+
 _VAR_POSITIONAL = ParameterKind.var_positional
 _VAR_KEYWORD = ParameterKind.var_keyword
 _KEYWORD_ONLY = ParameterKind.keyword_only
@@ -202,7 +205,9 @@ def parse_doc(obj) -> dict:
     return out
 
 
-def param_list(func, *, is_method: bool = False) -> str:
+def signature(start: str, func, *, is_method: bool = False, returns: str = "") -> str:
+    """Write a signature on one line, or with one parameter per line when it is long."""
+
     parts: list[str] = []
     star_done = False
     for p in func.parameters:
@@ -222,7 +227,12 @@ def param_list(func, *, is_method: bool = False) -> str:
         if p.default is not None:
             tok += f" = {p.default}"
         parts.append(tok)
-    return "(" + ", ".join(parts) + ")"
+    line = f"{start}({', '.join(parts)}){returns}"
+    if len(line) <= SIGNATURE_WIDTH or not parts:
+        return line
+    indent = " " * (len(start) - len(start.lstrip()))
+    rows = "".join(f"{indent}    {part},\n" for part in parts)
+    return f"{start}(\n{rows}{indent}){returns}"
 
 
 def render_params_table(func, descriptions: dict, *, is_method: bool = False) -> list[str]:
@@ -285,9 +295,8 @@ def render_examples(doc: dict) -> list[str]:
 
 def render_function(func, *, level: int = 3, is_method: bool = False) -> list[str]:
     doc = parse_doc(func)
-    sig = f"def {func.name}{param_list(func, is_method=is_method)}"
-    if func.returns is not None:
-        sig += f" -> {func.returns}"
+    returns = f" -> {func.returns}" if func.returns is not None else ""
+    sig = signature(f"def {func.name}", func, is_method=is_method, returns=returns)
     lines = [f"{'#' * level} `{func.name}`", "", "```python", sig, "```", ""]
     if doc["summary"]:
         lines += [doc["summary"], ""]
@@ -306,7 +315,7 @@ def render_class(cls, *, level: int = 3) -> list[str]:
     lines = [f"{'#' * level} `{cls.name}`", "", "```python", header]
     init = cls.members.get("__init__")
     if init is not None and getattr(init, "is_function", False):
-        lines.append(f"    def __init__{param_list(init, is_method=True)}")
+        lines.append(signature("    def __init__", init, is_method=True))
     lines.append("```")
     lines.append("")
     if doc["summary"]:

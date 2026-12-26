@@ -1,114 +1,200 @@
-/* mlx-atomistic docs — Apple-Native (HIG) identity, light-first.
-   System font stack renders real SF Pro / SF Mono on Apple devices. */
+/* The guides and the API reference. The hues come from public/home/colours.js, so these
+   pages keep the colours of the homepage. Here they stay quiet: this is for reading. */
 
 :root {
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display",
-    "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Monaco,
-    Consolas, monospace;
-
-  --sl-font: var(--font-sans);
-  --sl-font-mono: var(--font-mono);
-
-  /* Slightly tighter scientific type scale. */
-  --sl-text-base: 0.9375rem;
-  --sl-text-h1: clamp(2rem, 4vw, 2.75rem);
+  --hue: 268;
+  --chroma: 1;
+  --fold: 268;
+  --lean: 226;
+  --vivid: 1;
+  --lift: 0;
+  --title: Gambarino, Georgia, serif;
+  --sl-font: Switzer, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --sl-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sl-text-body: 1.0625rem;
+  --sl-text-code: 0.9em;
+  --sl-line-height: 1.65;
+  --sl-content-width: 47rem;
+  --sl-sidebar-width: 18.5rem;
+  --sl-text-h1: clamp(2.5rem, 4.6vw, 3.75rem);
+  --sl-text-h2: clamp(1.9rem, 2.8vw, 2.375rem);
+  --sl-text-h3: 1.3125rem;
+  --sl-text-h4: 1.125rem;
+  --sl-shadow-sm: none;
+  --sl-shadow-md: none;
 }
 
-/* ---------- Light theme (primary) ---------- */
 :root,
-[data-theme="light"] {
-  --sl-color-bg: #fbfbfd;
-  --sl-color-bg-nav: rgba(251, 251, 253, 0.8);
-  --sl-color-bg-sidebar: #fbfbfd;
-  --sl-color-bg-inline-code: #f0f0f3;
-  --sl-color-bg-input: #ffffff;
-
-  --sl-color-white: #1d1d1f;
-  --sl-color-gray-1: #1d1d1f;
-  --sl-color-gray-2: #424245;
-  --sl-color-gray-3: #6e6e73;
-  --sl-color-gray-4: #86868b;
-  --sl-color-gray-5: #d2d2d7;
-  --sl-color-gray-6: #e8e8ed;
-  --sl-color-gray-7: #f0f0f3;
-  --sl-color-black: #ffffff;
-
-  --sl-color-accent: #0c8c7e;
-  --sl-color-accent-low: rgba(12, 140, 126, 0.1);
-  --sl-color-accent-high: #0a6f63;
-  --sl-color-text-accent: #0a6f63;
-  --sl-color-text-invert: #ffffff;
-
-  --sl-color-hairline: #d2d2d7;
-  --sl-color-hairline-light: #e8e8ed;
+:root[data-theme="light"] {
+  --sl-color-bg: oklch(0.985 calc(0.004 * var(--chroma)) var(--hue));
+  --sl-color-bg-nav: var(--sl-color-bg);
+  --sl-color-bg-sidebar: var(--sl-color-bg);
+  --sl-color-bg-inline-code: oklch(0.945 calc(0.012 * var(--chroma)) var(--hue));
+  --sl-color-white: oklch(0.2 calc(0.08 * var(--chroma)) var(--hue));
+  --sl-color-gray-1: oklch(0.25 calc(0.07 * var(--chroma)) var(--hue));
+  --sl-color-gray-2: oklch(0.31 calc(0.05 * var(--chroma)) var(--hue));
+  --sl-color-gray-3: oklch(0.47 calc(0.04 * var(--chroma)) var(--hue));
+  --sl-color-gray-4: oklch(0.6 calc(0.03 * var(--chroma)) var(--hue));
+  --sl-color-gray-5: oklch(0.87 calc(0.014 * var(--chroma)) var(--hue));
+  --sl-color-gray-6: oklch(0.95 calc(0.01 * var(--chroma)) var(--hue));
+  --sl-color-gray-7: oklch(0.965 calc(0.008 * var(--chroma)) var(--hue));
+  --sl-color-black: #fff;
+  --sl-color-accent-low: oklch(0.93 calc(0.035 * var(--chroma)) var(--hue));
+  --sl-color-accent: oklch(0.42 calc(0.27 * var(--chroma)) var(--hue));
+  --sl-color-accent-high: oklch(0.34 calc(0.2 * var(--chroma)) var(--hue));
+  --sl-color-text-accent: var(--sl-color-accent);
+  --sl-color-hairline: oklch(0.9 calc(0.012 * var(--chroma)) var(--hue));
+  --sl-color-hairline-light: var(--sl-color-hairline);
+  --sl-color-hairline-shade: var(--sl-color-hairline);
+  --mark-1: oklch(calc(0.64 + var(--lift) * 0.8) calc(0.2 * var(--vivid)) var(--fold));
+  --mark-2: oklch(calc(0.44 + var(--lift)) calc(0.29 * var(--vivid)) var(--fold));
+  --mark-3: oklch(calc(0.25 + var(--lift) * 0.4) calc(0.17 * var(--vivid)) var(--fold));
+  --mark-4: oklch(0.96 calc(0.06 * var(--vivid)) var(--lean));
+  --mark-5: oklch(calc(0.75 + var(--lift) * 0.8) calc(0.15 * var(--vivid)) var(--lean));
+  --mark-6: oklch(calc(0.56 + var(--lift)) calc(0.2 * var(--vivid)) var(--lean));
 }
 
-/* ---------- Dark theme ---------- */
-[data-theme="dark"] {
-  --sl-color-bg: #000000;
-  --sl-color-bg-nav: rgba(10, 10, 11, 0.8);
-  --sl-color-bg-sidebar: #0a0a0b;
-  --sl-color-bg-inline-code: #1c1c1e;
-  --sl-color-bg-input: #161617;
-
-  --sl-color-white: #f5f5f7;
-  --sl-color-gray-1: #f5f5f7;
-  --sl-color-gray-2: #c7c7cc;
-  --sl-color-gray-3: #a1a1a6;
-  --sl-color-gray-4: #86868b;
-  --sl-color-gray-5: #2a2a2c;
-  --sl-color-gray-6: #1c1c1e;
-  --sl-color-gray-7: #161617;
-  --sl-color-black: #000000;
-
-  --sl-color-accent: #4fd8c6;
-  --sl-color-accent-low: rgba(79, 216, 198, 0.14);
-  --sl-color-accent-high: #7fe6d8;
-  --sl-color-text-accent: #5fe0cf;
-  --sl-color-text-invert: #06231e;
-
-  --sl-color-hairline: #2a2a2c;
-  --sl-color-hairline-light: #1c1c1e;
+:root[data-theme="dark"] {
+  --sl-color-bg: oklch(0.205 calc(0.028 + 0.032 * var(--chroma)) var(--hue));
+  --sl-color-bg-inline-code: oklch(0.285 calc(0.03 + 0.045 * var(--chroma)) var(--hue));
+  --sl-color-white: #fff;
+  --sl-color-gray-1: oklch(0.96 calc(0.012 * var(--chroma)) var(--hue));
+  --sl-color-gray-2: oklch(0.89 calc(0.025 * var(--chroma)) var(--hue));
+  --sl-color-gray-3: oklch(0.76 calc(0.045 * var(--chroma)) var(--hue));
+  --sl-color-gray-4: oklch(0.6 calc(0.06 * var(--chroma)) var(--hue));
+  --sl-color-gray-5: oklch(0.35 calc(0.08 * var(--chroma)) var(--hue));
+  --sl-color-gray-6: oklch(0.26 calc(0.03 + 0.04 * var(--chroma)) var(--hue));
+  --sl-color-gray-7: oklch(0.24 calc(0.03 + 0.036 * var(--chroma)) var(--hue));
+  --sl-color-black: oklch(0.2 calc(0.06 * var(--chroma)) var(--hue));
+  --sl-color-accent-low: oklch(0.32 calc(0.12 * var(--chroma)) var(--hue));
+  --sl-color-accent: oklch(0.7 calc(0.15 * var(--chroma)) var(--hue));
+  --sl-color-accent-high: oklch(0.88 calc(0.07 * var(--chroma)) var(--hue));
+  --sl-color-text-accent: oklch(0.82 calc(0.11 * var(--chroma)) var(--hue));
+  --sl-color-hairline: oklch(0.31 calc(0.025 + 0.045 * var(--chroma)) var(--hue));
+  --mark-1: #fff;
+  --mark-2: oklch(0.85 calc(0.1 * var(--vivid)) var(--fold));
+  --mark-3: oklch(0.66 calc(0.17 * var(--vivid)) var(--fold));
+  --mark-4: #fff;
+  --mark-5: oklch(0.89 calc(0.09 * var(--vivid)) var(--lean));
+  --mark-6: oklch(0.74 calc(0.13 * var(--vivid)) var(--lean));
 }
 
-body {
-  letter-spacing: -0.01em;
-  -webkit-font-smoothing: antialiased;
+/* The bar at the top */
+.site-title {
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--sl-color-white);
+  font: 400 1.625rem/1 var(--title);
+  letter-spacing: -0.012em;
 }
-
-/* Tighter, Apple-like display headings. */
-.sl-markdown-content h1,
-.sl-markdown-content h2,
-.sl-markdown-content h3 {
-  letter-spacing: -0.025em;
-  font-weight: 600;
+.site-title .mark {
+  width: 2.1rem;
+  height: 2.1rem;
 }
-
-/* Soft cards and code blocks — border over heavy shadow. */
-.card,
-.sl-card {
-  border: 1px solid var(--sl-color-hairline-light);
-  border-radius: 16px;
-  box-shadow: none;
-}
-
-:where(.expressive-code pre),
-.sl-markdown-content :not(pre) > code {
-  border-radius: 10px;
-}
-:where(.expressive-code pre) {
-  border: 1px solid var(--sl-color-hairline-light);
-}
-
-/* Rounded, soft search input. */
 site-search button {
-  border-radius: 12px !important;
+  border-color: transparent !important;
+  border-radius: 2rem !important;
+  background-color: var(--sl-color-gray-6) !important;
 }
 
-/* Current-page sidebar link: a legible tinted highlight instead of an opaque
-   accent pill that hid its own label. */
-a[aria-current="page"] {
-  color: var(--sl-color-text-accent) !important;
-  background-color: var(--sl-color-accent-low) !important;
+@media (max-width: 50rem) {
+  site-search button {
+    background: none !important;
+  }
+}
+
+/* Space separates the columns, so they need no lines. */
+.header,
+.sidebar-pane,
+.right-sidebar,
+.content-panel + .content-panel,
+.top-level li {
+  border-color: transparent !important;
+}
+.content-panel + .content-panel {
+  padding-top: 0;
+}
+.right-sidebar-panel h2 {
+  color: var(--sl-color-gray-3);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+/* The list of pages */
+.sidebar-content .large,
+.sidebar-content summary {
+  font-size: 1rem;
+  font-weight: 500;
+}
+.sidebar-content a {
+  border-radius: 0.375rem;
+}
+.sidebar-content a[aria-current="page"] {
+  background-color: var(--sl-color-accent-low);
+  color: var(--sl-color-text-accent);
+  font-weight: 500;
+}
+
+/* The text */
+.sl-markdown-content strong,
+.sl-markdown-content b {
+  font-weight: 500;
+  color: var(--sl-color-white);
+}
+h1#_top,
+.sl-markdown-content h2 {
+  font-family: var(--title);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h1#_top {
+  line-height: 1;
+}
+.sl-markdown-content h2 {
+  line-height: 1.05;
+}
+.sl-markdown-content :is(h3, h4, h5) {
+  font-weight: 500;
+  letter-spacing: -0.012em;
+}
+.sl-markdown-content :not(h1, h2, h3, h4, h5, h6) + :is(h2, .sl-heading-wrapper.level-h2) {
+  margin-top: 3.5rem;
+}
+.sl-markdown-content :not(pre) > code {
+  border-radius: 0.3em;
+  overflow-wrap: anywhere;
+}
+/* A heading that is a name of code needs no box around the name. */
+.sl-markdown-content :is(h2, h3, h4) code {
+  padding: 0;
+  background: none;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.sl-markdown-content table {
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+.sl-markdown-content :is(th, td) {
+  border-bottom-color: var(--sl-color-hairline);
+  vertical-align: top;
+}
+.sl-markdown-content thead th {
+  color: var(--sl-color-gray-3);
+  font-weight: 400;
+}
+/* A table of names and types is calmer without a box around each of them. */
+.sl-markdown-content td code {
+  padding: 0;
+  background: none;
+  overflow-wrap: break-word;
+}
+.sl-markdown-content td:first-child code {
+  white-space: nowrap;
+}
+.expressive-code pre {
+  line-height: 1.6;
 }

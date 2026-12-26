@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mlx-atomistic: molecular simulation on Apple Silicon</title>
+  <meta name="description" content="Molecular dynamics, density functional theory and machine-learned potentials for Apple Silicon. Runs on the GPU in your Mac with MLX and Metal. No CUDA, server or cloud.">
+  <link rel="canonical" href="https://appautomaton.com/mlx-atomistic/">
+  <meta name="theme-color" content="#ebedf4">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="mlx-atomistic">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://appautomaton.com/mlx-atomistic/">
+  <meta property="og:title" content="mlx-atomistic: molecular simulation on Apple Silicon">
+  <meta property="og:description" content="Molecular dynamics, density functional theory and machine-learned potentials for Apple Silicon. Runs on the GPU in your Mac with MLX and Metal. No CUDA, server or cloud.">
+  <meta property="og:image" content="https://appautomaton.com/mlx-atomistic/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A blue protein in open water, beside the words Simulate molecules on your Mac">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="mlx-atomistic: molecular simulation on Apple Silicon">
+  <meta name="twitter:description" content="Molecular dynamics, density functional theory and machine-learned potentials for Apple Silicon. Runs on the GPU in your Mac with MLX and Metal. No CUDA, server or cloud.">
+  <meta name="twitter:image" content="https://appautomaton.com/mlx-atomistic/og.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f%5B0%5D=gambarino@400&amp;f%5B1%5D=switzer@400,500&amp;display=swap">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('starlight-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')</script>
+  <meta name="colours" content="drawn on reload">
+  <script src="home/colours.js"></script>
+  <link rel="stylesheet" href="home/home.css">
+  <script type="module" src="home/home.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://appautomaton.com/#org","name":"App Automaton","url":"https://appautomaton.com","description":"Open skills, harnesses, and on-device tools for engineering with AI coding agents."},{"@type":"WebSite","@id":"https://appautomaton.com/mlx-atomistic/#website","url":"https://appautomaton.com/mlx-atomistic/","name":"mlx-atomistic","description":"Molecular dynamics, density functional theory and machine-learned potentials for Apple Silicon. Runs on the GPU in your Mac with MLX and Metal. No CUDA, server or cloud.","inLanguage":"en","publisher":{"@id":"https://appautomaton.com/#org"},"isPartOf":{"@id":"https://appautomaton.com/#org"}},{"@type":"SoftwareSourceCode","@id":"https://appautomaton.com/mlx-atomistic/#project","name":"mlx-atomistic","alternateName":["MLX Atomistic","mlx atomistic"],"description":"Molecular dynamics, density functional theory and machine-learned potentials for Apple Silicon. Runs on the GPU in your Mac with MLX and Metal. No CUDA, server or cloud.","url":"https://appautomaton.com/mlx-atomistic/","codeRepository":"https://github.com/appautomaton/mlx-atomistic","programmingLanguage":"Python","runtimePlatform":"MLX / Metal","operatingSystem":"macOS (Apple Silicon)","license":"https://opensource.org/licenses/MIT","author":{"@id":"https://appautomaton.com/#org"},"maintainer":{"@id":"https://appautomaton.com/#org"},"isPartOf":{"@id":"https://appautomaton.com/#org"}}]}</script>
+</head>
+<body>
+  <main>
+    <section class="stage">
+      <canvas aria-hidden="true"></canvas>
+      <header class="top">
+        <a class="name" href="/mlx-atomistic/" data-dry="10"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><radialGradient id="m1" gradientUnits="userSpaceOnUse" cx="18.0" cy="15.4" r="40.9"><stop offset="0" stop-color="var(--mark-1)"/><stop offset="0.45" stop-color="var(--mark-2)"/><stop offset="0.96" stop-color="var(--mark-3)"/></radialGradient><radialGradient id="m2" gradientUnits="userSpaceOnUse" cx="36.7" cy="9.3" r="28.8"><stop offset="0" stop-color="var(--mark-4)"/><stop offset="0.45" stop-color="var(--mark-5)"/><stop offset="0.96" stop-color="var(--mark-6)"/></radialGradient><radialGradient id="m3" gradientUnits="userSpaceOnUse" cx="26.6" cy="36.9" r="28.8"><stop offset="0" stop-color="var(--mark-4)"/><stop offset="0.45" stop-color="var(--mark-5)"/><stop offset="0.96" stop-color="var(--mark-6)"/></radialGradient><path fill="url(#m1)" d="M33.02 2.17A26.41 26.41 0 0 0 15.18 51.18L51.90 39.43A26.41 26.41 0 0 0 53.60 34.77Z"/><path fill="url(#m2)" d="M54.41 33.44A18.60 18.60 0 0 0 34.57 2.01Z"/><path fill="url(#m3)" d="M16.27 52.29A18.60 18.60 0 0 0 51.67 40.97Z"/></svg>mlx-atomistic</a>
+        <nav aria-label="Primary" data-dry="10">
+          <a href="/mlx-atomistic/overview/">Guides</a>
+          <a href="/mlx-atomistic/api/">API</a>
+          <a href="/mlx-atomistic/benchmarks/">Benchmarks</a>
+          <a href="https://github.com/appautomaton/mlx-atomistic">GitHub</a>
+        </nav>
+      </header>
+      <div class="title">
+        <h1 data-dry="14">Simulate molecules on your Mac</h1>
+        <p data-dry="16">Molecular dynamics, density functional theory and <span class="whole">machine-learned</span> potentials, computed on the Apple GPU with MLX and Metal.</p>
+        <div class="actions" data-dry="16">
+          <a class="button" href="/mlx-atomistic/overview/">Read the guide</a>
+          <a href="#install">Install it</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="run">
+      <h2>What you can run</h2>
+      <ul>
+        <li>
+          <canvas data-shape="water" role="img" aria-label="A drop of liquid water"></canvas>
+          <h3><a href="/mlx-atomistic/mm/production-md/">Molecular dynamics</a></h3>
+          <p>Proteins, membranes and water in motion. AMBER and CHARMM force fields, full electrostatics, at constant temperature or pressure.</p>
+        </li>
+        <li>
+          <canvas data-shape="silicon" role="img" aria-label="A block of silicon crystal"></canvas>
+          <h3><a href="/mlx-atomistic/dft/dft-production-core/">Density functional theory</a></h3>
+          <p>The electrons in a crystal. PBE with plane waves and spin, then forces, stress, bands and phonons.</p>
+        </li>
+        <li>
+          <canvas data-shape="molecule" role="img" aria-label="ejm_31, a small kinase inhibitor"></canvas>
+          <h3><a href="/mlx-atomistic/project/pet-mad/">Machine-learned potentials</a></h3>
+          <p>Forces from a trained network. AceFF-2.0 for small molecules, PET-MAD for most of the periodic table. No PyTorch.</p>
+        </li>
+        <li>
+          <canvas data-shape="chignolin" role="img" aria-label="Chignolin, a protein of ten residues"></canvas>
+          <h3><a href="https://github.com/appautomaton/mlx-atomistic/blob/main/scripts/demo_bioemu2_chignolin.py">Protein shapes</a></h3>
+          <p>A fold drawn from its sequence. BioEmu-2 runs as a demo for chignolin, a protein of ten residues.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="pair">
+      <div>
+        <h2>Speed and accuracy</h2>
+        <p>Measured on an Apple M5 Max. The ledgers have every setting, and the comparison with <a href="/mlx-atomistic/benchmarks/md-performance-decisions-m5max/">OpenMM</a> and with <a href="/mlx-atomistic/benchmarks/dft-material-validation/">all-electron PBE</a>.</p>
+      </div>
+      <div class="tables">
+        <table>
+          <caption>Molecular dynamics with PME, 4 fs per step</caption>
+          <thead><tr><th scope="col">System</th><th scope="col">Atoms</th><th scope="col">Median step</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">DHFR in water</th><td>23,558</td><td>0.569 ms</td></tr>
+            <tr><th scope="row">GPCRmd 729</th><td>92,001</td><td>1.948 ms</td></tr>
+            <tr><th scope="row">JAC supercell</th><td>94,232</td><td>1.817 ms</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <caption>Lattice constant from periodic DFT</caption>
+          <thead><tr><th scope="col">Crystal</th><th scope="col">Result</th><th scope="col">Error</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Silicon</th><td>5.461 Å</td><td>0.17%</td></tr>
+            <tr><th scope="row">Diamond</th><td>3.574 Å</td><td>0.08%</td></tr>
+            <tr><th scope="row">Aluminium</th><td>4.040 Å</td><td>0.02%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pair" id="install">
+      <div>
+        <h2>Install it</h2>
+        <p>You need a Mac with Apple Silicon, Python 3.13 and <a href="https://docs.astral.sh/uv/">uv</a>. This is alpha software, and its interfaces still change.</p>
+      </div>
+      <div class="commands">
+        <div>
+          <p>Add the current source to your project. The guides follow tested commits on main.</p>
+          <pre><code>uv add "mlx-atomistic @ git+https://github.com/appautomaton/mlx-atomistic"</code></pre>
+          <button class="copy" type="button" hidden>Copy</button>
+        </div>
+        <div>
+          <p>Or add the last release from PyPI, which has fewer features.</p>
+          <pre><code>uv add mlx-atomistic</code></pre>
+          <button class="copy" type="button" hidden>Copy</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Free software under the MIT license, made by <a href="https://appautomaton.com/" rel="me">App Automaton</a>.</p>
+    <p><a href="https://github.com/appautomaton/mlx-atomistic">GitHub</a> <a href="https://pypi.org/project/mlx-atomistic/">PyPI</a> <a href="/mlx-atomistic/llms.txt">llms.txt</a> <button class="theme" type="button" hidden>Use dark colours</button></p>
+  </footer>
+</body>
+</html>

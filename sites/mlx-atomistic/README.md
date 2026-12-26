@@ -12,14 +12,17 @@ site. Nobody needs to install packages or build it on their own machine.
 
 | Path | Purpose |
 | --- | --- |
-| `site/` | Astro and Starlight template. `src/pages/index.astro` is the homepage |
+| `site/public/index.html`, `site/public/home/` | The homepage. Plain HTML, CSS and JavaScript |
+| `site/` | Astro and Starlight template for the guides and the API reference |
+| `making/` | Script that takes the shapes on the homepage from finished calculations |
 | `scripts/` | Render the guides and docstrings, and check the finished build |
 | `source.json` | Project, the first commit to build, and which build to publish |
 | `public/` | Files used before the first release, and by a local build |
 
 ## Refresh the published site
 
-GitHub refreshes the site on a schedule, on odd days of the month at 05:17 UTC.
+GitHub refreshes the site on a schedule, on odd days of the month after 05:17 UTC.
+It often starts such a run several hours late.
 After a month that ends on an odd day, the next run follows one day later. To
 refresh now, run this from any folder:
 
@@ -57,6 +60,24 @@ is `newest` again, and nothing is deleted. `none` publishes the files in `public
 
 The schedule makes no new build while one is held. A refresh by hand does, and that
 build goes live once the value is `newest` again.
+
+## Change the homepage
+
+Serve the folder and edit the files. This needs no packages and no build, and it
+writes nothing to the disk:
+
+```sh
+python3 -m http.server --directory sites/mlx-atomistic/site/public 8797
+# http://127.0.0.1:8797/
+```
+
+`home/colours.js` holds the colour sets. A visit draws one, and the guides keep it.
+`home/water.js` draws the molecules and stops when they come to rest. The numbers in
+the two tables are copied by hand from the
+[MD](https://appautomaton.com/mlx-atomistic/benchmarks/md-performance-decisions-m5max/)
+and [DFT](https://appautomaton.com/mlx-atomistic/benchmarks/dft-material-validation/)
+ledgers. A refresh does not update them. The structured data in `index.html` repeats
+`site/src/seo.mjs`, so change both together.
 
 ## Preview a change to the template
 

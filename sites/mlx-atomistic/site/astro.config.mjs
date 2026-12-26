@@ -1,8 +1,21 @@
+import { readFileSync } from "node:fs";
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import sitemap from "@astrojs/sitemap";
 import starlightLlmsTxt from "starlight-llms-txt";
 import { SITE, socialHead } from "./src/seo.mjs";
+
+// The API index lists the modules by subject. The sidebar uses the same groups, so that
+// it does not become one list of more than a hundred names.
+const apiIndex = readFileSync(new URL("./src/content/docs/api/index.md", import.meta.url), "utf8");
+const apiGroups = apiIndex
+  .split(/^## /m)
+  .slice(1)
+  .map((part) => ({
+    label: part.split("\n", 1)[0],
+    collapsed: true,
+    items: [...part.matchAll(/\]\(\.\/(.+?)\/\)/g)].map(([, slug]) => `api/${slug}`),
+  }));
 
 export default defineConfig({
   site: "https://appautomaton.com",
@@ -16,10 +29,7 @@ export default defineConfig({
       // Social-card image + structured-data (@graph) on every docs page; the
       // entity graph lives in src/seo.mjs so it stays identical to the landing.
       head: socialHead,
-      logo: {
-        src: "./src/assets/logo.svg",
-        replacesTitle: false,
-      },
+      components: { SiteTitle: "./src/components/SiteTitle.astro" },
       favicon: "/favicon.svg",
       social: [
         {
@@ -29,6 +39,15 @@ export default defineConfig({
         },
       ],
       customCss: ["./src/styles/custom.css"],
+      expressiveCode: {
+        defaultProps: { frame: "none" },
+        styleOverrides: {
+          borderRadius: "0.5rem",
+          borderColor: "transparent",
+          codeBackground: "var(--sl-color-gray-7)",
+          frames: { shadowColor: "transparent" },
+        },
+      },
       // Emits /llms.txt, /llms-full.txt, /llms-small.txt so an agentic harness
       // can ingest the whole library (narrative + auto-generated API) in one fetch.
       plugins: [
@@ -63,7 +82,7 @@ export default defineConfig({
         {
           label: "API Reference",
           collapsed: true,
-          items: [{ autogenerate: { directory: "api" } }],
+          items: [{ label: "All modules", slug: "api" }, ...apiGroups],
         },
       ],
     }),
@@ -81,7 +100,10 @@ export default defineConfig({
     // index it is the whole cost with none of the benefit. They stay reachable
     // through the sidebar and the generated /api/ index, which stays
     // listed here.
+    //
+    // The homepage is plain HTML in public/, which the integration does not see.
     sitemap({
+      customPages: [`${SITE}/`],
       filter: (page) =>
         page !== SITE && (!page.startsWith(`${SITE}/api/`) || page === `${SITE}/api/`),
     }),

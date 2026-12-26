@@ -1,10 +1,11 @@
-// Shared SEO/GEO constants imported by both astro.config.mjs (Starlight pages)
-// and src/pages/index.astro (the standalone landing page) so the structured-data
-// entity graph is defined exactly once and never drifts between pages.
+// Head tags for every guide and API page. The homepage in public/index.html states the
+// same entities in its own head. Change both together.
 
 export const ORIGIN = "https://appautomaton.com";
 export const SITE = `${ORIGIN}/mlx-atomistic`;
 export const REPO = "https://github.com/appautomaton/mlx-atomistic";
+const FONTS =
+  "https://api.fontshare.com/v2/css?f%5B0%5D=gambarino@400&f%5B1%5D=switzer@400,500&display=swap";
 export const OG_IMAGE = `${SITE}/og.png`;
 
 const DESCRIPTION =
@@ -90,11 +91,14 @@ export const jsonLd = {
 // og:title/og:description/twitter:title/twitter:description per page; these add
 // the image + identity tags it does not set by default.
 export const socialHead = [
+  { tag: "link", attrs: { rel: "preconnect", href: "https://cdn.fontshare.com", crossorigin: true } },
+  { tag: "link", attrs: { rel: "stylesheet", href: FONTS } },
+  { tag: "script", attrs: { src: "/mlx-atomistic/home/colours.js" } },
   { tag: "meta", attrs: { property: "og:site_name", content: "mlx-atomistic" } },
   { tag: "meta", attrs: { property: "og:image", content: OG_IMAGE } },
   { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
   { tag: "meta", attrs: { property: "og:image:height", content: "630" } },
-  { tag: "meta", attrs: { property: "og:image:alt", content: "mlx-atomistic: Apple Silicon atomistic simulation" } },
+  { tag: "meta", attrs: { property: "og:image:alt", content: "A blue protein in open water, beside the words Simulate molecules on your Mac" } },
   { tag: "meta", attrs: { name: "twitter:card", content: "summary_large_image" } },
   { tag: "meta", attrs: { name: "twitter:image", content: OG_IMAGE } },
   { tag: "script", attrs: { type: "application/ld+json" }, content: JSON.stringify(jsonLd) },
