@@ -174,17 +174,3 @@ motion.addEventListener('click', () => { const on = !moves(); keep('aa-motion', 
 calm.addEventListener('change', event => allow(!event.matches))
 theme.hidden = motion.hidden = false
 show()
-
-// A poster grows into the page of its project, and shrinks back on the way home. Only pages that
-// take part do this. For all others the browser changes pages as usual.
-function carry(event, address) {
-  const change = event.viewTransition
-  if (!change) return
-  const tile = moves() && address && tiles.find(({link}) => link.href === address.split(/[?#]/)[0])
-  if (!tile) return change.skipTransition()
-  const frame = tile.link.querySelector('.art') ?? tile.link
-  frame.style.viewTransitionName = 'poster'
-  change.finished.finally(() => { frame.style.viewTransitionName = '' })
-}
-addEventListener('pageswap', event => carry(event, event.activation?.entry.url))
-addEventListener('pagereveal', event => carry(event, globalThis.navigation?.activation?.from?.url))

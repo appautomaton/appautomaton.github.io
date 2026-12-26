@@ -63,27 +63,27 @@ function skyline(widths, heights, radius) {
     x = end
   })
   for (let i = 0; i < COLUMNS; i++) out.set(points[Math.min(i, points.length - 1)], i * 4)
-  return {row: out, used: points.length}
+  return {row: out}
 }
 
 const CARD = .02
 // Columns B to E stand as strips in a flat frame. Row 2 is at the back, row 5 at the front.
 export const CELL = [.74, .56]
 export const EDGE = {left: .98, right: .1, front: .46, back: .12}
-export const SHEET = [EDGE.left + 4 * CELL[0] + EDGE.right, EDGE.front + 4 * CELL[1] + EDGE.back]
+const SHEET = [EDGE.left + 4 * CELL[0] + EDGE.right, EDGE.front + 4 * CELL[1] + EDGE.back]
 const SIDE = SHEET[0] - EDGE.right
 const depths = [.06, ...Array(4).fill(CELL[1]), .06]
 
 const editions = {
   day: {ground: '#1f45dc', frame: '#2a52ee', strip: '#2f59f5', edit: '#ff6414', page: '#f8f5f0',
     lamp: [-5.4, 5, 5.6], aim: [2, 1.4, .2], radius: .5, key: [1.42, 1.36, 1.2], zenith: [.25, .25, .38], horizon: [.2, .19, .3], pool: [3.6, 15], spread: .42},
-  night: {ground: '#0a5f59', frame: '#0f7f76', strip: '#0f7f76', edit: '#ffb21a', page: '#ffe2c6',
+  night: {ground: '#07443f', frame: '#0a5b54', strip: '#0a5b54', edit: '#ffb21a', page: '#ffe2c6',
     lamp: [-3.6, 3.6, 4.2], aim: [2, 1.3, .2], radius: .36, key: [2, 1.45, .95], zenith: [.08, .08, .19], horizon: [.12, .07, .17], pool: [2.2, 7.4], spread: .62},
 }
 
 function build() {
   const pieces = [], add = piece => { pieces.push({lift: CARD / 2, thick: CARD, phi: 0, s0: 0, s1: 1, stretch: 1, ...piece}); return pieces.length - 1 }
-  add({name: 'ground', quads: sheet([-16, -12, 20, 22], [40, 40]), s0: -16, s1: 20, lift: -CARD / 2, ground: true, box: [-3, -3, 7, 6], texels: [300, 270]})
+  add({name: 'ground', quads: sheet([-16, -12, 20, 160], [40, 200]), s0: -16, s1: 20, lift: -CARD / 2, ground: true, box: [-3, -3, 7, 6], texels: [300, 270]})
   add({name: 'frame', quads: sheet([0, 0, ...SHEET], [3, 3], [[EDGE.left, EDGE.front, SIDE, EDGE.front + 4 * CELL[1]]]), box: [0, 0, ...SHEET], s1: SHEET[0], paint: 'frame'})
   // Each fold takes 20 places in a profile: 9 along the top, 9 up the front and 2 for the corners.
   const place = i => i / (COLUMNS - 1), end = place(5 * 20 + FOLD - 1)
@@ -352,7 +352,7 @@ export function folded(canvas) {
       if (!known.has(k)) known.set(k, put())
       return known.get(k)
     }
-    const face = piece.ground ? groups.ground : piece.applied ? groups.rest : groups.bodies
+    const face = piece.ground ? groups.ground : groups.bodies
     for (const quad of piece.quads) {
       const f = quad.map(p => vertex(p, 1)); face.push(f[0], f[1], f[2], f[0], f[2], f[3])
       if (piece.ground) continue
@@ -541,7 +541,7 @@ export function folded(canvas) {
       const lamp = light(edition)
       const rise = .84, turn = .07, far = 11, aim = [SHEET[0] / 2, SHEET[1] / 2, .22]
       const eye = along(aim, [[Math.sin(turn) * Math.cos(rise), -Math.cos(turn) * Math.cos(rise), Math.sin(rise)], far])
-      const [left, top, wide, high] = room, scale = Math.min(wide / 4.35, high / 2.9), film = lens(2 * scale * far / width, 2 * scale * far / height, 3, 40)
+      const [left, top, wide, high] = room, scale = Math.min(wide / 4.35, high / 2.9), film = lens(2 * scale * far / width, 2 * scale * far / height, 3, 240)
       // A shifted lens moves the sheet to its place and keeps every upright straight.
       film[8] = 1 - 2 * (left + wide / 2) / width; film[9] = 2 * (top + high / 2) / height - 1
       camera = times(film, look(eye, aim))

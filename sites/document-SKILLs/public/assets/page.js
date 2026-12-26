@@ -24,7 +24,8 @@ const read = key => { try { return localStorage.getItem(key) } catch { return nu
 const dark = matchMedia('(prefers-color-scheme: dark)'), calm = matchMedia('(prefers-reduced-motion: reduce)')
 function choose() {
   const mode = read('aa-mode')
-  root.dataset.theme = mode === 'light' ? 'day' : mode === 'dark' ? 'night' : dark.matches ? 'night' : 'day'
+  const theme = mode === 'light' ? 'day' : mode === 'dark' ? 'night' : dark.matches ? 'night' : 'day'
+  if (root.dataset.theme !== theme) root.dataset.theme = theme
   root.dataset.motion = read('aa-motion') === 'off' || calm.matches ? 'off' : 'on'
   $('meta[name="theme-color"]').content = night() ? '#4e1550' : '#ffce00'
 }
@@ -35,7 +36,19 @@ addEventListener('pageshow', choose)
 
 // Each sheet of card stays while the next one slides over it, once its own end has been seen.
 const heights = new ResizeObserver(entries => { for (const e of entries) e.target.style.setProperty('--tall', `${Math.ceil(e.borderBoxSize[0].blockSize)}px`) })
-$$('.card').forEach(card => heights.observe(card))
+const cards = $$('.card')
+cards.forEach(card => heights.observe(card))
+// What gets the focus may lie under a later sheet. Then the page goes back to where it can be seen.
+function uncover(part) {
+  const card = part.closest('.card'), next = card?.nextElementSibling; if (!next) return
+  const box = part.getBoundingClientRect(), own = card.getBoundingClientRect()
+  if (box.bottom <= next.getBoundingClientRect().top) return
+  const start = cards.slice(0, cards.indexOf(card)).reduce((sum, c) => sum + c.offsetHeight, 0)
+  const free = start + Math.max(0, card.offsetHeight - innerHeight)
+  scrollTo({top: Math.min(free, start + box.top - own.top - Math.max(0, innerHeight - box.height) / 2), behavior: 'instant'})
+}
+document.addEventListener('focusin', ({target}) => requestAnimationFrame(() => uncover(target)))
+const chord = event => event.metaKey || event.ctrlKey || event.altKey
 
 // ---------------------------------------------------------------- Word: accept or reject
 
@@ -95,9 +108,14 @@ const lift = ([b, c, d, e]) => [b / 20 * 1.05, c / 400 * .95, d / 130 * .62, e =
 // While the block is pulled, the paper moves between whole numbers too.
 const between = orders => { const rows = []; for (let r = 0, b = orders; r < 4; r++, b *= Keep) { const c = b * Price, d = Rent + b * Upkeep; rows.push(lift([b, c, d, c > 1 ? (c - d) / c : null])) } return rows }
 
+let printed = null
 function write(rows) {
   const wrong = rows.flatMap((row, r) => row[3] === null ? [`Plan!E${r + 2}`] : [])
   const lines = ['{', '  "file": "plan.xlsx",', '  "total_formulas": 15,', `  "status": "${wrong.length ? 'errors_found' : 'success'}",`, '  "recalculated": true,', `  "total_errors": ${wrong.length},`]
+  $$('tbody tr', excel).forEach((tr, r) => $$('td', tr).forEach((td, c) => { td.textContent = shown(rows[r])[c] }))
+  // The report is read aloud when it changes, so it is left alone when it does not.
+  if (printed === String(wrong)) return
+  printed = String(wrong)
   report.textContent = lines.join('\n') + '\n'
   if (!wrong.length) report.append('  "errors": {}\n}')
   else {
@@ -105,12 +123,11 @@ function write(rows) {
     wrong.forEach((cell, i) => { const mark = document.createElement('mark'); mark.textContent = `"${cell}"`; report.append('        ', mark, i < 3 ? ',\n' : '\n') })
     report.append('      ]\n    }\n  }\n}')
   }
-  $$('tbody tr', excel).forEach((tr, r) => $$('td', tr).forEach((td, c) => { td.textContent = shown(rows[r])[c] }))
 }
 
 async function openWorkbook() {
-  const {folded, CELL, SHEET, EDGE} = await import('./sheet.js')
-  const paper = folded(canvas); if (!paper) return
+  const {folded, CELL, EDGE} = await import('./sheet.js')
+  const paper = folded(canvas); if (!paper) throw new Error('No WebGL 2 here.')
   const layer = document.createElement('div'); layer.className = 'labels'
   const label = (className, text, more = '') => { const e = document.createElement('div'); e.className = className; e.innerHTML = `${more}<span>${text}</span>`; e.setAttribute('aria-hidden', 'true'); layer.append(e); return e }
   const arrows = '<svg viewBox="0 0 22 44" aria-hidden="true"><path d="M4 15 11 7l7 8M4 29l7 8 7-8"/></svg>'
@@ -123,9 +140,10 @@ async function openWorkbook() {
   for (const [name, value] of Object.entries({role: 'slider', 'aria-label': say.orders, 'aria-orientation': 'vertical', 'aria-valuemin': 0, 'aria-valuemax': 20})) handle.setAttribute(name, value)
   layer.append(handle); excel.append(layer)
 
-  let orders = 16, at = 16, frame = 0, box, ready = false
+  let orders = 16, at = 16, frame = 0, box, ready = false, gone = false
   const unit = 1 / 200
   function draw() {
+    if (gone) return
     const heights = between(at)
     paper.draw({heights, wrong: at < .5, night: night()})
     const left = c => EDGE.left + c * CELL[0], back = r => EDGE.front + (4 - r) * CELL[1]
@@ -158,6 +176,7 @@ async function openWorkbook() {
   function set(value) { value = Math.max(0, Math.min(20, Math.round(value))); if (value !== orders) { orders = value; show() } }
 
   handle.addEventListener('keydown', event => {
+    if (chord(event)) return
     const step = {ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 5, PageDown: -5, Home: -99, End: 99}[event.key]
     if (step) { event.preventDefault(); set(orders + step); go() }
   })
@@ -182,6 +201,7 @@ async function openWorkbook() {
   }
 
   const fit = () => {
+    if (gone) return
     const outer = excel.getBoundingClientRect(), inner = $('.plan').getBoundingClientRect()
     const size = [outer.width, outer.height, inner.left - outer.left, inner.top - outer.top, inner.width, inner.height].map(Math.round), key = `${size} ${devicePixelRatio}`
     if (box === key) return
@@ -191,12 +211,14 @@ async function openWorkbook() {
   }
   new ResizeObserver(fit).observe(excel); addEventListener('resize', fit)
   new MutationObserver(draw).observe(root, {attributeFilter: ['data-theme']})
-  canvas.addEventListener('webglcontextlost', () => { cancelAnimationFrame(frame); layer.remove(); excel.classList.remove('live') })
+  canvas.addEventListener('webglcontextlost', () => { gone = true; cancelAnimationFrame(frame); layer.remove(); flat() })
   show(); fit(); excel.classList.add('live')
 }
+// Without the paper there is still the table.
+function flat() { excel.classList.remove('live'); excel.classList.add('flat') }
 new IntersectionObserver((entries, watch) => {
   if (!entries.some(e => e.isIntersecting)) return
-  watch.disconnect(); openWorkbook().catch(() => excel.classList.remove('live'))
+  watch.disconnect(); openWorkbook().catch(flat)
 }, {rootMargin: '700px'}).observe(excel)
 
 // ---------------------------------------------------------------- PDF: fill in a form
@@ -225,15 +247,34 @@ function cut() {
 }
 const share100 = value => { share = Math.max(5, Math.min(95, Math.round(value))); cut() }
 pie.addEventListener('keydown', event => {
+  if (chord(event)) return
   const step = {ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 10, PageDown: -10, Home: -99, End: 99}[event.key]
   if (step) { event.preventDefault(); share100(share + step) }
 })
-edge.addEventListener('pointerdown', event => { event.preventDefault(); edge.setPointerCapture(event.pointerId); pie.focus({preventScroll: true}) })
+// The angle of the pointer in hundredths of a turn. Only its change counts, so the edge stops near
+// the top and does not jump to the other side.
+const turned = event => { const box = pie.getBoundingClientRect(); return Math.atan2(event.clientX - box.left - box.width / 2, box.top + box.height / 2 - event.clientY) / Math.PI / 2 * 100 }
+let turn = 0, pulled = 0
+edge.addEventListener('pointerdown', event => {
+  if (event.button) return
+  event.preventDefault(); edge.setPointerCapture(event.pointerId); pie.focus({preventScroll: true})
+  turn = turned(event); pulled = share
+})
 edge.addEventListener('pointermove', event => {
   if (!edge.hasPointerCapture(event.pointerId)) return
-  const box = pie.getBoundingClientRect(), turn = Math.atan2(event.clientX - box.left - box.width / 2, box.top + box.height / 2 - event.clientY) / Math.PI / 2 * 100
-  const next = (turn + 100) % 100
-  // The edge does not jump past the top.
-  if (Math.abs(next - share) < 50) share100(next)
+  const next = turned(event)
+  pulled += (next - turn + 150) % 100 - 50; turn = next
+  share100(pulled)
 })
 cut()
+
+// A slide has room for so much. Chinese characters take twice the width.
+const room = text => [...text].reduce((sum, letter) => sum + (letter === '\n' ? 20 : letter > '\u2e80' ? 2 : 1), 0)
+for (const [box, most] of [[$('.box.title'), 64], [$('.box.text'), 170]]) {
+  const trim = () => {
+    let text = box.textContent; if (room(text) <= most) return
+    while (room(text) > most) text = [...text].slice(0, -1).join('')
+    box.textContent = text; getSelection().selectAllChildren(box); getSelection().collapseToEnd()
+  }
+  box.addEventListener('input', event => { if (!event.isComposing) trim() }); box.addEventListener('compositionend', trim)
+}

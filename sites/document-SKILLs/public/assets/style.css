@@ -1,14 +1,14 @@
 @font-face{font-family:Savate;src:url(fonts/savate.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:Contract;src:url(fonts/contract-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Contract;src:url(fonts/contract-700.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:Contract;src:url(fonts/contract-italic.woff2) format("woff2");font-style:italic;font-display:swap;unicode-range:U+64-72}
+@font-face{font-family:Contract;src:url(fonts/contract-italic.woff2) format("woff2");font-style:italic;font-display:swap;unicode-range:U+64-74}
 /* The headings of the Chinese edition. The file holds only their characters. */
 @font-face{font-family:Title;src:url(fonts/title-zh.woff2) format("woff2");font-weight:200 900;font-display:swap}
 
 /* One colour of card for each document. Orange is always the agent: what it wrote, changed or filled in. */
 :root{
   color-scheme:light;
-  --ink:#14205c;--edit:#ff6414;--on-edit:#14205c;--page:#f8f5f0;--on-page:#1b2468;
+  --ink:#14205c;--edit:#ff6414;--strike:#c8480a;--on-edit:#14205c;--page:#f8f5f0;--on-page:#1b2468;
   --word:#ffce00;--word-light:#ffda33;--word-deep:#f7ba00;
   --excel:#2349e6;--on-excel:#f8f5f0;
   --pdf:#46c099;--pdf-light:#63d3ae;--pdf-deep:#2fae86;
@@ -21,7 +21,7 @@
 }
 :root[data-theme=night]{
   color-scheme:dark;
-  --ink:#ffe3c4;--edit:#ffb21a;--on-edit:#3c1238;--page:#ffdcb8;--on-page:#4a1642;
+  --ink:#ffe3c4;--strike:#a84300;--edit:#ffb21a;--on-edit:#3c1238;--page:#ffdcb8;--on-page:#4a1642;
   --word:#4e1550;--word-light:#7a226d;--word-deep:#2a0d36;
   --excel:#0d6f67;--on-excel:#ffe9d2;
   --pdf:#3a43a4;--pdf-light:#5059c4;--pdf-deep:#262c78;
@@ -115,6 +115,8 @@ nav{display:flex;gap:1.6rem}
   background:var(--contract) 0 0/100% 100% no-repeat;
 }
 .sheet>*{pointer-events:auto}
+/* The strike is darker than the strips, or it would be hard to see on the paper. */
+.sheet del{--line:var(--strike)}
 .heading b{display:block;font-size:4.6cqi;line-height:1.2;letter-spacing:.04em}
 .heading span{font-size:2.9cqi}
 .clause{position:relative;margin-top:3.1cqi}
@@ -123,14 +125,15 @@ nav{display:flex;gap:1.6rem}
 
 /* Old words are struck out. New words come on a strip of orange paper, woven through the page. */
 del,ins{text-decoration:none;position:relative}
-del{background:linear-gradient(var(--edit),var(--edit)) 0 54%/100% .1em no-repeat}
+del{background:linear-gradient(var(--line,var(--edit)),var(--line,var(--edit))) 0 54%/100% .1em no-repeat}
 ins{isolation:isolate;padding:0 .34em;margin:0 .1em 0 .34em;color:var(--on-edit)}
 ins::before{
   content:"";position:absolute;z-index:-1;left:-12.3%;width:128.4%;height:2.78em;top:calc(50% - 1.29em);
   background:var(--strip) 0 0/100% 100% no-repeat;
 }
 .swap{white-space:nowrap}
-h1 ins{padding:0 .16em;margin:0 0 0 .16em}
+/* The strip in the headline lies under the letters of the lines around it. */
+h1 ins{isolation:auto;padding:0 .16em;margin:0 0 0 .16em}
 h1 ins::before{height:2.32em;top:calc(50% - .99em)}
 h1 del{opacity:.62;background-size:100% .08em}
 
@@ -144,6 +147,7 @@ h1 del{opacity:.62;background-size:100% .08em}
 [data-term=accepted] [data-change=term] ins{margin:0;padding:0;color:inherit}
 [data-term=accepted] [data-change=term] ins::before{opacity:0}
 [data-term=rejected] [data-change=term] del,[data-clause=rejected] [data-change=clause] del{background-size:0 .1em}
+[data-term=accepted] [data-change=term] .unseen,[data-term=rejected] [data-change=term] .unseen,[data-clause=rejected] .unseen{display:none}
 [data-clause=accepted] .fold{grid-template-rows:0fr;visibility:hidden}
 
 .note{
@@ -159,11 +163,12 @@ h1 del{opacity:.62;background-size:100% .08em}
 .note button:hover{text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.2em}
 .note [hidden]{display:none}
 [data-clause=accepted] [data-change=clause]{margin-top:0}
-.spoken{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:is(.spoken,.unseen){position:absolute;white-space:nowrap;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* A piece of paper that falls off the page. It is a copy and goes away afterwards. */
 .scrap{position:absolute;z-index:3;margin:0;pointer-events:none;background:var(--page);box-shadow:.3cqi .5cqi 1.2cqi rgb(var(--shade)/.35);transform-origin:0 50%}
 .scrap ins{margin:0}
+.scrap *,.scrap ::before{animation:none!important}
 .scrap.new{background:none;box-shadow:none}
 
 @media (prefers-reduced-motion:no-preference){
@@ -201,13 +206,13 @@ h1 del{opacity:.62;background-size:100% .08em}
 .labels .cell{width:148px;height:112px;font-size:40px;letter-spacing:-.02em}
 .labels .cell.wrong{color:var(--on-page);font-size:27px}
 .labels .axis{font-size:25px;font-weight:650;height:60px}
-.labels .axis small{font-size:19px;font-weight:450;opacity:.75;margin-right:10px}
+.labels .axis small{font-size:19px;font-weight:450;margin-right:10px}
 .labels .axis span{display:flex;align-items:baseline}
 .labels .handle{pointer-events:auto;touch-action:none;cursor:ns-resize;color:var(--on-edit);user-select:none;-webkit-user-select:none}
 .labels .handle b{display:flex;align-items:center;gap:12px;font-size:46px}
 .labels .handle svg{width:22px;height:44px;fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .labels .front{width:148px;pointer-events:auto;touch-action:none;cursor:ns-resize}
-.excel :focus-visible{outline-offset:-6px}
+.labels .handle:focus-visible{outline-offset:-6px}
 
 /* ---------------------------------------------------------------- PDF */
 
@@ -259,9 +264,9 @@ h1 del{opacity:.62;background-size:100% .08em}
   --dot:radial-gradient(circle,var(--page) 3.2px,currentColor 3.8px,currentColor 5px,transparent 5.6px);
   background:var(--dot) 0 0/11px 11px,var(--dot) 50% 0/11px 11px,var(--dot) 100% 0/11px 11px,var(--dot) 0 50%/11px 11px,var(--dot) 100% 50%/11px 11px,var(--dot) 0 100%/11px 11px,var(--dot) 50% 100%/11px 11px,var(--dot) 100% 100%/11px 11px;background-repeat:no-repeat;
 }
-.chart svg{display:block;width:100%;height:100%;overflow:visible;outline:0;touch-action:pan-y}
+.chart svg{display:block;width:100%;height:100%;overflow:visible;outline:0;touch-action:none}
 .disc{fill:var(--page)}.slice{fill:var(--edit)}
-.edge{stroke:transparent;stroke-width:34;stroke-linecap:round;cursor:grab;touch-action:none}
+.edge{stroke:transparent;stroke-width:34;stroke-linecap:round;cursor:grab}
 .edge:active{cursor:grabbing}
 .chart text{font:800 17px Savate,system-ui,sans-serif;fill:var(--on-edit);text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .chart .other{fill:var(--on-page)}
@@ -288,6 +293,10 @@ footer{margin-top:5rem;display:grid;gap:.5rem;font-size:1.05rem}
 ::view-transition-old(poster){object-position:50% 50%}
 .arriving .word{view-transition-name:poster}
 
+/* Without the script, or without the paper workbook, nothing asks for what cannot be done. */
+html:not(.js) :is(.ask,.note button),.excel.flat .ask{display:none}
+
+@media (min-width:68.01rem) and (max-width:80rem){.contract{margin-right:-4rem}}
 @media (max-width:68rem){
   .word{grid-template-columns:minmax(0,1fr)}
   .contract,.aside,.opening{grid-column:1;grid-row:auto}
@@ -320,9 +329,12 @@ footer{margin-top:5rem;display:grid;gap:.5rem;font-size:1.05rem}
   .excel{padding-left:1.15rem;padding-right:1.15rem}
   .form{margin:-1.5rem -20vw -1rem -11vw}
   .fan{margin:-1rem -20vw -2rem -9vw}
+  .edge{stroke-width:64}
+  .plan table{font-size:1rem}
+  .plan :is(th,td){padding:.6rem .45rem}
   .values{padding:1rem;font-size:.86rem}
   .answer :is(input,select){font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-[data-motion=off] :is(*,*::before,*::after){animation:none!important;transition:none!important}
+[data-motion=off] *,[data-motion=off] ::before,[data-motion=off] ::after{animation:none!important;transition:none!important}
 @media print{.card{position:static;color:#000;background:none}canvas,.labels{display:none}}

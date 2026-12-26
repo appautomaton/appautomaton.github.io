@@ -38,7 +38,7 @@
   "author": {"@type": "Organization", "name": "App Automaton", "url": "https://appautomaton.com/"}
 }
 </script>
-<script>(()=>{const r=document.documentElement;let t,m;try{t=localStorage.getItem('aa-mode');m=localStorage.getItem('aa-motion')}catch{}r.dataset.theme=t==='light'?'day':t==='dark'?'night':matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';r.dataset.motion=m==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'
+<script>(()=>{const r=document.documentElement;let t,m;r.classList.add('js');try{t=localStorage.getItem('aa-mode');m=localStorage.getItem('aa-motion')}catch{}r.dataset.theme=t==='light'?'day':t==='dark'?'night':matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';r.dataset.motion=m==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'
 // The poster on the homepage grows into the first sheet of this page.
 const carry=(e,url)=>{const v=e.viewTransition;if(!v)return;if(r.dataset.motion==='off'||!url||new URL(url).pathname!=='/'||scrollY>innerHeight)return v.skipTransition();r.classList.add('arriving');v.finished.finally(()=>r.classList.remove('arriving'))}
 addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.url));addEventListener('pageswap',e=>carry(e,e.activation?.entry.url))})()</script>
@@ -64,7 +64,7 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
   </header>
 
   <div class="opening">
-    <h1 id="title">你的 agent <span class="swap"><del>不会</del><ins>会</ins></span>改 Office 文档了。</h1>
+    <h1 id="title">你的 agent <span class="swap"><del aria-hidden="true">不会</del><ins>会</ins></span>改 Office 文档了。</h1>
     <p class="lede">装上这四个 skill，Claude Code 和 Codex 就能改合同、重算表格、填 PDF 表单，也能做出你可以接着改的幻灯片。</p>
     <p class="ask">Claude 改了这份合同。每处改动，你都可以接受或拒绝。</p>
   </div>
@@ -73,8 +73,8 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
     <div class="sheet" lang="en">
       <p class="heading"><b lang="zh-Hans">供货合同</b><span>Supply agreement</span></p>
       <div class="clause" data-change="term">
-        <p lang="zh-Hans" class="zh">本合同期限为<span class="swap"><del><span>30</span></del><ins><span>45</span></ins></span>天。</p>
-        <p>The <i><span class="swap"><del><span>term</span></del><ins><span>period</span></ins></span></i> is <span class="swap"><del><span>30</span></del><ins><span>45</span></ins></span> days.</p>
+        <p lang="zh-Hans" class="zh">本合同期限为<span class="swap"><del><span class="unseen">删去 </span><span>30</span></del><ins><span class="unseen">插入 </span><span>45</span></ins></span>天。</p>
+        <p>The <i><span class="swap"><del><span class="unseen">deleted: </span><span>term</span></del><ins><span class="unseen">inserted: </span><span>period</span></ins></span></i> is <span class="swap"><del><span class="unseen">deleted: </span><span>30</span></del><ins><span class="unseen">inserted: </span><span>45</span></ins></span> days.</p>
         <div class="note" role="group" aria-label="期限的改动">
           <p><b>Claude</b> <span class="what">把 30 天改成了 45 天</span></p>
           <button type="button" data-answer="accepted">接受</button><button type="button" data-answer="rejected">拒绝</button><button type="button" data-answer="open" hidden>撤销</button>
@@ -86,8 +86,8 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
       </div>
       <div class="clause" data-change="clause">
         <div class="fold"><div>
-          <p lang="zh-Hans" class="zh"><del>卖方可随时涨价，无须通知。</del></p>
-          <p><del>The Seller may raise prices at any time without notice.</del></p>
+          <p lang="zh-Hans" class="zh"><del><span class="unseen">删去 </span>卖方可随时涨价，无须通知。</del></p>
+          <p><del><span class="unseen">deleted: </span>The Seller may raise prices at any time without notice.</del></p>
         </div></div>
         <div class="note" role="group" aria-label="删掉的条款">
           <p><b>Claude</b> <span class="what">删掉了这一条</span></p>
@@ -102,7 +102,7 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
     </div>
   </div>
 
-  <div class="aside" id="skills">
+  <div class="aside" id="skills" tabindex="-1">
     <h2>Word</h2>
     <p>Claude 只标出了改动的部分，原来的格式也保留了。默认情况下，只要有一处改动没留下修订记录，skill 就不会保存文件。</p>
     <p>agent 也能新建文档、加批注，或者接受、拒绝别人做的修订。你可以<a href="../assets/files/agreement.docx" download>下载这份合同样例</a>，用 Word 打开看看。</p>
@@ -183,12 +183,12 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
       <div class="box title" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="幻灯片标题" spellcheck="false">Passwords cause a third of our support tickets.</div>
       <div class="box text" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="幻灯片正文" spellcheck="false">Reset links stop working after ten minutes, so people write to us instead.</div>
       <div class="box chart">
-        <svg viewBox="-110 -110 220 220" role="slider" tabindex="0" aria-label="密码问题所占的比例" aria-valuemin="5" aria-valuemax="95" aria-valuenow="34" aria-valuetext="34 percent">
+        <svg viewBox="-110 -110 220 220" role="slider" tabindex="0" aria-label="密码问题所占的比例" aria-valuemin="5" aria-valuemax="95" aria-valuenow="34" aria-valuetext="34%">
           <defs><filter id="lift" x="-30%" y="-30%" width="170%" height="170%"><feDropShadow dx="5" dy="7" stdDeviation="4" flood-color="#5c0038" flood-opacity=".42"/></filter></defs>
           <circle class="disc" r="100" filter="url(#lift)"/>
-          <path class="slice" filter="url(#lift)"/>
-          <path class="edge"/>
-          <text class="share"></text><text class="other"></text>
+          <path class="slice" filter="url(#lift)" d="M0 0L0.00 -103.00A103 103 0 0 1 86.97 55.19Z"/>
+          <path class="edge" d="M23.64 15.00L86.97 55.19"/>
+          <text class="share" x="54.33" y="-29.87">34%</text><text class="other" x="-54.33" y="29.87">66%</text>
         </svg>
       </div>
     </div>
@@ -206,7 +206,7 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
 
 <section class="card install" id="install" aria-labelledby="get">
   <img class="day" src="../assets/paper/set.day.webp" width="1920" height="1080" alt="用纸裁剪和折叠出来的幻灯片、合同、表单和表格。" loading="lazy" decoding="async">
-  <img class="night" src="../assets/paper/set.night.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+  <img class="night" src="../assets/paper/set.night.webp" width="1920" height="1080" alt="用纸裁剪和折叠出来的幻灯片、合同、表单和表格。" loading="lazy" decoding="async">
   <div class="ways">
     <h2 id="get">安装</h2>
     <div class="way">
@@ -217,11 +217,12 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
     </div>
     <div class="way">
       <h3>在 Codex 或别的 agent 里</h3>
-      <p>克隆仓库，装好 Node 包，再把每个 skill 链接到 agent 读取 skill 的文件夹里。最后一行用的是 Codex 的文件夹，别的 agent 请换成自己的。</p>
+      <p>克隆仓库，装好 Node 包，再把每个 skill 链接到 agent 读取 skill 的文件夹里。最后两行用的是 Codex 的文件夹，别的 agent 请换成自己的。</p>
       <pre><code>git clone https://github.com/appautomaton/document-SKILLs.git ~/skills/documents
 cd ~/skills/documents
 npm --prefix docx install
 npm --prefix pptx install
+mkdir -p ~/.codex/skills
 for s in docx pdf pptx xlsx; do ln -s "$PWD/$s" ~/.codex/skills/$s; done</code></pre>
     </div>
     <div class="way">

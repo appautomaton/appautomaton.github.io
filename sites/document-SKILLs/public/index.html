@@ -37,7 +37,7 @@
   "author": {"@type": "Organization", "name": "App Automaton", "url": "https://appautomaton.com/"}
 }
 </script>
-<script>(()=>{const r=document.documentElement;let t,m;try{t=localStorage.getItem('aa-mode');m=localStorage.getItem('aa-motion')}catch{}r.dataset.theme=t==='light'?'day':t==='dark'?'night':matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';r.dataset.motion=m==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'
+<script>(()=>{const r=document.documentElement;let t,m;r.classList.add('js');try{t=localStorage.getItem('aa-mode');m=localStorage.getItem('aa-motion')}catch{}r.dataset.theme=t==='light'?'day':t==='dark'?'night':matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';r.dataset.motion=m==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'
 // The poster on the homepage grows into the first sheet of this page.
 const carry=(e,url)=>{const v=e.viewTransition;if(!v)return;if(r.dataset.motion==='off'||!url||new URL(url).pathname!=='/'||scrollY>innerHeight)return v.skipTransition();r.classList.add('arriving');v.finished.finally(()=>r.classList.remove('arriving'))}
 addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.url));addEventListener('pageswap',e=>carry(e,e.activation?.entry.url))})()</script>
@@ -62,7 +62,7 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
   </header>
 
   <div class="opening">
-    <h1 id="title">Your agent <span class="swap"><del>can’t</del> <ins>can</ins></span> edit Office documents.</h1>
+    <h1 id="title">Your agent <span class="swap"><del aria-hidden="true">can’t</del> <ins>can</ins></span> edit Office documents.</h1>
     <p class="lede">With these four skills, Claude Code and Codex can mark up a contract, recalculate a workbook, fill in a PDF form and build slides you can still edit.</p>
     <p class="ask">Here is a contract that Claude has marked up. Accept or reject its changes.</p>
   </div>
@@ -71,8 +71,8 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
     <div class="sheet" lang="en">
       <p class="heading"><b lang="zh-Hans">供货合同</b><span>Supply agreement</span></p>
       <div class="clause" data-change="term">
-        <p lang="zh-Hans" class="zh">本合同期限为<span class="swap"><del><span>30</span></del><ins><span>45</span></ins></span>天。</p>
-        <p>The <i><span class="swap"><del><span>term</span></del><ins><span>period</span></ins></span></i> is <span class="swap"><del><span>30</span></del><ins><span>45</span></ins></span> days.</p>
+        <p lang="zh-Hans" class="zh">本合同期限为<span class="swap"><del><span class="unseen">删去 </span><span>30</span></del><ins><span class="unseen">插入 </span><span>45</span></ins></span>天。</p>
+        <p>The <i><span class="swap"><del><span class="unseen">deleted: </span><span>term</span></del><ins><span class="unseen">inserted: </span><span>period</span></ins></span></i> is <span class="swap"><del><span class="unseen">deleted: </span><span>30</span></del><ins><span class="unseen">inserted: </span><span>45</span></ins></span> days.</p>
         <div class="note" role="group" aria-label="Change to the term">
           <p><b>Claude</b> <span class="what">changed 30 days to 45 days</span></p>
           <button type="button" data-answer="accepted">Accept</button><button type="button" data-answer="rejected">Reject</button><button type="button" data-answer="open" hidden>Undo</button>
@@ -84,8 +84,8 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
       </div>
       <div class="clause" data-change="clause">
         <div class="fold"><div>
-          <p lang="zh-Hans" class="zh"><del>卖方可随时涨价，无须通知。</del></p>
-          <p><del>The Seller may raise prices at any time without notice.</del></p>
+          <p lang="zh-Hans" class="zh"><del><span class="unseen">删去 </span>卖方可随时涨价，无须通知。</del></p>
+          <p><del><span class="unseen">deleted: </span>The Seller may raise prices at any time without notice.</del></p>
         </div></div>
         <div class="note" role="group" aria-label="Deleted clause">
           <p><b>Claude</b> <span class="what">deleted this clause</span></p>
@@ -100,7 +100,7 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
     </div>
   </div>
 
-  <div class="aside" id="skills">
+  <div class="aside" id="skills" tabindex="-1">
     <h2>Word</h2>
     <p>Claude marked only the words that differ, and the new text keeps the formatting of the old. By default, the skill won’t save a file with an edit that isn’t tracked.</p>
     <p>The agent can also write new documents, add comments, and accept or reject changes that other people made. <a href="assets/files/agreement.docx" download>Download the sample contract</a> and open it in Word.</p>
@@ -181,12 +181,12 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
       <div class="box title" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="Title of the slide" spellcheck="false">Passwords cause a third of our support tickets.</div>
       <div class="box text" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="Text of the slide" spellcheck="false">Reset links stop working after ten minutes, so people write to us instead.</div>
       <div class="box chart">
-        <svg viewBox="-110 -110 220 220" role="slider" tabindex="0" aria-label="Share of tickets about passwords" aria-valuemin="5" aria-valuemax="95" aria-valuenow="34" aria-valuetext="34 percent">
+        <svg viewBox="-110 -110 220 220" role="slider" tabindex="0" aria-label="Share of tickets about passwords" aria-valuemin="5" aria-valuemax="95" aria-valuenow="34" aria-valuetext="34%">
           <defs><filter id="lift" x="-30%" y="-30%" width="170%" height="170%"><feDropShadow dx="5" dy="7" stdDeviation="4" flood-color="#5c0038" flood-opacity=".42"/></filter></defs>
           <circle class="disc" r="100" filter="url(#lift)"/>
-          <path class="slice" filter="url(#lift)"/>
-          <path class="edge"/>
-          <text class="share"></text><text class="other"></text>
+          <path class="slice" filter="url(#lift)" d="M0 0L0.00 -103.00A103 103 0 0 1 86.97 55.19Z"/>
+          <path class="edge" d="M23.64 15.00L86.97 55.19"/>
+          <text class="share" x="54.33" y="-29.87">34%</text><text class="other" x="-54.33" y="29.87">66%</text>
         </svg>
       </div>
     </div>
@@ -204,7 +204,7 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
 
 <section class="card install" id="install" aria-labelledby="get">
   <img class="day" src="assets/paper/set.day.webp" width="1920" height="1080" alt="Slides, a contract, a form and a spreadsheet, all cut and folded from paper." loading="lazy" decoding="async">
-  <img class="night" src="assets/paper/set.night.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+  <img class="night" src="assets/paper/set.night.webp" width="1920" height="1080" alt="Slides, a contract, a form and a spreadsheet, all cut and folded from paper." loading="lazy" decoding="async">
   <div class="ways">
     <h2 id="get">Install the skills</h2>
     <div class="way">
@@ -215,11 +215,12 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
     </div>
     <div class="way">
       <h3>In Codex or another agent</h3>
-      <p>Clone the repository, install the Node packages, and link each skill into the folder where your agent looks for skills. The last line uses the folder of Codex, so change it for another agent.</p>
+      <p>Clone the repository, install the Node packages, and link each skill into the folder where your agent looks for skills. The last two lines use the folder of Codex, so change it for another agent.</p>
       <pre><code>git clone https://github.com/appautomaton/document-SKILLs.git ~/skills/documents
 cd ~/skills/documents
 npm --prefix docx install
 npm --prefix pptx install
+mkdir -p ~/.codex/skills
 for s in docx pdf pptx xlsx; do ln -s "$PWD/$s" ~/.codex/skills/$s; done</code></pre>
     </div>
     <div class="way">
