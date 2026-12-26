@@ -107,7 +107,7 @@ export const shelves: Shelf[] = [
       },
       {
         repo: 'latex-arxiv-SKILL',
-        line: 'Review papers with every citation checked',
+        line: 'Two prompts, a seven-page review paper',
         description:
           'Writes a complete review paper in LaTeX. It plans first, waits for your approval, and opens every source before it cites it.',
         chips: ['arXiv', 'IEEEtran'],
