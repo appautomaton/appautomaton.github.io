@@ -14,6 +14,9 @@ test('text catalog follows project additions, copy changes, and page availabilit
   const after = renderLlms(catalog, 'https://example.com')
   assert.match(after, /\[forecast\]\(https:\/\/example.com\/forecast\/\): Forecast with covariates\./)
   assert.match(after, /\[Source\]\(https:\/\/github.com\/org\/forecast\)/)
+  assert.doesNotMatch(after, /In Chinese/)
+  project.chinese = true
+  assert.match(renderLlms(catalog, 'https://example.com'), /\[In Chinese\]\(https:\/\/example.com\/forecast\/zh\/\)/)
   assert.match(after, /\[new\]/)
   assert.doesNotMatch(after, /Forecast locally/)
 })

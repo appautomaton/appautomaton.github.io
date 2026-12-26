@@ -1,0 +1,29 @@
+# The page of latex-arxiv-SKILL
+
+`public/` is served as written at https://appautomaton.com/latex-arxiv-SKILL/ . The Chinese
+edition is in `public/zh/`. It was written for its readers and shares everything in `assets/`.
+
+The project shows that an agent can write a complete review paper. So the page shows the paper:
+visitors turn its pages, check its references and put their name in the author line, which the
+agent left open as "Author Name(s) TBD". The highlighter marks what is open or has changed.
+
+## Where the facts come from
+
+- Both papers, their plans and their to-do lists are in `example/` of the project. The page
+  repeats them word for word. The times are `created_at` in the plan and the date in the PDF.
+- The first paper lists 53 papers and cites 49 of them. The second lists 81 sources and cites 80.
+  70 of the 81 are on arXiv and 11 are web pages. Together that is 118 different arXiv papers.
+- On 26 December 2026 all 118 were looked up through the arXiv API. Every title and first author
+  matched, except for three papers whose authors have changed the title. The page shows both
+  titles. One of the 11 web pages was gone. When you check again, change the date on the page.
+- The message of the empty box is what `create_paper_plan.py` prints.
+
+## The pictures and the type
+
+`make/pages.py` turns the PDFs into pictures. `assets/sheets.js` turns a page around the staple.
+It draws only while a page moves.
+
+`make/fonts.py` makes the headline font from Dunhill, a version of Computer Modern by Donald
+Knuth. The text is in CMU Concrete and CMU Typewriter. The Chinese headlines are in Zhuque
+Fangsong, and `zhuque-headlines.woff2` holds only their characters, so a new headline needs a new
+file. All are under the SIL Open Font License. The licences are next to the fonts.
