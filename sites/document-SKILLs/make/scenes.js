@@ -13,21 +13,23 @@ const follow = `
   for (const p of pieces) if (p.like !== undefined) { const {axes, origin, profile} = pieces[p.like]; Object.assign(p, {axes, origin, profile}) }`
 const lamps = (x, y) => ({
   day: {lamp: [x - 7.6, y + 5.4, 6.6], aim: [x, y, .1], radius: 1.15, pool: [6, 30], spread: .32},
-  night: {lamp: [x - 4.6, y + 3.6, 4.2], aim: [x, y, .1], radius: .6, pool: [3, 9], spread: .52, key: [2, 1.5, 1.05]},
+  night: {lamp: [x - 4.6, y + 3.6, 4.2], aim: [x, y, .1], radius: .6, pool: [3, 9], spread: .52, key: [1.9, 1.54, 1.16]},
 })
+// The same lamps, for paper of another colour than on the poster.
+const dressed = (lamp, day, night) => ({day: {...lamp.day, ...day}, night: {...lamp.night, ...night}})
 const card = `lift: CARD / 2, thick: CARD, stretch: 1`
 
 export const scenes = {
   // The contract. Its top edge is still rolled and its bottom edge lifts from the table.
   contract: {
-    view: [-.3, -.42, 2.3, 2.44], light: lamps(.9, 1.1), shade: {day: [104, 44, 0], night: [14, 0, 26]},
+    view: [-.3, -.42, 2.3, 2.44], light: lamps(.9, 1.1), shade: {day: [0, 25, 18], night: [0, 12, 9]},
     build: `() => [${table}, {name: 'page', quads: sheet([0, 0, 1.7, 2.62], [.17, .02]), box: [0, 0, 1.7, 2.62], phi: Math.PI / 2 + .035, s0: -.1, s1: 2.7, lift: CARD / 2, thick: CARD * .8, stretch: 1}]`,
     pose: `pieces => {${helpers}
       set('page', 0, [0, 0, .003], lie(bend(-.1, 2.7, s => -.62 * ease(1 - (s + .1) / .5) + .05 * Math.sin((s - .4) * 3.1) * ease((s - .4) / .4) + 4.5 * ease((s - 2.02) / .74))))}`,
   },
   // A strip that comes up through one slit and goes down through another.
   strip: {
-    view: [-.08, -.12, 1.28, .3], light: lamps(.6, .1), shade: {day: [70, 26, 20], night: [40, 0, 40]},
+    view: [-.08, -.12, 1.28, .3], light: lamps(.6, .1), shade: {day: [18, 24, 18], night: [10, 14, 10]},
     build: `() => [${table}, {name: 'strip', quads: sheet([0, 0, 1.2, .18], [.01, 1]), box: [0, 0, 1.2, .18], phi: 0, s0: 0, s1: 1.2, ${card}, edit: true}]`,
     pose: `pieces => {${helpers}
       const up = s => .9 * (ease(s / .1) - ease((s - .06) / .12)) - .9 * (ease((s - 1.02) / .12) - ease((s - 1.1) / .1)), p = bend(0, 1.2, s => up(s) + .03 * Math.sin(s * 5.2))
@@ -36,7 +38,7 @@ export const scenes = {
   },
   // The form, with windows cut in it and one corner folded over.
   form: {
-    view: [-.3, -.4, 2.5, 2.62], light: lamps(1.1, 1.2), shade: {day: [0, 58, 50], night: [10, 0, 40]},
+    view: [-.3, -.4, 2.5, 2.62], light: dressed(lamps(1.1, 1.2), {form: '#dfe9da', ear: '#f4f8f0'}, {form: '#8fae97', ear: '#cfe0cb'}), shade: {day: [22, 44, 34], night: [4, 20, 15]},
     build: `() => {
       const wide = 2.05, high = 2.4, fold = .36, ear = steps([wide - fold, wide], .06), page = 1
       const windows = [[.2, 1.24, 1.82, 1.46], [.2, .82, .42, 1.04], [.2, .3, .92, .52]]
@@ -50,7 +52,7 @@ export const scenes = {
   },
   // A tick, cut in one piece and folded at its corner.
   tick: {
-    view: [-.12, -.16, 1.2, 1.02], light: lamps(.5, .4), shade: {day: [0, 58, 50], night: [10, 0, 40]},
+    view: [-.12, -.16, 1.2, 1.02], light: lamps(.5, .4), shade: {day: [22, 44, 34], night: [4, 20, 15]},
     build: `() => {
       const arm = (a, b, c, d, n) => Array.from({length: n}, (_, i) => { const at = (p, q, t) => [mix(p[0], q[0], t), mix(p[1], q[1], t)]; return [at(a, b, i / n), at(a, b, (i + 1) / n), at(d, c, (i + 1) / n), at(d, c, i / n)] })
       return [${table}, {name: 'tick', box: [0, 0, 1, .9], texels: [40, 36], phi: 0, s0: 0, s1: 1, ${card}, edit: true, quads: [...arm([0, .34], [.34, 0], [.34, .24], [.12, .45], 8), ...arm([.34, 0], [1, .74], [.86, .86], [.34, .24], 14)]}]}`,
@@ -59,7 +61,7 @@ export const scenes = {
   },
   // Slides, opened like a hand of cards from the lower right. The first one lies on top.
   fan: {
-    view: [-2.55, -.46, .86, 2.54], light: lamps(-1, .9), shade: {day: [92, 0, 56], night: [20, 0, 34]},
+    view: [-2.55, -.46, .86, 2.54], light: lamps(-1, .9), shade: {day: [74, 32, 26], night: [34, 12, 10]},
     build: `() => {
       const out = [${table}], w = 2.3, h = w * 9 / 16
       for (let i = 0; i < 6; i++) out.push({name: 'slide' + i, quads: sheet([-w, 0, 0, h], [.1, .1]), box: [-w, 0, 0, h], phi: 0, s0: -w, s1: 0, ${card}})

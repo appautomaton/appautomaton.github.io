@@ -27,7 +27,7 @@ function choose() {
   const theme = mode === 'light' ? 'day' : mode === 'dark' ? 'night' : dark.matches ? 'night' : 'day'
   if (root.dataset.theme !== theme) root.dataset.theme = theme
   root.dataset.motion = read('aa-motion') === 'off' || calm.matches ? 'off' : 'on'
-  $('meta[name="theme-color"]').content = night() ? '#4e1550' : '#ffce00'
+  $('meta[name="theme-color"]').content = night() ? '#072f26' : '#0f5a48'
 }
 choose()
 for (const query of [dark, calm]) query.addEventListener('change', choose)
@@ -35,6 +35,11 @@ addEventListener('storage', choose)
 addEventListener('pageshow', choose)
 // The language a reader picks stays picked.
 for (const link of $$('header a[hreflang]')) link.addEventListener('click', () => { try { localStorage.setItem('aa-language', link.lang.slice(0, 2)) } catch {} })
+
+// The strip of the mark goes back and slides through the sheet again. It always arrives, even when the pointer has left.
+const title = $('.name'), easing = 'cubic-bezier(.6,.02,.14,1)'
+const slide = () => { if (!still() && !title.getAnimations({subtree: true}).length) for (const strip of $$('.strip', title)) strip.animate([{transform: 'none', easing}, {transform: 'translateX(-24.2px)', offset: .32, easing}, {transform: 'none'}], 1150) }
+for (const event of ['pointerenter', 'focus']) title.addEventListener(event, slide)
 
 // Each sheet of card stays while the next one slides over it, once its own end has been seen.
 const heights = new ResizeObserver(entries => { for (const e of entries) e.target.style.setProperty('--tall', `${Math.ceil(e.borderBoxSize[0].blockSize)}px`) })

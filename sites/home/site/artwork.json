@@ -6,7 +6,7 @@
     {"repo": "mlx-speech", "poster": "mlx-speech", "ground": ["#f9f4ea", "#090b19"], "alt": "A printed megaphone that shouts four voices in pink, yellow, mint and blue.", "model": {"title": "Megaphone 01", "authors": ["Ethan Simon-Law"], "url": "https://polyhaven.com/a/Megaphone_01"}},
     {"repo": "delineate", "poster": "delineate", "ground": ["#f7f9fc", "#071e26"], "alt": "Irises in ink and watercolour, with a butterfly and an unfinished pencil sketch."},
     {"repo": "latex-arxiv-SKILL", "poster": "latex-arxiv", "ground": ["#efefef", "#131214"], "alt": "A page of a research paper in letterpress. Red threads tie its citations to the references."},
-    {"repo": "document-SKILLs", "poster": "documents", "ground": ["#ffce00", "#571549"], "alt": "Slides, a written page, a checked form and a spreadsheet, all cut and folded from paper."}
+    {"repo": "document-SKILLs", "poster": "documents", "ground": ["#0f5a48", "#072f26"], "alt": "Slides, a written page, a checked form and a spreadsheet, all cut and folded from paper."}
   ],
   "media": [
     {"key": "engraving", "tone": "pale", "ground": ["#b7cec4", "#2c4638"]},

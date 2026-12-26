@@ -86,11 +86,22 @@ p { text-wrap: pretty }
 
 .skip { position: absolute; z-index: 5; left: var(--edge); top: -60px; padding: 10px 16px; background: var(--ink); color: var(--ready) }
 .skip:focus { top: 12px }
-header { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; height: 72px; padding: 0 var(--edge) }
-header a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none }
-header nav { display: flex; gap: 30px }
-header nav a:hover { text-decoration: underline; text-decoration-thickness: 2px }
-.name { font: 400 37.5px/1 var(--small) }
+header { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: baseline; padding: 13px var(--edge) 0 }
+header a { text-decoration: none }
+.name { font: 400 37.5px/1 var(--small); white-space: nowrap }
+.voices { height: 1.12em; margin-right: .32em; vertical-align: -.18em; overflow: visible }
+header nav { display: flex; gap: clamp(20px, 22vw - 55px, 36px) }
+header nav a { position: relative; display: inline-flex; align-items: center; min-width: 44px; min-height: 44px }
+/* A fine line draws itself under a link and leaves on the other side. */
+header nav a::before { content: ""; position: absolute; inset: calc(50% + .8em) 0 auto; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: 100% 0; transition: transform .45s cubic-bezier(.2, .8, .25, 1) }
+header nav a:is(:hover, :focus-visible)::before { transform: none; transform-origin: 0 0 }
+header nav a:active::before { height: 3px }
+/* The mark speaks once when the page opens. app.js repeats it when somebody points at the name. */
+.voices path { --wait: 0s; transform-origin: 0 32px }
+.voices path:nth-of-type(3) { --wait: .1s }
+.voices path:nth-of-type(2) { --wait: .2s }
+[data-motion=on] .voices path { animation: speak .8s calc(var(--wait) + .15s) cubic-bezier(.3, 1.35, .4, 1) backwards }
+@keyframes speak { from { transform: scaleY(.07) } }
 
 /* The first screen is one display, 304 dots wide on a desk and 180 on a phone. */
 .first { --columns: 180; --margin: 8; --lines: 58; position: relative; container-type: inline-size; isolation: isolate; overflow: clip; padding: 64px 0 40px; background: var(--ready) }
@@ -126,7 +137,7 @@ header nav a:hover { text-decoration: underline; text-decoration-thickness: 2px 
 [data-state=recording] .key { --top: var(--ready); background: var(--well); color: var(--ink) }
 :root[data-state]:not([data-state=ready]) :is(header, .caption, .after) { color: var(--on) }
 .first > * :focus-visible, header :focus-visible { outline-color: currentColor }
-:root[data-state]:not([data-state=ready]) .key:focus-visible { outline-color: var(--on) }
+:root[data-state]:not([data-state=ready]) :is(.key, header a):focus-visible { outline-color: var(--on) }
 [data-motion=on] :is(header, .caption, .after) { transition: color .2s .2s }
 [data-motion=on] .cap { transition: transform .07s }
 .after { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; margin-top: 12px; font-size: .882em; line-height: 1.5 }
@@ -135,10 +146,13 @@ header nav a:hover { text-decoration: underline; text-decoration-thickness: 2px 
 :root:not([data-motion]) :is(.next, .copy) { visibility: hidden }
 .copy:hover { text-decoration-thickness: 2px }
 
+@media (max-width: 350px) { .name { font-size: 25px } }
 @media (min-width: 960px) {
   :root { --trace: var(--fine) }
-  .first { --columns: 304; --margin: 15; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 11fr); column-gap: clamp(32px, 5vw, 88px); min-height: min(100svh, 1200px); align-content: space-between; padding: 64px 0 32px }
-  .first > * { --d: clamp(100cqw / 410, (100svh - 344px) / 118, 100cqw / 304) }
+  .name { font-size: 50px }
+  header { padding-top: 16px }
+  .first { --columns: 304; --margin: 15; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 11fr); column-gap: clamp(32px, 5vw, 88px); min-height: min(100svh, 1200px); align-content: space-between; padding: 74px 0 28px }
+  .first > * { --d: clamp(100cqw / 410, (100svh - 350px) / 118, 100cqw / 304) }
   .voice, .said { grid-column: 1 / -1 }
   .said br { display: inline }
   .caption, .press { margin-top: 26px; padding: 0; order: 0 }
