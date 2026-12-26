@@ -133,7 +133,7 @@ header nav{display:flex;flex-wrap:wrap;gap:0 1.7rem}
 .wall{margin-top:clamp(5rem,11vw,11rem);max-width:none!important;font-size:clamp(1.02rem,.8rem + .55vw,1.5rem);line-height:1.62;text-align:justify;hyphens:auto;text-wrap:wrap}
 .wall a{text-decoration:none}
 .wall a:hover{text-decoration:underline}
-.wall a[id]{text-decoration:underline;text-decoration-color:var(--thread);text-decoration-thickness:.12em}
+.wall a[id]:not(#r22){text-decoration:underline;text-decoration-color:var(--thread);text-decoration-thickness:.12em}
 .wall a.lit{background:var(--thread);color:var(--wall)}
 .wall mark,.words mark,.key mark{background:var(--mark);color:var(--on-mark);padding:.06em .18em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .wall i{color:var(--quiet)}
@@ -162,6 +162,9 @@ header nav{display:flex;flex-wrap:wrap;gap:0 1.7rem}
 .before{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.4rem clamp(2rem,6vw,7rem);padding-top:clamp(3rem,6vw,6rem)}
 .before>div{font-size:1.3rem;line-height:1.5;align-self:end}
 .before>div p{max-width:33rem}
+.before>div p:first-child{font-size:1.75rem;line-height:1.36}
+.before a[href='#r22']{color:var(--thread);text-decoration:none}
+.wall a:target{background:var(--thread);color:var(--wall)}
 
 /* ---------------------------------------------------------------- yours */
 

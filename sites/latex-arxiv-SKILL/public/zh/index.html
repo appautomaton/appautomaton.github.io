@@ -64,7 +64,7 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
   </header>
   <div class="words">
     <h1 id="title">这篇论文是 agent 写的。</h1>
-    <p class="lede">那是一个星期六，它只收到两条提示词。12:43 存好计划，13:58 就编译出了 PDF。全文七页，有四张图、49 篇参考文献，只有作者栏还空着。</p>
+    <p class="lede">那是一个星期六，它只收到两条提示词。12:43 存好计划，13:58 就编译出了 PDF。全文七页，有四张图、49 篇参考文献，作者栏还空着。</p>
     <p class="sign"><label for="author">来，把你的名字写上去。</label><input id="author" type="text" placeholder="Author Name(s) TBD" maxlength="48" autocomplete="off" spellcheck="false"></p>
     <p class="turner"><button type="button" class="back" disabled hidden>往回翻</button><button type="button" class="forth" hidden>翻一页</button><span class="count" role="status">第 1 页，共 7 页</span><a href="../assets/papers/text-to-image.pdf">打开 PDF</a></p>
   </div>
@@ -83,14 +83,14 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
     <li><span class="who">你</span><div><blockquote lang="en">write a review article for arxiv that is about SOTA generative image models</blockquote><p>写一篇能发 arXiv 的综述，讲现在最好的图像生成模型。</p></div></li>
     <li><span class="who">12:43</span><p>agent 查完一轮文献，存下一份计划，里面有大纲、题目，还有五个要问你的问题。</p></li>
     <li><span class="who">你</span><div><blockquote lang="en">I will let you choose the best title and the topics and inclusion of material that you see the best fit</blockquote><p>题目、主题和要收哪些材料，你觉得怎么合适就怎么定。</p></div></li>
-    <li><span class="who">13:58</span><p>PDF 编译好了。那五个问题没人回答，agent 就自己拿了主意。</p></li>
+    <li><span class="who">13:58</span><p>PDF 编译好了。题目和取舍你都交给了 agent，它就自己定了。</p></li>
   </ol>
 </section>
 
 <section class="gate" aria-labelledby="gate-title">
   <div>
     <h2 id="gate-title">动笔之前，它得先问你。</h2>
-    <p>计划没有你点头，论文里一句话都不能写。只要这个框还空着，负责列任务清单的脚本就不肯往下跑。</p>
+    <p>范围和大纲要你点头，agent 才动笔。只要这个框还空着，脚本就不会生成任务清单。</p>
     <p class="ask">把框勾上。</p>
   </div>
   <div class="plan" lang="en">
@@ -170,7 +170,7 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
     <a href="https://arxiv.org/abs/2103.00020">Learning Transferable Visual Models From Natural Language Supervision</a>.
     <a href="https://arxiv.org/abs/2301.00704">Muse: Text-To-Image Generation via Masked Generative Transformers</a>.
     <a href="https://arxiv.org/abs/2310.00426">PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis</a>.
-    <a href="https://arxiv.org/abs/2004.05249">Sequence Model Design for Code Completion in the Modern IDE</a>.
+    <a href="https://arxiv.org/abs/2004.05249" id="r22">Sequence Model Design for Code Completion in the Modern IDE</a>.
     <a href="https://arxiv.org/abs/2206.00364">Elucidating the Design Space of Diffusion-Based Generative Models</a>.
     <a href="https://arxiv.org/abs/2202.00512">Progressive Distillation for Fast Sampling of Diffusion Models</a>.
     <a href="https://arxiv.org/abs/2303.01469">Consistency Models</a>.
@@ -274,7 +274,7 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
 <section class="second" aria-labelledby="second">
   <h2 id="second">第二篇更长。</h2>
   <p>它讲的是生成视频和 4D 场景的模型，一共 11 页，有 80 篇参考文献、十张图和 11 张表，图也是 agent 用 LaTeX 画的。前一天晚上定计划，第二天早上编译出 PDF。</p>
-  <p>它还引用了 11 个网页，比如产品文档。其中讲 Sora 2 的那个，现在已经打不开了。<a href="../assets/papers/video-and-4d-scenes.pdf">打开 PDF</a></p>
+  <p>这 80 篇里有 11 条是网页，比如产品文档。其中讲 Sora 2 的那个，现在已经打不开了。<a href="../assets/papers/video-and-4d-scenes.pdf">打开 PDF</a></p>
   <ol class="fan" aria-label="第二篇论文的每一页">
     <li style="--n:0"><a href="../assets/papers/video-and-4d-scenes.pdf#page=1"><img src="../assets/pages/b1.webp" width="612" height="792" alt="第二篇论文的第 1 页" loading="lazy" decoding="async"></a></li>
     <li style="--n:1"><a href="../assets/papers/video-and-4d-scenes.pdf#page=2"><img src="../assets/pages/b2.webp" width="612" height="792" alt="第二篇论文的第 2 页" loading="lazy" decoding="async"></a></li>
@@ -293,7 +293,8 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
 <section class="before" aria-labelledby="before">
   <h2 id="before">签名之前，先读一遍。</h2>
   <div>
-    <p>文献是真的，也可能用错了地方。这两篇论文都没有经过同行评审，里面的说法我们也没有逐条核对。</p>
+    <p>文献是真的，也可能用错了地方。看第一篇里的 <a href="#r22">[22]</a>，它讲的是代码补全，却被用来解释大图为什么生成得慢。</p>
+    <p>这两篇论文都没有经过同行评审，里面的说法我们也没有逐条核对。这一步得你来。</p>
     <p>arXiv 规定，署名的人要<a href="https://info.arxiv.org/help/moderation/index.html">对全文负责</a>，不管文字是怎么写出来的。AI 参与得多，要在文中说明。AI 也不能当作者。</p>
     <p>从 2025 年 10 月起，计算机科学的综述要<a href="https://blog.arxiv.org/2025/10/31/attention-authors-updated-practice-for-review-articles-and-position-papers-in-arxiv-cs-category/">先被期刊或会议接收</a>，arXiv 才会收。</p>
   </div>

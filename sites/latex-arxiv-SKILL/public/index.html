@@ -64,7 +64,7 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
   </header>
   <div class="words">
     <h1 id="title">An agent wrote this paper.</h1>
-    <p class="lede">It got two prompts on a Saturday. The plan was saved at 12:43, and the PDF was done at 13:58, with seven pages, four figures and 49 references. Only the author line is still empty.</p>
+    <p class="lede">It got two prompts on a Saturday. The plan was saved at 12:43, and the PDF was done at 13:58, with seven pages, four figures and 49 references. The author line is still empty.</p>
     <p class="sign"><label for="author">Go on, put your name on it.</label><input id="author" type="text" placeholder="Author Name(s) TBD" maxlength="48" autocomplete="off" spellcheck="false"></p>
     <p class="turner"><button type="button" class="back" disabled hidden>Back</button><button type="button" class="forth" hidden>Turn the page</button><span class="count" role="status">Page 1 of 7</span><a href="assets/papers/text-to-image.pdf">Open the PDF</a></p>
   </div>
@@ -83,14 +83,14 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
     <li><span class="who">You</span><blockquote>write a review article for arxiv that is about SOTA generative image models</blockquote></li>
     <li><span class="who">12:43</span><p>The agent has looked through the literature. It saves a plan with an outline, a title and five questions for you.</p></li>
     <li><span class="who">You</span><blockquote>I will let you choose the best title and the topics and inclusion of material that you see the best fit</blockquote></li>
-    <li><span class="who">13:58</span><p>The PDF is done. Nobody answered the five questions, so the agent made those choices itself.</p></li>
+    <li><span class="who">13:58</span><p>The PDF is done. You left the title and the scope to the agent, so it chose them itself.</p></li>
   </ol>
 </section>
 
 <section class="gate" aria-labelledby="gate-title">
   <div>
     <h2 id="gate-title">It has to stop and ask you.</h2>
-    <p>Not one sentence goes into the paper before you’ve approved the plan. As long as this box is empty, the script that writes the to-do list refuses to run.</p>
+    <p>The agent waits until you’ve approved the scope and the outline. As long as this box is empty, the script won’t write the to-do list.</p>
     <p class="ask">Tick the box.</p>
   </div>
   <div class="plan">
@@ -170,7 +170,7 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
     <a href="https://arxiv.org/abs/2103.00020">Learning Transferable Visual Models From Natural Language Supervision</a>.
     <a href="https://arxiv.org/abs/2301.00704">Muse: Text-To-Image Generation via Masked Generative Transformers</a>.
     <a href="https://arxiv.org/abs/2310.00426">PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis</a>.
-    <a href="https://arxiv.org/abs/2004.05249">Sequence Model Design for Code Completion in the Modern IDE</a>.
+    <a href="https://arxiv.org/abs/2004.05249" id="r22">Sequence Model Design for Code Completion in the Modern IDE</a>.
     <a href="https://arxiv.org/abs/2206.00364">Elucidating the Design Space of Diffusion-Based Generative Models</a>.
     <a href="https://arxiv.org/abs/2202.00512">Progressive Distillation for Fast Sampling of Diffusion Models</a>.
     <a href="https://arxiv.org/abs/2303.01469">Consistency Models</a>.
@@ -274,7 +274,7 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
 <section class="second" aria-labelledby="second">
   <h2 id="second">The second one is longer.</h2>
   <p>It’s about models that generate video and 4D scenes. It has 11 pages, 80 references, ten figures and 11 tables, and the agent drew the figures in LaTeX. The plan is from one evening, and the PDF was done the next morning.</p>
-  <p>It also cites 11 web pages, such as product docs. One of them, about Sora 2, is gone. <a href="assets/papers/video-and-4d-scenes.pdf">Open the PDF</a></p>
+  <p>Eleven of those 80 references are web pages, such as product docs. One of them, about Sora 2, is gone. <a href="assets/papers/video-and-4d-scenes.pdf">Open the PDF</a></p>
   <ol class="fan" aria-label="The pages of the second paper">
     <li style="--n:0"><a href="assets/papers/video-and-4d-scenes.pdf#page=1"><img src="assets/pages/b1.webp" width="612" height="792" alt="Page 1 of the second paper" loading="lazy" decoding="async"></a></li>
     <li style="--n:1"><a href="assets/papers/video-and-4d-scenes.pdf#page=2"><img src="assets/pages/b2.webp" width="612" height="792" alt="Page 2 of the second paper" loading="lazy" decoding="async"></a></li>
@@ -293,7 +293,8 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
 <section class="before" aria-labelledby="before">
   <h2 id="before">Read it before you sign it.</h2>
   <div>
-    <p>A real source can still be the wrong one for a sentence. Nobody has peer reviewed these two papers, and we haven’t checked every claim in them.</p>
+    <p>A real source can still be the wrong one. Look at <a href="#r22">[22]</a> in the first paper. It’s about code completion, but the paper cites it to explain why large images take long to generate.</p>
+    <p>Nobody has peer reviewed these two papers, and we haven’t checked every claim in them. That part is up to you.</p>
     <p>On arXiv, the people who sign a paper <a href="https://info.arxiv.org/help/moderation/index.html">answer for everything in it</a>, however it was written. They have to say so if AI did a significant part, and an AI can’t be an author.</p>
     <p>Since October 2025, arXiv takes review papers in computer science only <a href="https://blog.arxiv.org/2025/10/31/attention-authors-updated-practice-for-review-articles-and-position-papers-in-arxiv-cs-category/">after a journal or conference has accepted them</a>.</p>
   </div>

@@ -16,6 +16,8 @@ agent left open as "Author Name(s) TBD". The highlighter marks what is open or h
 - On 26 December 2026 all 118 were looked up through the arXiv API. Every title and first author
   matched, except for three papers whose authors have changed the title. The page shows both
   titles. One of the 11 web pages was gone. When you check again, change the date on the page.
+- Reference 22 of the first paper is the wrong source. The key in `ref.bib` is `chen2020imagegpt`,
+  but the entry is a paper about code completion. The page says so on purpose.
 - The message of the empty box is what `create_paper_plan.py` prints.
 
 ## The pictures and the type

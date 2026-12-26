@@ -92,6 +92,8 @@ wall.classList.add('short')
 const unfold = () => wall.classList.remove('short')
 all.addEventListener('click', () => { unfold(); $('a:nth-of-type(24)', wall).focus({preventScroll: true}) })
 wall.addEventListener('focusin', unfold)
+const aim = () => { if ($(':target')?.closest('.wall')) { unfold(); $(':target').scrollIntoView({block: 'center'}) } }
+addEventListener('hashchange', aim); aim()
 new ResizeObserver(tie).observe(real); document.fonts.ready.then(tie)
 new IntersectionObserver((entries, watch) => { if (entries.some(e => e.isIntersecting)) { watch.disconnect(); web.classList.add('tied') } }, {rootMargin: '0px 0px -35%'}).observe($('.excerpt'))
 
