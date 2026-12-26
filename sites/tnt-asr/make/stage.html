@@ -1,0 +1,24 @@
+<!doctype html><meta charset=utf-8><title>The still pictures of the TNT page</title>
+<!-- Serve sites/tnt-asr and take a picture of this page in Chrome.
+     Share image, 1200x630:            make/stage.html?social&box=.49,.24,.53,.74
+     Still picture, 720x480 at 2x:     make/stage.html?box=.05,0,.95,.97 and the same with &t=night
+     box is the place of the sculpture: left, top, width and height as parts of the window. -->
+<link rel=stylesheet href="https://api.fontshare.com/v2/css?f%5B0%5D=ranade@500&f%5B1%5D=general-sans@400,500,600&f%5B2%5D=jet-brains-mono@400,600&display=block">
+<style>html,body{margin:0;overflow:hidden}canvas{display:block;position:absolute;inset:0}
+#s{display:none;position:absolute;inset:0;color:color(display-p3 .075 .19 .13);font-family:"General Sans"}
+.social #s{display:block}#s svg{position:absolute;left:64px;top:44px;height:58px}#s b{position:absolute;left:134px;top:54px;font:500 34px/1.1 Ranade;letter-spacing:-.02em}
+#s h1{position:absolute;left:62px;top:138px;margin:0;font:500 84px/.98 Ranade;letter-spacing:-.04em}
+#t{position:absolute;left:64px;bottom:54px;width:640px;padding:18px 26px 24px;box-sizing:border-box;border-radius:18px;background:#17150f;color:#f5efe2;font:400 25px/1.35 "JetBrains Mono";letter-spacing:-.02em;box-shadow:0 24px 44px -18px rgb(9 40 24/.5)}
+#t p{display:flex;justify-content:space-between;margin:0 0 20px;font-size:15px;color:#a39a88}#t p b{all:unset;color:#f5efe2;font-weight:600}#t p i{font-style:normal;color:#8fae97;margin-left:.6em}#t u{display:inline-block;width:.55em;height:1.1em;margin-left:.15em;vertical-align:-.2em;background:#f0935c}</style>
+<canvas></canvas><div id=s><div id=m></div><b>TNT</b><h1>Talk, and your<br>terminal types.</h1><div id=t><p><span><b>TNT</b><i>R2T2</i></span><span>ready</span></p>Run the tests, then push it to main.<u></u></div></div>
+<script type=module>
+const {build,SHEETS,TONES,PAINTS,place}=await import('../public/assets/scene.js')
+const voice=new Uint8Array(await(await fetch('../public/assets/voice.bin')).arrayBuffer())
+const q=new URLSearchParams(location.search),W=innerWidth,H=innerHeight,c=document.querySelector('canvas'),k=devicePixelRatio
+if(q.has('social')){document.body.className='social';m.innerHTML=await(await fetch('../public/assets/mark.svg')).text()}
+c.width=W*k;c.height=H*k;c.style.cssText=`width:${W}px;height:${H}px`
+const s=build(c,voice),st=new Float32Array(SHEETS*3);for(let i=0;i<SHEETS;i++)st[i*3+2]=.3+.7*Math.min(1,Math.max(...voice.subarray(i*TONES,(i+1)*TONES))/255*1.2)
+const b=(q.get('box')||'0,0,1,1').split(',').map(Number)
+await document.fonts.ready
+s.draw(st,place({width:W,height:H},{left:b[0]*W,top:b[1]*H,width:b[2]*W,height:b[3]*H},false),PAINTS[q.get('t')||'day']);document.title='done'
+</script>
