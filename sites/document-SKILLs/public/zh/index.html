@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-Hans" data-theme="day" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>给 Claude Code 和 Codex 的 Word、Excel、PDF 和 PPT 技能</title>
+<meta name="description" content="四个免费开源的 skill，让 Claude Code 和 Codex 能在 Word 里做修订、重算 Excel、填 PDF 表单，也能做出可以接着改的 PPT。">
+<link rel="canonical" href="https://appautomaton.com/document-SKILLs/zh/">
+<link rel="alternate" hreflang="en" href="https://appautomaton.com/document-SKILLs/">
+<link rel="alternate" hreflang="zh-Hans" href="https://appautomaton.com/document-SKILLs/zh/">
+<link rel="alternate" hreflang="x-default" href="https://appautomaton.com/document-SKILLs/">
+<meta name="theme-color" content="#ffce00">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="你的 agent 会改 Office 文档了">
+<meta property="og:description" content="给 Claude Code 和 Codex 的四个免费 skill。可以在页面上接受或拒绝真实的修订，拖动折纸表格，再填一张表单。">
+<meta property="og:url" content="https://appautomaton.com/document-SKILLs/zh/">
+<meta property="og:image" content="https://appautomaton.com/document-SKILLs/assets/social-zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="黄色桌面上的一份合同，agent 改过的字写在橙色纸条上。">
+<meta name="twitter:card" content="summary_large_image">
+<!-- The @id and isPartOf match the nodes of the App Automaton catalog, so both describe one project. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "@id": "https://appautomaton.com/document-SKILLs/#project",
+  "name": "document-SKILLs",
+  "alternateName": ["Document SKILLs", "document skills"],
+  "description": "四个免费开源的 skill，让 Claude Code 和 Codex 能在 Word 里做修订、重算 Excel、填 PDF 表单，也能做出可以接着改的 PPT。",
+  "url": "https://appautomaton.com/document-SKILLs/",
+  "image": "https://appautomaton.com/document-SKILLs/assets/social.jpg",
+  "codeRepository": "https://github.com/appautomaton/document-SKILLs",
+  "programmingLanguage": ["Python", "JavaScript"],
+  "license": "https://opensource.org/licenses/MIT",
+  "isPartOf": {"@id": "https://appautomaton.com/#website"},
+  "author": {"@type": "Organization", "name": "App Automaton", "url": "https://appautomaton.com/"}
+}
+</script>
+<script>(()=>{const r=document.documentElement;let t,m;try{t=localStorage.getItem('aa-mode');m=localStorage.getItem('aa-motion')}catch{}r.dataset.theme=t==='light'?'day':t==='dark'?'night':matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';r.dataset.motion=m==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'
+// The poster on the homepage grows into the first sheet of this page.
+const carry=(e,url)=>{const v=e.viewTransition;if(!v)return;if(r.dataset.motion==='off'||!url||new URL(url).pathname!=='/'||scrollY>innerHeight)return v.skipTransition();r.classList.add('arriving');v.finished.finally(()=>r.classList.remove('arriving'))}
+addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.url));addEventListener('pageswap',e=>carry(e,e.activation?.entry.url))})()</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffce00'/%3E%3Cpath d='M8 5h12l5 5v17H8z' fill='%23f8f5f0'/%3E%3Cpath d='M20 5v5h5z' fill='%23d9d2c6'/%3E%3Cpath d='M4 15h24v6H4z' fill='%23ff6414'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/savate.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/title-zh.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="module" src="../assets/page.js"></script>
+</head>
+<body>
+<a class="skip" href="#skills">跳到四个 skill</a>
+
+<main>
+<section class="card word" aria-labelledby="title">
+  <header>
+    <a class="name" href="https://github.com/appautomaton/document-SKILLs">document-SKILLs</a>
+    <nav aria-label="链接">
+      <a href="#install">安装</a>
+      <a href="https://github.com/appautomaton/document-SKILLs">GitHub</a>
+      <a href="https://appautomaton.com/">App Automaton</a>
+      <a href="../" hreflang="en" lang="en">English</a>
+    </nav>
+  </header>
+
+  <div class="opening">
+    <h1 id="title">你的 agent <span class="swap"><del>不会</del><ins>会</ins></span>改 Office 文档了。</h1>
+    <p class="lede">装上这四个 skill，Claude Code 和 Codex 就能改合同、重算表格、填 PDF 表单，也能做出你可以接着改的幻灯片。</p>
+    <p class="ask">Claude 改了这份合同。每处改动，你都可以接受或拒绝。</p>
+  </div>
+
+  <div class="contract" data-term="open" data-clause="open">
+    <div class="sheet" lang="en">
+      <p class="heading"><b lang="zh-Hans">供货合同</b><span>Supply agreement</span></p>
+      <div class="clause" data-change="term">
+        <p lang="zh-Hans" class="zh">本合同期限为<span class="swap"><del><span>30</span></del><ins><span>45</span></ins></span>天。</p>
+        <p>The <i><span class="swap"><del><span>term</span></del><ins><span>period</span></ins></span></i> is <span class="swap"><del><span>30</span></del><ins><span>45</span></ins></span> days.</p>
+        <div class="note" role="group" aria-label="期限的改动">
+          <p><b>Claude</b> <span class="what">把 30 天改成了 45 天</span></p>
+          <button type="button" data-answer="accepted">接受</button><button type="button" data-answer="rejected">拒绝</button><button type="button" data-answer="open" hidden>撤销</button>
+        </div>
+      </div>
+      <div class="clause">
+        <p lang="zh-Hans" class="zh">运费由卖方承担。</p>
+        <p>The Seller pays for shipping.</p>
+      </div>
+      <div class="clause" data-change="clause">
+        <div class="fold"><div>
+          <p lang="zh-Hans" class="zh"><del>卖方可随时涨价，无须通知。</del></p>
+          <p><del>The Seller may raise prices at any time without notice.</del></p>
+        </div></div>
+        <div class="note" role="group" aria-label="删掉的条款">
+          <p><b>Claude</b> <span class="what">删掉了这一条</span></p>
+          <button type="button" data-answer="accepted">接受</button><button type="button" data-answer="rejected">拒绝</button><button type="button" data-answer="open" hidden>撤销</button>
+        </div>
+      </div>
+      <div class="clause">
+        <p lang="zh-Hans" class="zh">双方各执一份。</p>
+        <p>Each party keeps one copy.</p>
+      </div>
+      <p class="spoken" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="aside" id="skills">
+    <h2>Word</h2>
+    <p>Claude 只标出了改动的部分，原来的格式也保留了。默认情况下，只要有一处改动没留下修订记录，skill 就不会保存文件。</p>
+    <p>agent 也能新建文档、加批注，或者接受、拒绝别人做的修订。你可以<a href="../assets/files/agreement.docx" download>下载这份合同样例</a>，用 Word 打开看看。</p>
+  </div>
+</section>
+
+<section class="card excel" aria-labelledby="excel">
+  <canvas aria-hidden="true"></canvas>
+  <div class="words">
+    <h2 id="excel">Excel</h2>
+    <p>agent 会把公式写进表格。你改了订单数，收入、成本和利润率就会跟着变。保存以后，agent 用 LibreOffice 重算一遍，再看报告里有没有出错的单元格。</p>
+    <p>报告会指出循环引用，每类错误最多列出 50 个单元格地址，agent 照着就知道该去哪里改。<a href="../assets/files/plan.xlsx" download>下载表格样例</a>。</p>
+    <p class="ask">把橙色方块往下拖，直到第一周的订单数降到 0。四周的利润率都会显示 #DIV/0! 错误。</p>
+  </div>
+  <div class="plan">
+    <table>
+      <caption>plan.xlsx 的 Plan 工作表</caption>
+      <thead><tr><td></td><th scope="col">Orders</th><th scope="col">Revenue</th><th scope="col">Cost</th><th scope="col">Margin</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Week 1</th><td>16</td><td>$320</td><td>$110</td><td>66%</td></tr>
+        <tr><th scope="row">Week 2</th><td>8</td><td>$160</td><td>$70</td><td>56%</td></tr>
+        <tr><th scope="row">Week 3</th><td>4</td><td>$80</td><td>$50</td><td>38%</td></tr>
+        <tr><th scope="row">Week 4</th><td>2</td><td>$40</td><td>$40</td><td>0%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slot"><pre class="report" role="status" aria-label="最近一次重算的报告"><code>{
+  "file": "plan.xlsx",
+  "total_formulas": 15,
+  "status": "success",
+  "recalculated": true,
+  "total_errors": 0,
+  "errors": {}
+}</code></pre></div>
+</section>
+
+<section class="card pdf" aria-labelledby="pdf">
+  <div class="form" role="img" aria-label="借书证申请表，答案写在橙色纸条上。">
+    <span class="slip name-slip"><b>Simpson</b></span>
+    <span class="slip state-slip"><b>NY</b></span>
+    <img class="day" src="../assets/paper/form.day.webp" width="1344" height="1450" alt="" loading="lazy" decoding="async">
+    <img class="night" src="../assets/paper/form.night.webp" width="1344" height="1450" alt="" loading="lazy" decoding="async">
+    <b class="form-title">Library card</b>
+    <span class="label name-label">Last name</span>
+    <span class="label adult-label">I am over 18</span>
+    <span class="label state-label">State</span>
+    <img class="tick day" src="../assets/paper/tick.day.webp" width="422" height="378" alt="" loading="lazy" decoding="async">
+    <img class="tick night" src="../assets/paper/tick.night.webp" width="422" height="378" alt="" loading="lazy" decoding="async">
+  </div>
+  <div class="words">
+    <h2 id="pdf">PDF</h2>
+    <p>填表之前，agent 会先看有哪些字段、各自能填什么，再把答案写进下面这样的 JSON 文件。</p>
+    <p class="ask">改改这些答案，再试试把 state 改成 Moon。</p>
+    <div class="values">
+      <p class="file">field_values.json</p>
+      <p>[</p>
+      <p class="in">{"field_id": "last_name", "page": 1, "value": <span class="answer">"<input id="last_name" value="Simpson" maxlength="18" autocomplete="off" spellcheck="false" aria-label="姓，last_name 的值">"</span>},</p>
+      <p class="in">{"field_id": "over_18", "page": 1, "value": <span class="answer">"<select id="over_18" aria-label="已满 18 岁，over_18 的值"><option>/Yes</option><option>/Off</option></select>"</span>},</p>
+      <p class="in">{"field_id": "state", "page": 1, "value": <span class="answer">"<select id="state" aria-label="州，state 的值"><option>CA</option><option selected>NY</option><option>TX</option><option>Moon</option></select>"</span>}</p>
+      <p>]</p>
+      <p class="outcome" role="status">Filled 3 fields; saved library-card.pdf</p>
+    </div>
+    <p class="after">这个表单只接受 CA、NY 和 TX 三个州的缩写。选了 Moon，脚本会列出能选的州，不生成 PDF。没有字段的扫描表单，agent 也能填。另外，它还能读取表格，合并和拆分文件，在页面上加盖文字。<a href="../assets/files/library-card.pdf" download>下载表单样例</a>。</p>
+  </div>
+</section>
+
+<section class="card slides" aria-labelledby="slides">
+  <div class="words">
+    <h2 id="slides">PowerPoint</h2>
+    <p>agent 先把每一页排成网页，再转成 PPT，里面的文字、形状和图表都可以接着改。</p>
+    <p class="ask">改一下标题，再拖动橙色扇形的边。</p>
+    <p class="after">它也能套用你们公司的模板、调整页序、写演讲者备注。<a href="../assets/files/tickets.pptx" download>下载幻灯片样例</a>。</p>
+  </div>
+  <div class="fan">
+    <img class="day" src="../assets/paper/fan.day.webp" width="1637" height="1440" alt="" loading="lazy" decoding="async">
+    <img class="night" src="../assets/paper/fan.night.webp" width="1637" height="1440" alt="" loading="lazy" decoding="async">
+    <div class="slide">
+      <div class="box title" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="幻灯片标题" spellcheck="false">Passwords cause a third of our support tickets.</div>
+      <div class="box text" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="幻灯片正文" spellcheck="false">Reset links stop working after ten minutes, so people write to us instead.</div>
+      <div class="box chart">
+        <svg viewBox="-110 -110 220 220" role="slider" tabindex="0" aria-label="密码问题所占的比例" aria-valuemin="5" aria-valuemax="95" aria-valuenow="34" aria-valuetext="34 percent">
+          <defs><filter id="lift" x="-30%" y="-30%" width="170%" height="170%"><feDropShadow dx="5" dy="7" stdDeviation="4" flood-color="#5c0038" flood-opacity=".42"/></filter></defs>
+          <circle class="disc" r="100" filter="url(#lift)"/>
+          <path class="slice" filter="url(#lift)"/>
+          <path class="edge"/>
+          <text class="share"></text><text class="other"></text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card checks" aria-labelledby="checks">
+  <h2 id="checks">agent 做完会先自己看一遍。</h2>
+  <div class="columns">
+    <p>agent 会检查 Word 和 PowerPoint 文件是否符合各自的格式规范。</p>
+    <p>表格会重新计算，agent 再看报告里有没有出错的单元格。</p>
+    <p>最后，agent 把页面转成图片，逐页查看文字有没有被截断、叠在一起，表单里的内容有没有填错位置。</p>
+  </div>
+</section>
+
+<section class="card install" id="install" aria-labelledby="get">
+  <img class="day" src="../assets/paper/set.day.webp" width="1920" height="1080" alt="用纸裁剪和折叠出来的幻灯片、合同、表单和表格。" loading="lazy" decoding="async">
+  <img class="night" src="../assets/paper/set.night.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+  <div class="ways">
+    <h2 id="get">安装</h2>
+    <div class="way">
+      <h3>在 Claude Code 里</h3>
+      <p>输入这两条命令。Word 和 PowerPoint 的 skill 第一次用到 Node 包时，会自己装好。</p>
+      <pre><code>/plugin marketplace add appautomaton/document-SKILLs
+/plugin install document-skills@appautomaton-skills</code></pre>
+    </div>
+    <div class="way">
+      <h3>在 Codex 或别的 agent 里</h3>
+      <p>克隆仓库，装好 Node 包，再把每个 skill 链接到 agent 读取 skill 的文件夹里。最后一行用的是 Codex 的文件夹，别的 agent 请换成自己的。</p>
+      <pre><code>git clone https://github.com/appautomaton/document-SKILLs.git ~/skills/documents
+cd ~/skills/documents
+npm --prefix docx install
+npm --prefix pptx install
+for s in docx pdf pptx xlsx; do ln -s "$PWD/$s" ~/.codex/skills/$s; done</code></pre>
+    </div>
+    <div class="way">
+      <h3>需要哪些工具</h3>
+      <p>转换文件靠 LibreOffice、pandoc 和 poppler，Python 脚本由 uv 运行，其余的用 Node。在 Mac 上，进入仓库运行 <code>brew bundle</code> 就能装齐。Linux 要装的包写在 <a href="https://github.com/appautomaton/document-SKILLs/blob/master/README.zh-CN.md">README</a> 里。</p>
+    </div>
+  </div>
+  <footer>
+    <p>这些 skill 以 <a href="https://github.com/appautomaton/document-SKILLs/blob/master/LICENSE">MIT 许可证</a>开源，改编自 <a href="https://github.com/anthropics/skills">Anthropic 的 skill</a>。页面上的四个文件都是用它们做的。</p>
+    <p>西文用的是 Max Esnée 设计的 <a href="https://github.com/maxesnee/savate">Savate</a>，中文标题用的是 Dela Gothic One，合同用的是 Noto Serif SC 和 Source Serif。</p>
+    <p><a href="https://appautomaton.com/">App Automaton 的其他项目</a></p>
+  </footer>
+</section>
+</main>
+</body>
+</html>

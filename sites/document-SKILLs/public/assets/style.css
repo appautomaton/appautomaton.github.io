@@ -1,0 +1,328 @@
+@font-face{font-family:Savate;src:url(fonts/savate.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Contract;src:url(fonts/contract-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Contract;src:url(fonts/contract-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Contract;src:url(fonts/contract-italic.woff2) format("woff2");font-style:italic;font-display:swap;unicode-range:U+64-72}
+/* The headings of the Chinese edition. The file holds only their characters. */
+@font-face{font-family:Title;src:url(fonts/title-zh.woff2) format("woff2");font-weight:200 900;font-display:swap}
+
+/* One colour of card for each document. Orange is always the agent: what it wrote, changed or filled in. */
+:root{
+  color-scheme:light;
+  --ink:#14205c;--edit:#ff6414;--on-edit:#14205c;--page:#f8f5f0;--on-page:#1b2468;
+  --word:#ffce00;--word-light:#ffda33;--word-deep:#f7ba00;
+  --excel:#2349e6;--on-excel:#f8f5f0;
+  --pdf:#46c099;--pdf-light:#63d3ae;--pdf-deep:#2fae86;
+  --slides:#ff5fa2;--slides-light:#ff7fb6;--slides-deep:#f1428c;
+  --checks:#f8f5f0;--checks-light:#fffdfa;--checks-deep:#efe8dc;
+  --shade:90 40 0;
+  --contract:url(paper/contract.day.webp);--strip:url(paper/strip.day.webp);
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --out:cubic-bezier(.2,.8,.25,1);
+}
+:root[data-theme=night]{
+  color-scheme:dark;
+  --ink:#ffe3c4;--edit:#ffb21a;--on-edit:#3c1238;--page:#ffdcb8;--on-page:#4a1642;
+  --word:#4e1550;--word-light:#7a226d;--word-deep:#2a0d36;
+  --excel:#0d6f67;--on-excel:#ffe9d2;
+  --pdf:#3a43a4;--pdf-light:#5059c4;--pdf-deep:#262c78;
+  --slides:#6b1a58;--slides-light:#8a2872;--slides-deep:#43103d;
+  --checks:#1f0b2b;--checks-light:#2f1340;--checks-deep:#150620;
+  --shade:12 0 24;
+  --contract:url(paper/contract.night.webp);--strip:url(paper/strip.night.webp);
+}
+/* The photographs hold deeper colours than sRGB. Where the screen shows them, so does the page. */
+@media (color-gamut:p3){
+  :root{
+    --edit:color(display-p3 .99 .39 .08);
+    --word:color(display-p3 .99 .806 .09);--word-light:color(display-p3 1 .855 .22);--word-deep:color(display-p3 .965 .735 .02);
+    --pdf:color(display-p3 .36 .76 .6);--pdf-light:color(display-p3 .46 .83 .68);--pdf-deep:color(display-p3 .27 .67 .52);
+    --slides:color(display-p3 .97 .36 .62);--slides-light:color(display-p3 .99 .49 .7);--slides-deep:color(display-p3 .91 .27 .54);
+  }
+  :root[data-theme=night]{
+    --edit:color(display-p3 .99 .66 .12);
+    --word:color(display-p3 .29 .085 .3);--word-light:color(display-p3 .45 .14 .41);--word-deep:color(display-p3 .15 .05 .2);
+    --pdf:color(display-p3 .235 .265 .64);--pdf-light:color(display-p3 .32 .35 .77);--pdf-deep:color(display-p3 .15 .175 .47);
+    --slides:color(display-p3 .4 .11 .34);--slides-light:color(display-p3 .52 .17 .44);--slides-deep:color(display-p3 .25 .06 .23);
+  }
+}
+.night{display:none}
+[data-theme=night] .night{display:block}
+[data-theme=night] .day{display:none}
+
+*{box-sizing:border-box}
+html{font-size:max(100%,.6rem + .46vw);-webkit-text-size-adjust:none;text-size-adjust:none;background:var(--word)}
+body{margin:0;font:380 1.125rem/1.5 Savate,system-ui,sans-serif;color:var(--ink)}
+main{overflow-x:clip}
+h1,h2,h3,p,pre,table{margin:0}
+p{text-wrap:pretty}
+h1{font-size:clamp(3rem,1.7rem + 4.1vw,6.9rem);line-height:.95;font-weight:850;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(2.6rem,1.9rem + 2.8vw,4.8rem);line-height:.98;font-weight:850;letter-spacing:-.022em;text-wrap:balance}
+h3{font-size:1.5rem;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+a{color:inherit;text-decoration-thickness:.09em;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:.16em}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:2px}
+::selection{background:var(--edit);color:var(--on-edit)}
+.skip{position:absolute;left:1rem;top:-4rem;z-index:9;padding:.6rem 1rem;background:var(--page);color:var(--on-page)}
+.skip:focus{top:1rem}
+.words>p+p,.words h2+p,.aside p+p,.aside h2+p{margin-top:1.1rem}
+.words,.aside{max-width:31rem}
+.ask{font-weight:700}
+.words .after{margin-top:1.6rem}
+
+/* The Chinese edition. Its characters fill their squares, so the lines need more room. */
+:lang(zh-Hans){--text:Savate,"PingFang SC","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+body:lang(zh-Hans){font-family:var(--text);line-height:1.75}
+.note:lang(zh-Hans),.note:lang(zh-Hans) button{font-family:var(--text)}
+:is(h1,h2):lang(zh-Hans){font-family:Savate,Title,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;letter-spacing:0;line-height:1.14;word-break:keep-all}
+h1:lang(zh-Hans){font-size:clamp(2.7rem,1.5rem + 3.7vw,6.1rem)}
+h2:lang(zh-Hans){font-size:clamp(2.3rem,1.7rem + 2.4vw,4.2rem)}
+h3:lang(zh-Hans){letter-spacing:0;line-height:1.35}
+.lede:lang(zh-Hans),.columns:lang(zh-Hans){line-height:1.7}
+
+/* The page is a stack of coloured card. Each sheet slides over the one before it. */
+.card{
+  --a:var(--word);--b:var(--word-light);--c:var(--word-deep);
+  position:sticky;top:min(0px,100svh - var(--tall,99999px));
+  padding:clamp(4rem,9vw,8.5rem) clamp(1.15rem,5vw,5.5rem);
+  background:url(paper/fibre.webp) 0 0/384px,radial-gradient(130% 90% at 18% 0,var(--b),transparent 62%),radial-gradient(120% 90% at 100% 100%,var(--c),transparent 66%),var(--a);
+  background-blend-mode:soft-light,normal,normal,normal;
+}
+.card+.card::before{content:"";position:absolute;inset:auto 0 100%;height:5rem;pointer-events:none;background:linear-gradient(to top,rgb(var(--shade)/.34),rgb(var(--shade)/.1) 38%,transparent)}
+.pdf{--a:var(--pdf);--b:var(--pdf-light);--c:var(--pdf-deep)}
+.slides{--a:var(--slides);--b:var(--slides-light);--c:var(--slides-deep)}
+.checks{--a:var(--checks);--b:var(--checks-light);--c:var(--checks-deep)}
+.excel{background:var(--excel);color:var(--on-excel)}
+
+/* ---------------------------------------------------------------- Word */
+
+.word{padding-top:1.4rem;padding-bottom:clamp(2rem,5vw,5rem);display:grid;column-gap:2rem;grid-template-columns:minmax(0,1fr) min(57vw,60rem);grid-template-rows:auto auto 1fr}
+.word>header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;justify-content:space-between;align-items:center;position:relative;z-index:2}
+.word header a{display:inline-block;padding:.6rem 0;text-decoration:none}
+.word header a:hover{text-decoration:underline}
+.name{font-weight:800;font-size:1.25rem;letter-spacing:-.01em}
+nav{display:flex;gap:1.6rem}
+.opening{grid-column:1;padding-top:clamp(2rem,6.5vh,5rem);position:relative;z-index:1}
+.opening h1{margin-right:-3rem}
+.opening p{max-width:27rem}
+.lede{margin-top:1.8rem;font-size:1.3rem;line-height:1.42}
+.opening .ask{margin-top:1rem}
+.aside{grid-column:1;align-self:end;padding-top:clamp(3rem,8vw,7rem);scroll-margin-top:2rem}
+
+.contract{grid-column:2;grid-row:2/4;container-type:inline-size;margin:-1.5rem -7rem -2rem -1rem;pointer-events:none}
+.sheet{
+  position:relative;min-height:110cqi;padding:21.5cqi 28.5cqi 21cqi 17cqi;
+  color:var(--on-page);font:400 2.3cqi/1.5 Contract,"Songti SC","Noto Serif CJK SC",Georgia,serif;
+  background:var(--contract) 0 0/100% 100% no-repeat;
+}
+.sheet>*{pointer-events:auto}
+.heading b{display:block;font-size:4.6cqi;line-height:1.2;letter-spacing:.04em}
+.heading span{font-size:2.9cqi}
+.clause{position:relative;margin-top:3.1cqi}
+.zh{font-weight:700;font-size:2.55cqi;letter-spacing:.02em}
+.heading+.clause{margin-top:4.6cqi}
+
+/* Old words are struck out. New words come on a strip of orange paper, woven through the page. */
+del,ins{text-decoration:none;position:relative}
+del{background:linear-gradient(var(--edit),var(--edit)) 0 54%/100% .1em no-repeat}
+ins{isolation:isolate;padding:0 .34em;margin:0 .1em 0 .34em;color:var(--on-edit)}
+ins::before{
+  content:"";position:absolute;z-index:-1;left:-12.3%;width:128.4%;height:2.78em;top:calc(50% - 1.29em);
+  background:var(--strip) 0 0/100% 100% no-repeat;
+}
+.swap{white-space:nowrap}
+h1 ins{padding:0 .16em;margin:0 0 0 .16em}
+h1 ins::before{height:2.32em;top:calc(50% - .99em)}
+h1 del{opacity:.62;background-size:100% .08em}
+
+.contract .swap>*{display:inline-grid;grid-template-columns:1fr;vertical-align:baseline}
+.contract .swap span{min-width:0}
+.fold{display:grid;grid-template-rows:1fr}
+.fold>div{min-height:0}
+.contract del,.contract ins,.fold,.contract .clause{transition:.5s var(--out);transition-property:grid-template-columns,grid-template-rows,margin,padding,background-size,color}
+.contract ins::before{transition:opacity .35s}
+.contract:is([data-term=accepted],[data-term=rejected]) [data-change=term] :is(del,ins).out{grid-template-columns:0fr;visibility:hidden;margin:0;padding:0}
+[data-term=accepted] [data-change=term] ins{margin:0;padding:0;color:inherit}
+[data-term=accepted] [data-change=term] ins::before{opacity:0}
+[data-term=rejected] [data-change=term] del,[data-clause=rejected] [data-change=clause] del{background-size:0 .1em}
+[data-clause=accepted] .fold{grid-template-rows:0fr;visibility:hidden}
+
+.note{
+  position:absolute;left:calc(100% + .2cqi);top:-.4rem;width:max(11.5rem,22cqi);padding:.7rem .85rem .75rem;
+  font:400 .98rem/1.3 Savate,system-ui,sans-serif;color:var(--on-page);
+  background:url(paper/fibre.webp) 0 0/384px,var(--page);background-blend-mode:soft-light;
+  box-shadow:inset 4px 0 var(--edit),.1rem .15rem .2rem rgb(var(--shade)/.22),.6rem .8rem 1.3rem rgb(var(--shade)/.3);
+}
+.note p{margin-bottom:.55rem}
+.note button{appearance:none;border:0;min-height:2.75rem;padding:0 .8rem;font:750 .98rem Savate,system-ui,sans-serif;cursor:pointer;color:var(--on-edit);background:var(--edit)}
+.note button+button{margin-left:.4rem;color:var(--on-page);background:none;box-shadow:inset 0 0 0 2px currentColor}
+.note button[data-answer=open]{margin-left:0}
+.note button:hover{text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.2em}
+.note [hidden]{display:none}
+[data-clause=accepted] [data-change=clause]{margin-top:0}
+.spoken{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* A piece of paper that falls off the page. It is a copy and goes away afterwards. */
+.scrap{position:absolute;z-index:3;margin:0;pointer-events:none;background:var(--page);box-shadow:.3cqi .5cqi 1.2cqi rgb(var(--shade)/.35);transform-origin:0 50%}
+.scrap ins{margin:0}
+.scrap.new{background:none;box-shadow:none}
+
+@media (prefers-reduced-motion:no-preference){
+  [data-motion=on] .word ins{animation:weave .8s var(--out) backwards}
+  [data-motion=on] .word del{animation:strike .5s var(--out) backwards}
+  [data-motion=on] h1 del{animation-delay:.35s}[data-motion=on] h1 ins{animation-delay:.6s}
+  [data-motion=on] .sheet del{animation-delay:.7s}[data-motion=on] .sheet ins{animation-delay:.95s}
+  [data-motion=on] .sheet .fold del{animation-delay:1.1s}
+}
+@keyframes weave{from{clip-path:inset(-1em calc(100% + .6em) -1em -1em)}to{clip-path:inset(-1em)}}
+@keyframes strike{from{background-size:0 .1em}}
+
+/* ---------------------------------------------------------------- Excel */
+
+.excel{display:grid;grid-template-columns:minmax(0,27rem) minmax(0,1fr);grid-template-rows:auto 1fr;gap:1.8rem 3rem;min-height:100svh;padding-block:clamp(3.5rem,8vh,6rem) 3rem}
+.excel canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.excel.live canvas{opacity:1}
+.excel :is(.words,.plan,.slot){position:relative}
+/* The report grows when there is something to report. Its room is kept free. */
+.slot{height:25.4rem}
+.report{
+  padding:1.1rem 1.3rem 1.2rem;width:min(100%,21rem);white-space:pre-wrap;
+  font:500 .84rem/1.5 var(--mono);color:var(--on-page);background:url(paper/fibre.webp) 0 0/384px,var(--page);background-blend-mode:soft-light;
+  box-shadow:.1rem .15rem .2rem rgb(0 10 60/.25),.8rem 1rem 1.6rem rgb(0 10 60/.36);transform:rotate(-1.2deg);
+}
+.report mark{background:var(--edit);color:var(--on-edit)}
+.plan{grid-column:2;grid-row:1/3;min-height:clamp(24rem,64vh,46rem);margin:0 -3.5vw 0 -2vw}
+.plan table{border-collapse:collapse;margin:auto;font-size:1.3rem}
+.plan caption{text-align:left;padding-bottom:.6rem}
+.plan :is(th,td){padding:.7rem 1.2rem;text-align:right;border-top:2px solid}
+.plan thead :is(th,td){border:0}
+.live .plan table{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.labels{position:absolute;inset:0;overflow:clip;pointer-events:none}
+.labels>*{position:absolute;left:0;top:0;transform-origin:0 0;display:grid;place-items:center;font-weight:800;line-height:1;white-space:nowrap;will-change:auto}
+.labels .cell{width:148px;height:112px;font-size:40px;letter-spacing:-.02em}
+.labels .cell.wrong{color:var(--on-page);font-size:27px}
+.labels .axis{font-size:25px;font-weight:650;height:60px}
+.labels .axis small{font-size:19px;font-weight:450;opacity:.75;margin-right:10px}
+.labels .axis span{display:flex;align-items:baseline}
+.labels .handle{pointer-events:auto;touch-action:none;cursor:ns-resize;color:var(--on-edit);user-select:none;-webkit-user-select:none}
+.labels .handle b{display:flex;align-items:center;gap:12px;font-size:46px}
+.labels .handle svg{width:22px;height:44px;fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.labels .front{width:148px;pointer-events:auto;touch-action:none;cursor:ns-resize}
+.excel :focus-visible{outline-offset:-6px}
+
+/* ---------------------------------------------------------------- PDF */
+
+.pdf{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2rem 4rem;align-items:center}
+.form{position:relative;max-width:50rem;container-type:inline-size;aspect-ratio:1344/1450;margin:-3rem -3rem -4rem clamp(-6rem,-4vw,0rem);overflow:clip;overflow-clip-margin:4rem}
+.form img:not(.tick){position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.form :is(.form-title,.label,.tick){position:absolute;z-index:2}
+.form-title{left:17.7%;top:13%;font-size:8.6cqi;line-height:1;font-weight:850;letter-spacing:-.025em}
+.pdf .form{color:#14205c}
+[data-theme=night] .pdf .form{color:#1c0f3c}
+.label{font-size:2.9cqi;font-weight:650;line-height:1}
+.name-label{left:17.86%;top:34.2%}.adult-label{left:28.6%;top:54.6%}.state-label{left:17.86%;top:65.3%}
+/* The slips lie under the form and show through its windows. */
+.slip{position:absolute;height:7.6%;display:flex;align-items:center;overflow:hidden;color:var(--on-edit)}
+.slip b{flex:1;align-self:stretch;display:flex;align-items:center;padding-left:4.2cqi;font-size:4.3cqi;font-weight:750;white-space:nowrap;background:url(paper/fibre.webp) 0 0/384px,var(--edit);background-blend-mode:soft-light;transition:translate .5s var(--out)}
+.name-slip{left:17.7%;top:38.2%;width:58.2%}.state-slip{left:17.7%;top:69.3%;width:26%}
+.form .empty b{translate:-103% 0}
+.tick{left:15.2%;top:44.6%;width:17%;height:auto;transition:translate .45s var(--out),opacity .2s,rotate .45s var(--out)}
+.form.off .tick{translate:14% -46%;rotate:14deg;opacity:0}
+.form.refused .slip b{transition-duration:.25s}
+
+.values{margin-top:1.5rem;padding:1.2rem 1.4rem 1.3rem;font:500 .95rem/1.7 var(--mono);color:var(--on-page);background:url(paper/fibre.webp) 0 0/384px,var(--page);background-blend-mode:soft-light;box-shadow:.1rem .15rem .2rem rgb(0 50 40/.25),.8rem 1rem 1.6rem rgb(0 50 40/.3)}
+[data-theme=night] :is(.values,.report){box-shadow:.1rem .15rem .2rem rgb(8 0 30/.4),.8rem 1rem 1.6rem rgb(8 0 30/.5)}
+.values .file{font:750 1rem Savate,system-ui,sans-serif;margin-bottom:.4rem}
+.values .in{padding-left:1.6ch}
+.answer{white-space:nowrap}
+.answer :is(input,select){font:inherit;color:var(--on-edit);background-color:var(--edit);border:0;border-radius:0;padding:.28rem .4rem;margin:.2rem 0;min-height:2.3rem}
+.answer input{width:11ch;field-sizing:content;min-width:6ch;max-width:20ch}
+.outcome{margin-top:.8rem!important;padding-top:.8rem;border-top:2px solid;min-height:5.4em;white-space:pre-wrap}
+
+/* ---------------------------------------------------------------- PowerPoint */
+
+.slides{display:grid;grid-template-columns:minmax(0,25rem) minmax(0,1fr);gap:2rem 2rem;align-items:center;overflow-x:clip}
+.fan{position:relative;width:100%;max-width:64rem;justify-self:end;aspect-ratio:1637/1440;margin:-3rem clamp(-9rem,-7vw,0rem) -5rem -2rem}
+.fan img{position:absolute;inset:0;width:100%;height:100%}
+.slide{position:absolute;left:7.33%;top:41.5%;width:67.45%;height:43.1%;container-type:inline-size;color:#14205c}
+[data-theme=night] .slide{color:#33062b}
+.box{position:absolute;border-radius:0}
+.box.title{left:6%;top:12%;width:50%;font-size:5.9cqi;line-height:1.02;font-weight:850;letter-spacing:-.02em}
+.box.text{left:6%;top:67%;width:46%;font-size:2.7cqi;line-height:1.35}
+.box.chart{right:4.6%;top:11%;width:38%;aspect-ratio:1}
+/* The handles of a selected object. */
+.box:is([contenteditable]):hover{outline:2px solid rgb(20 32 92/.4);outline-offset:.5cqi}
+.box:is(:focus,:focus-within){
+  --h:calc(100% + 1cqi + 8px);outline:2px solid currentColor;outline-offset:.5cqi;
+}
+.box:is(:focus,:focus-within)::after{
+  content:"";position:absolute;inset:calc(-.5cqi - 5px);pointer-events:none;
+  --dot:radial-gradient(circle,var(--page) 3.2px,currentColor 3.8px,currentColor 5px,transparent 5.6px);
+  background:var(--dot) 0 0/11px 11px,var(--dot) 50% 0/11px 11px,var(--dot) 100% 0/11px 11px,var(--dot) 0 50%/11px 11px,var(--dot) 100% 50%/11px 11px,var(--dot) 0 100%/11px 11px,var(--dot) 50% 100%/11px 11px,var(--dot) 100% 100%/11px 11px;background-repeat:no-repeat;
+}
+.chart svg{display:block;width:100%;height:100%;overflow:visible;outline:0;touch-action:pan-y}
+.disc{fill:var(--page)}.slice{fill:var(--edit)}
+.edge{stroke:transparent;stroke-width:34;stroke-linecap:round;cursor:grab;touch-action:none}
+.edge:active{cursor:grabbing}
+.chart text{font:800 17px Savate,system-ui,sans-serif;fill:var(--on-edit);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.chart .other{fill:var(--on-page)}
+
+/* ---------------------------------------------------------------- the rest */
+
+.checks h2{max-width:17ch}
+.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 3.5rem;margin-top:3rem;font-size:1.25rem;line-height:1.45}
+.install{padding-top:0;padding-bottom:2rem;background-image:url(paper/fibre.webp),linear-gradient(var(--top),transparent 26rem),radial-gradient(120% 90% at 100% 100%,var(--c),transparent 66%);--top:#d9b000}
+[data-theme=night] .install{--top:#12061d;--a:#33103a}
+.install>img{width:calc(100% + 2*clamp(1.15rem,5vw,5.5rem));max-width:none;height:auto;margin:0 calc(-1*clamp(1.15rem,5vw,5.5rem)) -17%;mask:linear-gradient(transparent,#000 9%,#000 60%,transparent 96%),linear-gradient(to right,transparent,#000 14%,#000 72%,transparent 92%);mask-composite:intersect}
+.ways{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6rem 4rem}
+.ways h2{grid-column:1/-1}
+.way h3+p{margin-top:.5rem}
+.way:last-child{grid-column:1/-1;max-width:44rem}
+.way pre{margin-top:1.1rem;padding:1.1rem 1.3rem;white-space:pre-wrap;overflow-wrap:anywhere;font:500 .92rem/1.7 var(--mono);color:var(--on-page);background:url(paper/fibre.webp) 0 0/384px,var(--page);background-blend-mode:soft-light;box-shadow:.1rem .15rem .2rem rgb(var(--shade)/.2),.6rem .8rem 1.3rem rgb(var(--shade)/.24)}
+p code{font:500 .9em var(--mono)}
+footer{margin-top:5rem;display:grid;gap:.5rem;font-size:1.05rem}
+
+/* Between the wall and the page of a project, the poster changes size and the rest fades. */
+@view-transition{navigation:auto}
+::view-transition-group(poster){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,.75,.15,1)}
+::view-transition-old(poster),::view-transition-new(poster){height:100%;object-fit:cover;object-position:50% 0}
+::view-transition-old(poster){object-position:50% 50%}
+.arriving .word{view-transition-name:poster}
+
+@media (max-width:68rem){
+  .word{grid-template-columns:minmax(0,1fr)}
+  .contract,.aside,.opening{grid-column:1;grid-row:auto}
+  .opening h1{margin-right:0}
+  .contract{margin:1rem -5vw 0 -8vw}
+  .aside{padding-top:0}
+  .excel,.pdf,.slides{grid-template-columns:minmax(0,1fr)}
+  .plan{grid-column:1;grid-row:auto}
+  .plan{min-height:min(78vw,40rem)}
+  /* The form stands next to its answers. */
+  .pdf{row-gap:1.1rem}
+  .pdf .words{display:contents}
+  .pdf .words>*{margin-top:0;order:1;max-width:36rem}
+  .form{margin:-3rem -6vw -2rem -9vw;order:2}
+  .pdf .values{order:3}.pdf .after{order:4;margin-top:.6rem}
+  .fan{margin:0 -11vw -4rem -6vw}
+  .columns{grid-template-columns:minmax(0,1fr);max-width:36rem;margin-top:2rem}
+  .ways{grid-template-columns:minmax(0,1fr)}
+  .install>img{margin-bottom:-8%}
+}
+@media (max-width:44rem){
+  /* The page fills the screen, and each note moves under its clause. */
+  .contract{margin:0 -27vw -3rem -16.5vw}
+  .sheet{font-size:max(1rem,3cqi);padding:26cqi 27cqi 31cqi 15.5cqi}
+  .zh{font-size:max(1.1rem,3.3cqi)}
+  .note{position:static;width:auto;margin-top:.9rem}
+  .note button{min-width:5.5rem}
+  nav{gap:1.1rem}
+  .plan{min-height:92vw}
+  .excel{padding-left:1.15rem;padding-right:1.15rem}
+  .form{margin:-1.5rem -20vw -1rem -11vw}
+  .fan{margin:-1rem -20vw -2rem -9vw}
+  .values{padding:1rem;font-size:.86rem}
+  .answer :is(input,select){font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[data-motion=off] :is(*,*::before,*::after){animation:none!important;transition:none!important}
+@media print{.card{position:static;color:#000;background:none}canvas,.labels{display:none}}

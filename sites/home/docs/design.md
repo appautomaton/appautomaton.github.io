@@ -22,6 +22,10 @@ The poster that the visitor looks at takes room from the others and comes alive.
 has the grown size from the start, so growing only uncovers more of the picture and nothing
 is drawn again for it.
 
+When a visitor opens a poster, it grows into the page of its project and shrinks back on the
+way home. A page takes part when it has `@view-transition{navigation:auto}` and gives its first
+screen the name `poster` for that moment. The document-SKILLs page shows how.
+
 ## The others are made automatically
 
 Below them, every other project shows a public model in one of seventeen media, such as

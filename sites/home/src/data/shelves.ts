@@ -196,8 +196,8 @@ export const shelves: Shelf[] = [
         repo: 'tnt-asr',
         line: 'Talk, and your terminal types',
         description:
-          'A terminal voice-to-text TUI. Qwen3-ASR transcribes in about a second, fully local.',
-        chips: ['Qwen3-ASR', 'TUI'],
+          'Confucius4-R2T2 transcribes speech as you talk, right in your Mac’s terminal.',
+        chips: ['Confucius4-R2T2', 'Qwen3-ASR'],
         span: 4,
         alsoKnownAs: ['TNT ASR', 'tnt asr', 'TNT'],
       },

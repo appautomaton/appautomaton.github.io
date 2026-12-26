@@ -116,3 +116,9 @@ footer li+li{margin-top:.3rem}
   .shelf ul{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}canvas{transition:none}}
+
+/* Between the wall and the page of a project, the poster changes size and the rest fades. */
+@view-transition{navigation:auto}
+::view-transition-group(poster){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,.75,.15,1)}
+::view-transition-old(poster),::view-transition-new(poster){height:100%;object-fit:cover;object-position:50% 0}
+::view-transition-old(poster){object-position:50% 50%}
