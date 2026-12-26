@@ -6,15 +6,15 @@ An open workshop for coding agents, local intelligence, and creative tools.
 
 ## The website
 
-The page is complete HTML, with a curated public 3D model collection, original sculptures, and SVG interface marks,
-self-hosted Uncut Sans, day and night palettes, and optional motion. Browser
-JavaScript adds search, filtering, and presentation controls. There is no
-runtime framework, client-side catalog fetch, or hydration step.
+The homepage is a wall of posters, one for each project. Six projects lead it with a
+poster made from their own work. The others show a public model, drawn by the browser in
+one of seventeen media. A catalog with every project, its description and its source
+follows below.
 
-A Node 24 build uses only the standard library. It renders the same catalog
-into the page, JSON-LD, `catalog.json`, `llms.txt`, and the discovery files.
-The browser receives compressed WebP images, not a 3D rendering engine.
-Blender is an optional artwork-authoring tool and is not needed for the site build.
+A Node 24 build uses only the standard library. It renders the same catalog into the page,
+JSON-LD, `catalog.json`, `llms.txt`, and the discovery files. All names, texts and links are
+in the HTML. The browser draws the posters with WebGL and stands still while nobody looks at
+one. There is no framework and no build step for the browser.
 
 ## Project discovery
 
@@ -28,7 +28,7 @@ placements override that fallback; explicit exclusions remain excluded.
 Display order never comes from API response order. The curated entries keep
 the order in `shelves.ts`. Automatic additions follow them within each field,
 in first-publication order. A successful build saves each repository ID,
-category, order, and artwork in `catalog-state.json`. The next build reads
+category, order, model and medium in `catalog-state.json`. The next build reads
 that published registry, so new projects, changed topics, and renamed automatic
 entries cannot rearrange existing artwork. The initial batch is ordered by
 creation date and repository ID. `site/artwork.json` remains the explicit art
@@ -75,8 +75,8 @@ For a static fallback check, run `node scripts/serve.mjs --no-js` and open
 Content Security Policy.
 
 The generated `dist/` directory is disposable. Edit source, never its output.
-The publication check verifies crawlable project entries, indexing metadata,
-sitemaps, local assets, unique IDs, and compressed CSS/JavaScript budgets.
+The publication check verifies the poster and the entry of every project, indexing
+metadata, sitemaps, local assets, unique IDs, and compressed CSS and JavaScript budgets.
 
 ## Delivery and routing
 
@@ -102,36 +102,24 @@ root crawler policy and sitemap index.
 
 ## Art and provenance
 
-[Design notes](docs/design.md) describe the gallery and motion system.
-Uncut Sans by Kasper Nordkvist is served under the SIL Open Font License.
-The collection combines CC0 models from Poly Haven with original sculptures and SVG interface marks. All current project cards use distinct artwork; the larger library supplies spare objects for newly discovered projects. [Asset provenance](site/assets/SOURCES.md) records their
-origins. Floema was a reference for spatial composition and editorial rhythm;
-its assets are not used here.
+[Design notes](docs/design.md) describe the page, and [the poster contract](docs/posters.md)
+describes how a poster is made. [Asset provenance](site/assets/SOURCES.md) records where
+the models, the type and the data in the posters come from.
 
-Historical experiments remain under `prototypes/`. Their original fonts and
-engraving assets remain under `src/fonts/` and `src/plates/` so those prototypes
-can still be viewed. Production publishes assets only from `site/assets/`.
+`site/artwork.json` names the six lead posters, the media, the models and who gets which.
+A new project takes an unused model and the medium that is used least. If a future catalog
+outgrows the collection, models repeat in other media, so artwork never blocks a project
+from being published.
+
+To add a model from Poly Haven, describe it in `site/artwork.json` and pack it:
+
+```sh
+uv run --no-project --with numpy --with fast-simplification scripts/pack-objects.py <key>
+```
+
+Historical experiments remain under `prototypes/`. Their original fonts and engraving
+assets remain under `src/fonts/` and `src/plates/` so those prototypes can still be viewed.
+Production publishes assets only from `site/assets/`.
 
 Application code and original artwork are released under the [MIT License](LICENSE).
 Font and historical-asset licenses retain their own terms.
-
-## Optional artwork authoring
-
-The website build never downloads models or invokes Blender. To recreate the
-public model renders, use a cache outside the public repository:
-
-```sh
-node scripts/fetch-art-models.mjs /path/to/private-model-cache
-blender --background --factory-startup --disable-autoexec --python scripts/render-model-library.py -- --manifest site/artwork.json --cache /path/to/private-model-cache --output /path/to/renders --hdri /path/to/studio_small_09_1k.hdr
-```
-
-The downloader verifies the recorded source checksums and restricts model
-resources to their declared package. The renderer selects the intended mesh
-objects and fits their camera-space bounds without clipping. Rendering was
-verified with Blender 5.2.1. Image compression uses WebP at quality 82 in 320,
-480, and 720px variants.
-
-`site/artwork.json` controls the collection and explicit repository assignments.
-New repositories receive an unused object when one is available. If a future
-catalog outgrows the library, reuse is balanced so artwork never blocks a
-project from being published.

@@ -13,6 +13,9 @@
 
 export type Placement = {
   repo: string
+  /** One short line under the name on the wall. Without it the wall uses the first
+      sentence of the description. */
+  line?: string
   /** Replaces the repository's GitHub description. Omit to use theirs. */
   description?: string
   /** Two short, factual chips. Falls back to the first two GitHub topics. */
@@ -55,6 +58,7 @@ export const shelves: Shelf[] = [
     items: [
       {
         repo: 'agent-designer',
+        line: 'Skills for agents that work together',
         description:
           'The skills workspace. Issue-driven workflows, an MCP tool catalog, and bridge skills for agent-to-agent delegation with session continuity.',
         chips: ['MCP', 'multi-agent'],
@@ -63,6 +67,7 @@ export const shelves: Shelf[] = [
       },
       {
         repo: 'document-SKILLs',
+        line: 'Word, Excel, PowerPoint and PDF for agents',
         description:
           'docx, xlsx, pptx, and pdf. Extraction, forms, formulas, and tracked changes. Runs on uv with PEP 723, no virtualenv.',
         chips: ['uv', 'PEP 723'],
@@ -71,6 +76,7 @@ export const shelves: Shelf[] = [
       },
       {
         repo: 'presentation',
+        line: 'Slide decks, from outline to PowerPoint',
         description:
           'Consulting-quality decks, from strategy storyboarding to pixel-perfect PDF or editable PPTX.',
         chips: ['PDF', 'PPTX'],
@@ -78,6 +84,7 @@ export const shelves: Shelf[] = [
       },
       {
         repo: 'webmaton',
+        line: 'Web research that keeps its sources',
         description:
           'Grounded web research. Citations, deterministic HTML-to-Markdown, and persistent sessions over Playwright, nodriver, and Chrome DevTools.',
         chips: ['Playwright', 'CDP'],
@@ -87,6 +94,7 @@ export const shelves: Shelf[] = [
       },
       {
         repo: 'playwright-skill',
+        line: 'Drive a browser, even on Android',
         description:
           'Browser automation that also runs on Android via a Termux launcher patch and headless Chromium.',
         chips: ['Android', 'Termux'],
@@ -96,6 +104,7 @@ export const shelves: Shelf[] = [
       },
       {
         repo: 'latex-arxiv-SKILL',
+        line: 'Review papers with every citation checked',
         description:
           'Turns a topic into an arXiv-ready ML review paper. Gated literature discovery, every citation verified, compiled to a two-column IEEEtran PDF.',
         chips: ['arXiv', 'IEEEtran'],
@@ -116,12 +125,14 @@ export const shelves: Shelf[] = [
     items: [
       {
         repo: 'plexmaton',
+        line: 'A coding agent in your terminal',
         description: 'AI coding in your terminal, with model and skill choice, tool review, and resumable conversations.',
         chips: ['terminal', 'coding agents'],
         span: 4,
       },
       {
         repo: 'automaton',
+        line: 'Plan, review, build and check in stages',
         description:
           'A stage-gated harness. Frame, plan, review, execute, verify, resume. Installs as plain markdown.',
         chips: ['stage gates', 'markdown'],
@@ -129,6 +140,7 @@ export const shelves: Shelf[] = [
       },
       {
         repo: 'openclaw-monorepo',
+        line: 'An OpenClaw workspace, ready to configure',
         description:
           'A repo-local OpenClaw workspace with JSON5 config, plugins, and Docker sandboxes.',
         chips: ['JSON5', 'Docker'],
@@ -138,6 +150,7 @@ export const shelves: Shelf[] = [
       },
       {
         repo: 'markmaton',
+        line: 'Clean Markdown from any web page',
         description:
           'HTML to Markdown for agent pipelines. A Go parser core wrapped in a Python CLI and API, on PyPI.',
         chips: ['Go', 'PyPI'],
@@ -145,6 +158,7 @@ export const shelves: Shelf[] = [
       },
       {
         repo: 'docker-for-apple-container',
+        line: 'Docker commands for Apple containers',
         description:
           'A stateless docker shim over Apple’s native container CLI on macOS, with no Docker Desktop.',
         chips: ['macOS', 'container CLI'],
@@ -153,6 +167,7 @@ export const shelves: Shelf[] = [
       },
       {
         repo: 'pi-arcweld',
+        line: 'Local extensions, welded to a pinned Pi',
         description:
           'A curated local layer welded to pinned upstream Pi. Extensions, system guidance, and MCP tooling join along one auditable seam, over a reproducible runtime.',
         chips: ['MCP', 'pinned upstream'],
@@ -170,6 +185,7 @@ export const shelves: Shelf[] = [
     items: [
       {
         repo: 'mlx-speech',
+        line: 'Speech and voices on your Mac',
         description:
           'Speech synthesis, voice cloning, dialogue, sound effects, and recognition, MLX-native on the Apple GPU.',
         chips: ['TTS', 'ASR'],
@@ -178,6 +194,7 @@ export const shelves: Shelf[] = [
       },
       {
         repo: 'tnt-asr',
+        line: 'Talk, and your terminal types',
         description:
           'A terminal voice-to-text TUI. Qwen3-ASR transcribes in about a second, fully local.',
         chips: ['Qwen3-ASR', 'TUI'],
@@ -186,6 +203,7 @@ export const shelves: Shelf[] = [
       },
       {
         repo: 'ltx-video-mlx',
+        line: 'Text to video with sound, on your Mac',
         description:
           'Text- and image-to-video with synchronized audio on LTX-2.3 22B. On-device LoRA fine-tuning.',
         chips: ['LTX-2.3 22B', 'LoRA'],
@@ -195,6 +213,7 @@ export const shelves: Shelf[] = [
       },
       {
         repo: 'mlx-cv',
+        line: 'Find, outline and measure what you see',
         description:
           'Open-vocabulary grounding, detection, depth and camera geometry, segmentation, and video tracking in pure MLX. Every model is checked against its upstream reference before it ships.',
         chips: ['SAM 3', 'boxes + masks + depth'],
@@ -203,6 +222,7 @@ export const shelves: Shelf[] = [
       },
       {
         repo: 'mlx-spatial',
+        line: 'Turn photos into 3D on your Mac',
         description:
           '3D and spatial inference on device with SAM 3D Objects, TRELLIS.2, WorldMirror, and MapAnything.',
         chips: ['TRELLIS.2', '3D'],
@@ -211,6 +231,7 @@ export const shelves: Shelf[] = [
       },
       {
         repo: 'mlx-atomistic',
+        line: 'Simulate molecules on your Mac',
         description:
           'Atomistic simulation on Apple silicon. A DFT and molecular-dynamics runtime on MLX and Metal, running on the GPU the Mac already has.',
         chips: ['DFT + MD', 'Metal'],
@@ -219,6 +240,7 @@ export const shelves: Shelf[] = [
       },
       {
         repo: 'mlx-minimax-music3',
+        line: 'Songs from lyrics and a short description',
         description:
           'MiniMax Music 3 in pure MLX. Lyrics and a structured caption to 44.1 kHz stereo, with phase-scoped model residency and no PyTorch at runtime.',
         chips: ['flow matching', '44.1 kHz'],
@@ -227,6 +249,7 @@ export const shelves: Shelf[] = [
       },
       {
         repo: 'mlx-h3',
+        line: 'Video and sound, made together',
         description:
           'MiniMax-H3 text to video and stereo audio, denoised together in one packed sequence. Phase-scoped model residency, no PyTorch at runtime.',
         chips: ['MiniMax-H3', 'video + audio'],
@@ -235,6 +258,7 @@ export const shelves: Shelf[] = [
       },
       {
         repo: 'mlx-timesfm',
+        line: 'Forecasts for any series of numbers',
         description:
           'TimesFM 3.0 time-series forecasting on Apple silicon, with univariate and multivariate forecasts in pure MLX. Model weights have separate usage terms.',
         chips: ['TimesFM 3.0', 'forecasting'],
@@ -248,10 +272,17 @@ export const shelves: Shelf[] = [
     key: 'creative',
     letter: 'D',
     label: 'Creative practice',
-    blurb: 'Tools for human-directed music production, with editable outputs and room for judgment.',
+    blurb: 'Music and drawing with an agent. The results stay editable and the taste stays yours.',
     items: [
       {
+        repo: 'delineate',
+        line: 'Drawings that move when you do',
+        chips: ['SVG', 'illustration'],
+        span: 12,
+      },
+      {
         repo: 'setloom',
+        line: 'Make club music by ear, with a coding agent',
         description:
           'Producer-first co-production for club music. Musical intent into editable tracks, stems, renders, and listening notes, with the human keeping the taste gate.',
         chips: ['club music', 'stems'],

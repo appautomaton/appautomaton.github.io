@@ -1,760 +1,367 @@
 {
-  "version": 1,
+  "version": 2,
+  "leads": [
+    {"repo": "mlx-atomistic", "poster": "atomistic", "ground": ["#e9ecf3", "#110a8b"], "alt": "A protein of glossy blue beads in pale water, from a simulation."},
+    {"repo": "setloom", "poster": "setloom", "ground": ["#1b1718", "#1a0911"], "alt": "Thick knitting in warm wool with one loose pink thread, made from the notes of a song."},
+    {"repo": "mlx-speech", "poster": "mlx-speech", "ground": ["#f9f4ea", "#090b19"], "alt": "A printed megaphone that shouts four voices in pink, yellow, mint and blue.", "model": {"title": "Megaphone 01", "authors": ["Ethan Simon-Law"], "url": "https://polyhaven.com/a/Megaphone_01"}},
+    {"repo": "delineate", "poster": "delineate", "ground": ["#f7f9fc", "#071e26"], "alt": "Irises in ink and watercolour, with a butterfly and an unfinished pencil sketch."},
+    {"repo": "latex-arxiv-SKILL", "poster": "latex-arxiv", "ground": ["#efefef", "#131214"], "alt": "A page of a research paper in letterpress. Red threads tie its citations to the references."},
+    {"repo": "document-SKILLs", "poster": "documents", "ground": ["#ffce00", "#571549"], "alt": "Slides, a written page, a checked form and a spreadsheet, all cut and folded from paper."}
+  ],
+  "media": [
+    {"key": "engraving", "tone": "pale", "ground": ["#b7cec4", "#2c4638"]},
+    {"key": "deco", "tone": "bright", "ground": ["#eaa052", "#8d5c47"]},
+    {"key": "chart", "tone": "pale", "ground": ["#d9e8e5", "#123d45"]},
+    {"key": "neon", "tone": "deep", "ground": ["#332d54", "#202434"]},
+    {"key": "dither", "tone": "bright", "ground": ["#c9a4b2", "#825a6b"]},
+    {"key": "chrome", "tone": "bright", "ground": ["#c68ec6", "#82739d"]},
+    {"key": "contour", "tone": "pale", "ground": ["#c9d2cb", "#284a54"]},
+    {"key": "linocut", "tone": "bright", "ground": ["#9f8a46", "#76693e"]},
+    {"key": "xray", "tone": "deep", "ground": ["#10495a", "#0d2f3d"]},
+    {"key": "glass", "tone": "bright", "ground": ["#42707c", "#375b68"]},
+    {"key": "ascii", "tone": "pale", "ground": ["#d7ebd6", "#0c2718"]},
+    {"key": "mosaic", "tone": "deep", "ground": ["#555a4c", "#484330"]},
+    {"key": "segments", "tone": "pale", "ground": ["#ded6c9", "#625b51"]},
+    {"key": "points", "tone": "pale", "ground": ["#f9eae8", "#20102b"]},
+    {"key": "led", "tone": "deep", "ground": ["#1c181b", "#0f0c0c"]},
+    {"key": "crt", "tone": "deep", "ground": ["#443b42", "#3d3438"]},
+    {"key": "gouache", "tone": "bright", "ground": ["#bba6bf", "#37366c"]}
+  ],
+  "assignments": {
+    "agent-designer": {"object": "knight", "medium": "engraving"},
+    "presentation": {"object": "projector", "medium": "deco"},
+    "webmaton": {"object": "compass", "medium": "chart"},
+    "playwright-skill": {"object": "binoculars", "medium": "neon"},
+    "plexmaton": {"object": "laptop", "medium": "dither"},
+    "automaton": {"object": "duck", "medium": "chrome"},
+    "openclaw-monorepo": {"object": "shell", "medium": "contour"},
+    "markmaton": {"object": "hand-plane", "medium": "linocut"},
+    "docker-for-apple-container": {"object": "whale", "medium": "xray"},
+    "pi-arcweld": {"object": "blowtorch", "medium": "glass"},
+    "tnt-asr": {"object": "cat", "medium": "ascii"},
+    "ltx-video-mlx": {"object": "elephant", "medium": "mosaic"},
+    "mlx-cv": {"object": "camera", "medium": "segments"},
+    "mlx-spatial": {"object": "marble-bust", "medium": "points"},
+    "mlx-minimax-music3": {"object": "ukulele", "medium": "led"},
+    "mlx-h3": {"object": "television", "medium": "crt"},
+    "mlx-timesfm": {"object": "tree", "medium": "gouache"}
+  },
   "models": [
     {
       "key": "knight",
       "sourceId": "chess_set",
       "title": "Chess Set",
-      "authors": [
-        "Riley Queen"
-      ],
+      "authors": ["Riley Queen"],
       "license": "CC0-1.0",
       "licenseUrl": "https://polyhaven.com/license",
       "url": "https://polyhaven.com/a/chess_set",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        4,
-        -6,
-        3.3
-      ],
-      "objects": [
-        "piece_knight_white_01"
-      ],
+      "objects": ["piece_knight_white_01"],
       "alt": "A white knight chess piece.",
-      "groups": [
-        "skills"
-      ]
-    },
-    {
-      "key": "notebook",
-      "sourceId": "binder_notebook",
-      "title": "Binder Notebook",
-      "authors": [
-        "DaDrood"
-      ],
-      "license": "CC0-1.0",
-      "licenseUrl": "https://polyhaven.com/license",
-      "url": "https://polyhaven.com/a/binder_notebook",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        3,
-        -5,
-        5.4
-      ],
-      "objects": [
-        "binder_notebook"
-      ],
-      "alt": "An open leather notebook with cream paper.",
-      "groups": [
-        "skills"
-      ]
+      "turn": [0.2, -0.6, 0],
+      "zoom": 1.12
     },
     {
       "key": "projector",
       "sourceId": "filmstrip_projector_8mm",
       "title": "Filmstrip Projector 8mm",
-      "authors": [
-        "PeterM"
-      ],
+      "authors": ["PeterM"],
       "license": "CC0-1.0",
       "licenseUrl": "https://polyhaven.com/license",
       "url": "https://polyhaven.com/a/filmstrip_projector_8mm",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        -4,
-        6,
-        3.3
-      ],
-      "exclude": [
-        "cable",
-        "schuko",
-        "connector"
-      ],
       "alt": "An 8mm film projector with two reels.",
-      "groups": [
-        "skills"
-      ]
+      "turn": [0.25, 1.9, 0],
+      "zoom": 1.55
     },
     {
       "key": "compass",
       "sourceId": "seadogs_compass",
       "title": "Seadogs Compass",
-      "authors": [
-        "Benny Weimer"
-      ],
+      "authors": ["Benny Weimer"],
       "license": "CC0-1.0",
       "licenseUrl": "https://polyhaven.com/license",
       "url": "https://polyhaven.com/a/seadogs_compass",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        4,
-        -6,
-        3.3
-      ],
       "alt": "An open brass compass.",
-      "groups": [
-        "skills"
-      ]
+      "turn": [0.4, -0.55, 0],
+      "zoom": 1.1
     },
     {
       "key": "binoculars",
       "sourceId": "binoculars",
       "title": "Binoculars",
-      "authors": [
-        "Derek Wight"
-      ],
+      "authors": ["Derek Wight"],
       "license": "CC0-1.0",
       "licenseUrl": "https://polyhaven.com/license",
       "url": "https://polyhaven.com/a/binoculars",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        4,
-        -6,
-        3.3
-      ],
-      "exclude": [
-        "strap"
-      ],
       "alt": "A pair of black binoculars.",
-      "groups": [
-        "skills"
-      ]
-    },
-    {
-      "key": "encyclopedia",
-      "sourceId": "book_encyclopedia_set_01",
-      "title": "Book Encyclopedia Set 01",
-      "authors": [
-        "John Malcolm"
-      ],
-      "license": "CC0-1.0",
-      "licenseUrl": "https://polyhaven.com/license",
-      "url": "https://polyhaven.com/a/book_encyclopedia_set_01",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        3,
-        -5,
-        5.4
-      ],
-      "objects": [
-        "book_encyclopedia_set_01_book01",
-        "book_encyclopedia_set_01_book02",
-        "book_encyclopedia_set_01_book03"
-      ],
-      "alt": "Three leather-bound encyclopedia volumes.",
-      "groups": [
-        "skills"
-      ]
-    },
-    {
-      "key": "spinning-wheel",
-      "sourceId": "spinning_wheel_01",
-      "title": "Spinning Wheel 01",
-      "authors": [
-        "Sofia Pahaoja"
-      ],
-      "license": "CC0-1.0",
-      "licenseUrl": "https://polyhaven.com/license",
-      "url": "https://polyhaven.com/a/spinning_wheel_01",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        4,
-        -6,
-        3.3
-      ],
-      "alt": "A wooden spinning wheel.",
-      "groups": [
-        "harnesses",
-        "mlx"
-      ]
-    },
-    {
-      "key": "shell",
-      "sourceId": "lambis_shell",
-      "title": "Lambis Shell",
-      "authors": [
-        "Kuutti Siitonen"
-      ],
-      "license": "CC0-1.0",
-      "licenseUrl": "https://polyhaven.com/license",
-      "url": "https://polyhaven.com/a/lambis_shell",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        4,
-        -6,
-        3.3
-      ],
-      "alt": "A spined seashell.",
-      "groups": [
-        "harnesses",
-        "mlx"
-      ]
-    },
-    {
-      "key": "hand-plane",
-      "sourceId": "hand_plane_no4",
-      "title": "Hand Plane No4",
-      "authors": [
-        "Satyaki Mandal"
-      ],
-      "license": "CC0-1.0",
-      "licenseUrl": "https://polyhaven.com/license",
-      "url": "https://polyhaven.com/a/hand_plane_no4",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        4,
-        -6,
-        3.3
-      ],
-      "alt": "A woodworking hand plane with wooden handles.",
-      "groups": [
-        "harnesses",
-        "mlx"
-      ]
-    },
-    {
-      "key": "toolbox",
-      "sourceId": "metal_toolbox",
-      "title": "Metal Toolbox",
-      "authors": [
-        "Mateusz Sadek"
-      ],
-      "license": "CC0-1.0",
-      "licenseUrl": "https://polyhaven.com/license",
-      "url": "https://polyhaven.com/a/metal_toolbox",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        4,
-        -6,
-        3.3
-      ],
-      "alt": "An open metal toolbox.",
-      "groups": [
-        "harnesses",
-        "mlx"
-      ]
-    },
-    {
-      "key": "blowtorch",
-      "sourceId": "brass_blowtorch",
-      "title": "Brass Blowtorch",
-      "authors": [
-        "Ulan Cabanilla"
-      ],
-      "license": "CC0-1.0",
-      "licenseUrl": "https://polyhaven.com/license",
-      "url": "https://polyhaven.com/a/brass_blowtorch",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        4,
-        -6,
-        3.3
-      ],
-      "alt": "A brass blowtorch.",
-      "groups": [
-        "harnesses",
-        "mlx"
-      ]
-    },
-    {
-      "key": "megaphone",
-      "sourceId": "Megaphone_01",
-      "title": "Megaphone 01",
-      "authors": [
-        "Ethan Simon-Law"
-      ],
-      "license": "CC0-1.0",
-      "licenseUrl": "https://polyhaven.com/license",
-      "url": "https://polyhaven.com/a/Megaphone_01",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        4,
-        -6,
-        3.3
-      ],
-      "alt": "A red and white megaphone.",
-      "groups": [
-        "mlx"
-      ]
-    },
-    {
-      "key": "walkman",
-      "sourceId": "portable_cassette_player",
-      "title": "Portable Cassette Player",
-      "authors": [
-        "Mateusz Sadek"
-      ],
-      "license": "CC0-1.0",
-      "licenseUrl": "https://polyhaven.com/license",
-      "url": "https://polyhaven.com/a/portable_cassette_player",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        4,
-        -6,
-        3.3
-      ],
-      "alt": "A portable cassette player beside a tape.",
-      "groups": [
-        "mlx"
-      ]
-    },
-    {
-      "key": "movie-camera",
-      "sourceId": "vintage_video_camera",
-      "title": "Vintage Video Camera",
-      "authors": [
-        "James Ray Cock",
-        "Jenelle van Heerden"
-      ],
-      "license": "CC0-1.0",
-      "licenseUrl": "https://polyhaven.com/license",
-      "url": "https://polyhaven.com/a/vintage_video_camera",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        4,
-        -6,
-        3.3
-      ],
-      "alt": "A vintage movie camera with multiple lenses.",
-      "groups": [
-        "mlx"
-      ]
-    },
-    {
-      "key": "camera",
-      "sourceId": "Camera_01",
-      "title": "Camera 01",
-      "authors": [
-        "Rajil Jose Macatangay"
-      ],
-      "license": "CC0-1.0",
-      "licenseUrl": "https://polyhaven.com/license",
-      "url": "https://polyhaven.com/a/Camera_01",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        4,
-        -6,
-        3.3
-      ],
-      "objects": [
-        "Camera_01"
-      ],
-      "alt": "A vintage rangefinder camera.",
-      "groups": [
-        "mlx"
-      ]
-    },
-    {
-      "key": "marble-bust",
-      "sourceId": "marble_bust_01",
-      "title": "Marble Bust 01",
-      "authors": [
-        "Rico Cilliers"
-      ],
-      "license": "CC0-1.0",
-      "licenseUrl": "https://polyhaven.com/license",
-      "url": "https://polyhaven.com/a/marble_bust_01",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        -3,
-        -7,
-        2.4
-      ],
-      "alt": "A carved marble portrait bust.",
-      "groups": [
-        "mlx"
-      ]
-    },
-    {
-      "key": "microscope",
-      "sourceId": "vintage_microscope",
-      "title": "Vintage Microscope",
-      "authors": [
-        "Luis José Fernández Rodríguez"
-      ],
-      "license": "CC0-1.0",
-      "licenseUrl": "https://polyhaven.com/license",
-      "url": "https://polyhaven.com/a/vintage_microscope",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        4,
-        -6,
-        3.3
-      ],
-      "alt": "A brass laboratory microscope.",
-      "groups": [
-        "mlx"
-      ]
-    },
-    {
-      "key": "ukulele",
-      "sourceId": "Ukulele_01",
-      "title": "Ukulele 01",
-      "authors": [
-        "Joseph Burgan"
-      ],
-      "license": "CC0-1.0",
-      "licenseUrl": "https://polyhaven.com/license",
-      "url": "https://polyhaven.com/a/Ukulele_01",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        4,
-        -6,
-        3.3
-      ],
-      "alt": "A wooden ukulele.",
-      "groups": [
-        "creative"
-      ]
-    },
-    {
-      "key": "ray",
-      "sourceId": "bronze_ray_statue",
-      "title": "Bronze Ray Statue",
-      "authors": [
-        "Tina"
-      ],
-      "license": "CC0-1.0",
-      "licenseUrl": "https://polyhaven.com/license",
-      "url": "https://polyhaven.com/a/bronze_ray_statue",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        4,
-        -6,
-        3.3
-      ],
-      "alt": "A blue patinated bronze ray sculpture.",
-      "groups": [
-        "mlx"
-      ]
-    },
-    {
-      "key": "clock",
-      "sourceId": "mantel_clock_01",
-      "title": "Mantel Clock 01",
-      "authors": [
-        "Yann Kervran",
-        "Rico Cilliers"
-      ],
-      "license": "CC0-1.0",
-      "licenseUrl": "https://polyhaven.com/license",
-      "url": "https://polyhaven.com/a/mantel_clock_01",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        4,
-        -6,
-        3.3
-      ],
-      "alt": "An arched wooden mantel clock.",
-      "groups": [
-        "mlx"
-      ]
-    },
-    {
-      "key": "boombox",
-      "sourceId": "boombox",
-      "title": "Boombox",
-      "authors": [
-        "Thomas Paul Mouilleron"
-      ],
-      "license": "CC0-1.0",
-      "licenseUrl": "https://polyhaven.com/license",
-      "url": "https://polyhaven.com/a/boombox",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        4,
-        -6,
-        3.3
-      ],
-      "alt": "A portable stereo with two speakers.",
-      "groups": [
-        "creative"
-      ]
+      "turn": [0.35, -0.3, 0],
+      "zoom": 1.75
     },
     {
       "key": "laptop",
       "sourceId": "classic_laptop",
       "title": "Classic Laptop",
-      "authors": [
-        "Arrangemonk"
-      ],
+      "authors": ["Arrangemonk"],
       "license": "CC0-1.0",
       "licenseUrl": "https://polyhaven.com/license",
       "url": "https://polyhaven.com/a/classic_laptop",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        4,
-        -6,
-        3.3
-      ],
       "alt": "An open laptop computer.",
-      "groups": [
-        "harnesses",
-        "mlx"
-      ]
+      "turn": [0.25, -0.6, 0],
+      "zoom": 1.2
     },
     {
-      "key": "circuit-board",
-      "sourceId": "circuit_board",
-      "title": "Circuit Board",
-      "authors": [
-        "Benny Weimer"
-      ],
+      "key": "duck",
+      "sourceId": "rubber_duck_toy",
+      "title": "Rubber Duck Toy",
+      "authors": ["Plat251"],
       "license": "CC0-1.0",
       "licenseUrl": "https://polyhaven.com/license",
-      "url": "https://polyhaven.com/a/circuit_board",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        3,
-        -5,
-        5.4
-      ],
-      "alt": "A populated circuit board with a cooling fan.",
-      "groups": [
-        "harnesses",
-        "mlx"
-      ]
+      "url": "https://polyhaven.com/a/rubber_duck_toy",
+      "alt": "A rubber duck.",
+      "turn": [0.22, -0.8, 0],
+      "zoom": 1.15
+    },
+    {
+      "key": "shell",
+      "sourceId": "lambis_shell",
+      "title": "Lambis Shell",
+      "authors": ["Kuutti Siitonen"],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "url": "https://polyhaven.com/a/lambis_shell",
+      "alt": "A spined seashell.",
+      "turn": [0.5, 0.6, 0],
+      "zoom": 1.65
+    },
+    {
+      "key": "hand-plane",
+      "sourceId": "hand_plane_no4",
+      "title": "Hand Plane No4",
+      "authors": ["Satyaki Mandal"],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "url": "https://polyhaven.com/a/hand_plane_no4",
+      "alt": "A woodworking hand plane with wooden handles.",
+      "turn": [0.35, -0.5, 0],
+      "zoom": 1.2
+    },
+    {
+      "key": "whale",
+      "sourceId": "bronze_whale_statue",
+      "title": "Bronze Whale Statue",
+      "authors": ["Tina"],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "url": "https://polyhaven.com/a/bronze_whale_statue",
+      "alt": "A bronze whale on a stand.",
+      "turn": [0.3, 1.0, 0],
+      "zoom": 1.35,
+      "shift": [0.03, 0]
+    },
+    {
+      "key": "blowtorch",
+      "sourceId": "brass_blowtorch",
+      "title": "Brass Blowtorch",
+      "authors": ["Ulan Cabanilla"],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "url": "https://polyhaven.com/a/brass_blowtorch",
+      "alt": "A brass blowtorch.",
+      "turn": [0.2, -0.5, 0],
+      "zoom": 1.12
+    },
+    {
+      "key": "movie-camera",
+      "sourceId": "vintage_video_camera",
+      "title": "Vintage Video Camera",
+      "authors": ["James Ray Cock", "Jenelle van Heerden"],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "url": "https://polyhaven.com/a/vintage_video_camera",
+      "alt": "A vintage movie camera with multiple lenses.",
+      "turn": [0.3, 0.6, 0],
+      "zoom": 1.15
+    },
+    {
+      "key": "camera",
+      "sourceId": "Camera_01",
+      "title": "Camera 01",
+      "authors": ["Rajil Jose Macatangay"],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "url": "https://polyhaven.com/a/Camera_01",
+      "objects": ["Camera_01"],
+      "alt": "A vintage rangefinder camera.",
+      "turn": [0.25, -0.45, 0],
+      "zoom": 1.15
+    },
+    {
+      "key": "marble-bust",
+      "sourceId": "marble_bust_01",
+      "title": "Marble Bust 01",
+      "authors": ["Rico Cilliers"],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "url": "https://polyhaven.com/a/marble_bust_01",
+      "alt": "A carved marble portrait bust.",
+      "turn": [0.05, -0.6, 0],
+      "zoom": 1.02
+    },
+    {
+      "key": "boombox",
+      "sourceId": "boombox",
+      "title": "Boombox",
+      "authors": ["Thomas Paul Mouilleron"],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "url": "https://polyhaven.com/a/boombox",
+      "alt": "A portable stereo with two speakers.",
+      "turn": [0.25, -0.5, 0],
+      "zoom": 1.25
+    },
+    {
+      "key": "television",
+      "sourceId": "television_02",
+      "title": "Television 02",
+      "authors": ["Benny Weimer"],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "url": "https://polyhaven.com/a/television_02",
+      "alt": "A small old television.",
+      "turn": [0.2, -0.6, 0],
+      "zoom": 1.1
+    },
+    {
+      "key": "tree",
+      "sourceId": "quiver_tree_02",
+      "title": "Quiver Tree 02",
+      "authors": ["Dario Barresi", "Rico Cilliers"],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "url": "https://polyhaven.com/a/quiver_tree_02",
+      "alt": "A quiver tree.",
+      "turn": [0.15, -0.5, 0],
+      "zoom": 1.05
+    },
+    {
+      "key": "ukulele",
+      "sourceId": "Ukulele_01",
+      "title": "Ukulele 01",
+      "authors": ["Joseph Burgan"],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "url": "https://polyhaven.com/a/Ukulele_01",
+      "alt": "A wooden ukulele.",
+      "turn": [0.25, -0.3, 0.7],
+      "zoom": 1.18,
+      "shift": [0.02, 0]
+    },
+    {
+      "key": "ray",
+      "sourceId": "bronze_ray_statue",
+      "title": "Bronze Ray Statue",
+      "authors": ["Tina"],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "url": "https://polyhaven.com/a/bronze_ray_statue",
+      "alt": "A blue patinated bronze ray sculpture.",
+      "turn": [0.2, -0.3, 0],
+      "zoom": 1.15
+    },
+    {
+      "key": "spinning-wheel",
+      "sourceId": "spinning_wheel_01",
+      "title": "Spinning Wheel 01",
+      "authors": ["Sofia Pahaoja"],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "url": "https://polyhaven.com/a/spinning_wheel_01",
+      "alt": "A wooden spinning wheel.",
+      "turn": [0.2, 1.4, 0],
+      "zoom": 1.12
     },
     {
       "key": "multimeter",
       "sourceId": "retro_multimeter",
       "title": "Retro Multimeter",
-      "authors": [
-        "elli moeller"
-      ],
+      "authors": ["elli moeller"],
       "license": "CC0-1.0",
       "licenseUrl": "https://polyhaven.com/license",
       "url": "https://polyhaven.com/a/retro_multimeter",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        4,
-        -6,
-        3.3
-      ],
       "alt": "An analog multimeter with test leads.",
-      "groups": [
-        "harnesses",
-        "mlx"
-      ]
-    },
-    {
-      "key": "industrial-microscope",
-      "sourceId": "industrial_microscope",
-      "title": "Industrial Microscope",
-      "authors": [
-        "Lukas Walzer"
-      ],
-      "license": "CC0-1.0",
-      "licenseUrl": "https://polyhaven.com/license",
-      "url": "https://polyhaven.com/a/industrial_microscope",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        4,
-        -6,
-        3.3
-      ],
-      "exclude": [
-        "cable"
-      ],
-      "alt": "An industrial microscope with a binocular head.",
-      "groups": [
-        "mlx"
-      ]
-    },
-    {
-      "key": "ceramic-vase",
-      "sourceId": "ceramic_vase_02",
-      "title": "Ceramic Vase 02",
-      "authors": [
-        "James Ray Cock"
-      ],
-      "license": "CC0-1.0",
-      "licenseUrl": "https://polyhaven.com/license",
-      "url": "https://polyhaven.com/a/ceramic_vase_02",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        4,
-        -6,
-        3.3
-      ],
-      "alt": "A white ceramic vase.",
-      "groups": [
-        "creative"
-      ]
+      "turn": [0.2, -0.35, 0],
+      "zoom": 1.1
     },
     {
       "key": "space-instrument",
       "sourceId": "vintage_spacecraft_instrument",
       "title": "Vintage Spacecraft Instrument",
-      "authors": [
-        "Michał Wiśniewski"
-      ],
+      "authors": ["Michał Wiśniewski"],
       "license": "CC0-1.0",
       "licenseUrl": "https://polyhaven.com/license",
       "url": "https://polyhaven.com/a/vintage_spacecraft_instrument",
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "camera": [
-        4,
-        -6,
-        3.3
-      ],
       "alt": "A spacecraft instrument panel with a globe display.",
-      "groups": [
-        "harnesses",
-        "mlx"
-      ]
+      "turn": [0.25, -0.5, 0],
+      "zoom": 1.2
+    },
+    {
+      "key": "microscope",
+      "sourceId": "vintage_microscope",
+      "title": "Vintage Microscope",
+      "authors": ["Luis José Fernández Rodríguez"],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "url": "https://polyhaven.com/a/vintage_microscope",
+      "alt": "A brass laboratory microscope.",
+      "turn": [0.25, 1.5, 0],
+      "zoom": 1.05
+    },
+    {
+      "key": "horse",
+      "sourceId": "horse_statue_01",
+      "title": "Horse Statue 01",
+      "authors": ["Rico Cilliers"],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "url": "https://polyhaven.com/a/horse_statue_01",
+      "alt": "A statue of a horse.",
+      "turn": [0.2, 0, 0],
+      "zoom": 1.05
+    },
+    {
+      "key": "elephant",
+      "sourceId": "carved_wooden_elephant",
+      "title": "Carved Wooden Elephant",
+      "authors": ["Greg Zaal"],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "url": "https://polyhaven.com/a/carved_wooden_elephant",
+      "alt": "A carved wooden elephant.",
+      "turn": [0.25, -0.3, 0],
+      "zoom": 1.25
+    },
+    {
+      "key": "cat",
+      "sourceId": "concrete_cat_statue",
+      "title": "Concrete Cat Statue",
+      "authors": ["Rico Cilliers", "Riley Queen"],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "url": "https://polyhaven.com/a/concrete_cat_statue",
+      "alt": "A concrete statue of a cat.",
+      "turn": [0.25, 0.9, 0],
+      "zoom": 1.2
+    },
+    {
+      "key": "gamepad",
+      "sourceId": "gamepad",
+      "title": "Gamepad",
+      "authors": ["Josh Dean"],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "url": "https://polyhaven.com/a/gamepad",
+      "alt": "A game controller.",
+      "turn": [0.9, 0.6, 0],
+      "zoom": 1.15
     }
-  ],
-  "assignments": {
-    "agent-designer": "knight",
-    "document-SKILLs": "notebook",
-    "presentation": "projector",
-    "webmaton": "compass",
-    "playwright-skill": "binoculars",
-    "latex-arxiv-SKILL": "encyclopedia",
-    "automaton": "spinning-wheel",
-    "openclaw-monorepo": "shell",
-    "markmaton": "hand-plane",
-    "docker-for-apple-container": "toolbox",
-    "pi-arcweld": "blowtorch",
-    "mlx-speech": "megaphone",
-    "tnt-asr": "walkman",
-    "ltx-video-mlx": "movie-camera",
-    "mlx-cv": "camera",
-    "mlx-spatial": "marble-bust",
-    "mlx-atomistic": "microscope",
-    "mlx-minimax-music3": "ukulele",
-    "mlx-h3": "ray",
-    "mlx-timesfm": "clock",
-    "setloom": "boombox",
-    "plexmaton": "aperture"
-  },
-  "featured": [
-    "agent-designer",
-    "openclaw-monorepo",
-    "mlx-speech",
-    "mlx-cv",
-    "mlx-spatial",
-    "mlx-atomistic"
-  ],
-  "covers": {
-    "skills": "knight",
-    "harnesses": "aperture",
-    "mlx": "microscope",
-    "creative": "ukulele"
-  },
-  "environment": {
-    "title": "Studio Small 09",
-    "author": "Sergej Majboroda",
-    "url": "https://polyhaven.com/a/studio_small_09",
-    "license": "CC0-1.0"
-  }
+  ]
 }

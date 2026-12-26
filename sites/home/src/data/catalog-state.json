@@ -10,10 +10,11 @@
       "lastKnown": {
         "homepage": "https://appautomaton.com/agent-designer/",
         "hasSite": true,
-        "lastmod": "2026-09-10",
+        "lastmod": "2026-12-26",
         "sitemap": "https://appautomaton.com/agent-designer/sitemap.xml"
       },
-      "artwork": "knight"
+      "artwork": "knight",
+      "medium": "engraving"
     },
     {
       "repoId": 1140927126,
@@ -23,10 +24,10 @@
       "lastKnown": {
         "homepage": "https://appautomaton.com/document-SKILLs/",
         "hasSite": true,
-        "lastmod": "2026-09-10",
+        "lastmod": "2026-12-26",
         "sitemap": "https://appautomaton.com/document-SKILLs/sitemap.xml"
       },
-      "artwork": "notebook"
+      "artwork": "documents"
     },
     {
       "repoId": 1192075944,
@@ -36,10 +37,11 @@
       "lastKnown": {
         "homepage": "https://appautomaton.com/presentation/",
         "hasSite": true,
-        "lastmod": "2026-09-10",
+        "lastmod": "2026-12-26",
         "sitemap": "https://appautomaton.com/presentation/sitemap.xml"
       },
-      "artwork": "projector"
+      "artwork": "projector",
+      "medium": "deco"
     },
     {
       "repoId": 1204991462,
@@ -52,7 +54,8 @@
         "lastmod": null,
         "sitemap": null
       },
-      "artwork": "compass"
+      "artwork": "compass",
+      "medium": "chart"
     },
     {
       "repoId": 1125500272,
@@ -65,7 +68,8 @@
         "lastmod": null,
         "sitemap": null
       },
-      "artwork": "binoculars"
+      "artwork": "binoculars",
+      "medium": "neon"
     },
     {
       "repoId": 950805672,
@@ -75,10 +79,10 @@
       "lastKnown": {
         "homepage": "https://appautomaton.com/latex-arxiv-SKILL/",
         "hasSite": true,
-        "lastmod": "2026-09-10",
+        "lastmod": "2026-12-26",
         "sitemap": "https://appautomaton.com/latex-arxiv-SKILL/sitemap.xml"
       },
-      "artwork": "encyclopedia"
+      "artwork": "latex-arxiv"
     },
     {
       "repoId": 1351955929,
@@ -91,7 +95,8 @@
         "lastmod": null,
         "sitemap": null
       },
-      "artwork": "aperture"
+      "artwork": "laptop",
+      "medium": "dither"
     },
     {
       "repoId": 1226150677,
@@ -101,10 +106,11 @@
       "lastKnown": {
         "homepage": "https://appautomaton.com/automaton/",
         "hasSite": true,
-        "lastmod": "2026-09-10",
+        "lastmod": "2026-12-26",
         "sitemap": "https://appautomaton.com/automaton/sitemap.xml"
       },
-      "artwork": "spinning-wheel"
+      "artwork": "duck",
+      "medium": "chrome"
     },
     {
       "repoId": 1145237178,
@@ -117,7 +123,8 @@
         "lastmod": null,
         "sitemap": null
       },
-      "artwork": "shell"
+      "artwork": "shell",
+      "medium": "contour"
     },
     {
       "repoId": 1204977925,
@@ -127,10 +134,11 @@
       "lastKnown": {
         "homepage": "https://appautomaton.com/markmaton/",
         "hasSite": true,
-        "lastmod": "2026-09-10",
+        "lastmod": "2026-12-26",
         "sitemap": "https://appautomaton.com/markmaton/sitemap.xml"
       },
-      "artwork": "hand-plane"
+      "artwork": "hand-plane",
+      "medium": "linocut"
     },
     {
       "repoId": 1282632918,
@@ -140,10 +148,11 @@
       "lastKnown": {
         "homepage": "https://appautomaton.com/docker-for-apple-container/",
         "hasSite": true,
-        "lastmod": "2026-09-10",
+        "lastmod": "2026-12-26",
         "sitemap": "https://appautomaton.com/docker-for-apple-container/sitemap.xml"
       },
-      "artwork": "toolbox"
+      "artwork": "whale",
+      "medium": "xray"
     },
     {
       "repoId": 1299542971,
@@ -153,10 +162,11 @@
       "lastKnown": {
         "homepage": "https://appautomaton.com/pi-arcweld/",
         "hasSite": true,
-        "lastmod": "2026-09-11",
+        "lastmod": "2026-12-26",
         "sitemap": "https://appautomaton.com/pi-arcweld/sitemap.xml"
       },
-      "artwork": "blowtorch"
+      "artwork": "blowtorch",
+      "medium": "glass"
     },
     {
       "repoId": 1197331187,
@@ -166,10 +176,10 @@
       "lastKnown": {
         "homepage": "https://appautomaton.com/mlx-speech/",
         "hasSite": true,
-        "lastmod": "2026-09-11",
+        "lastmod": "2026-12-26",
         "sitemap": "https://appautomaton.com/mlx-speech/sitemap.xml"
       },
-      "artwork": "megaphone"
+      "artwork": "mlx-speech"
     },
     {
       "repoId": 1157979774,
@@ -179,10 +189,11 @@
       "lastKnown": {
         "homepage": "https://appautomaton.com/tnt-asr/",
         "hasSite": true,
-        "lastmod": "2026-09-10",
+        "lastmod": "2026-12-26",
         "sitemap": "https://appautomaton.com/tnt-asr/sitemap.xml"
       },
-      "artwork": "walkman"
+      "artwork": "cat",
+      "medium": "ascii"
     },
     {
       "repoId": 1181193024,
@@ -195,7 +206,8 @@
         "lastmod": null,
         "sitemap": null
       },
-      "artwork": "movie-camera"
+      "artwork": "elephant",
+      "medium": "mosaic"
     },
     {
       "repoId": 1260752036,
@@ -205,10 +217,11 @@
       "lastKnown": {
         "homepage": "https://appautomaton.com/mlx-cv/",
         "hasSite": true,
-        "lastmod": "2026-09-10",
+        "lastmod": "2026-12-26",
         "sitemap": "https://appautomaton.com/mlx-cv/sitemap.xml"
       },
-      "artwork": "camera"
+      "artwork": "camera",
+      "medium": "segments"
     },
     {
       "repoId": 1227277248,
@@ -218,10 +231,11 @@
       "lastKnown": {
         "homepage": "https://appautomaton.com/mlx-spatial/",
         "hasSite": true,
-        "lastmod": "2026-09-10",
+        "lastmod": "2026-12-26",
         "sitemap": "https://appautomaton.com/mlx-spatial/sitemap.xml"
       },
-      "artwork": "marble-bust"
+      "artwork": "marble-bust",
+      "medium": "points"
     },
     {
       "repoId": 1239193367,
@@ -231,10 +245,10 @@
       "lastKnown": {
         "homepage": "https://appautomaton.com/mlx-atomistic/",
         "hasSite": true,
-        "lastmod": "2026-09-10",
+        "lastmod": "2026-12-26",
         "sitemap": "https://appautomaton.com/mlx-atomistic/sitemap-index.xml"
       },
-      "artwork": "microscope"
+      "artwork": "atomistic"
     },
     {
       "repoId": 1334345932,
@@ -244,10 +258,11 @@
       "lastKnown": {
         "homepage": "https://appautomaton.com/mlx-minimax-music3/",
         "hasSite": true,
-        "lastmod": "2026-09-10",
+        "lastmod": "2026-12-26",
         "sitemap": "https://appautomaton.com/mlx-minimax-music3/sitemap.xml"
       },
-      "artwork": "ukulele"
+      "artwork": "ukulele",
+      "medium": "led"
     },
     {
       "repoId": 1323419458,
@@ -257,10 +272,11 @@
       "lastKnown": {
         "homepage": "https://appautomaton.com/mlx-h3/",
         "hasSite": true,
-        "lastmod": "2026-09-10",
+        "lastmod": "2026-12-26",
         "sitemap": "https://appautomaton.com/mlx-h3/sitemap.xml"
       },
-      "artwork": "ray"
+      "artwork": "television",
+      "medium": "crt"
     },
     {
       "repoId": 1354987267,
@@ -273,7 +289,8 @@
         "lastmod": null,
         "sitemap": null
       },
-      "artwork": "clock"
+      "artwork": "tree",
+      "medium": "gouache"
     },
     {
       "repoId": 1261660195,
@@ -283,10 +300,23 @@
       "lastKnown": {
         "homepage": "https://appautomaton.com/setloom/",
         "hasSite": true,
-        "lastmod": "2026-09-11",
+        "lastmod": "2026-12-26",
         "sitemap": "https://appautomaton.com/setloom/sitemap.xml"
       },
-      "artwork": "boombox"
+      "artwork": "setloom"
+    },
+    {
+      "repoId": 1419952918,
+      "repo": "delineate",
+      "group": "creative",
+      "order": 22,
+      "lastKnown": {
+        "homepage": "https://delineate.appautomaton.com",
+        "hasSite": true,
+        "lastmod": "2026-11-26",
+        "sitemap": null
+      },
+      "artwork": "delineate"
     }
   ]
 }

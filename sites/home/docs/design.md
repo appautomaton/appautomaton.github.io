@@ -1,78 +1,58 @@
-# An open workshop
+# A wall of posters
 
-The design treats the projects as a collection of useful objects. A held
-opening gallery leads into four full-screen material studies, a typographic
-collection index, and a complete searchable project list.
+App Automaton makes very different things, from molecular dynamics to club music. The
+homepage says so at first sight. It is a white wall with one poster for each project, and
+no two posters look alike.
 
-Floema inspired the staged image transitions, anchored typography, and the
-alternation of large category names with small portrait images. Its products,
-photographs, fonts, illustrations, and copy are not used here.
+## The page stays quiet
 
-Self-hosted Uncut Sans uses regular weight, controlled line length, and close
-tracking. Warm paper, green charcoal, cobalt, and mineral accent colors form
-the day and night palettes. The brand mark preserves App Automaton's rounded
-square and circular core.
+All colour and all character belong to the posters. The page itself is white by day and
+black by night, set in Uncut Sans, without cards, borders, shadows or labels. One sentence
+at the top says what the workshop does. It starts where the second poster starts.
 
-## A collection with material character
+## Six posters lead
 
-Twenty-seven CC0 models from Poly Haven bring optical instruments, books,
-woodworking tools, sound equipment, sculpture, and natural forms into the
-collection. Each current project has a distinct object. `site/artwork.json`
-records art direction, artists, licenses, and camera settings;
-`site/artwork-sources.json` pins downloaded packages with checksums. Raw models
-stay in a private authoring cache. The browser receives only responsive WebP
-renders. The public colophon links to every source model and artist.
+The first screen holds six posters from edge to edge. Each is made from something its
+project produced, in a medium that suits it: a simulated protein as polished beads, a
+finished song as knitted wool, four voices as a risograph print, a garden in ink and
+watercolour, a verified paper in letterpress, office documents cut from paper. Each name is
+set in its own typeface.
 
-## Original material studies
+The poster that the visitor looks at takes room from the others and comes alive. The canvas
+has the grown size from the start, so growing only uncovers more of the picture and nothing
+is drawn again for it.
 
-`scripts/render-art.py` builds the sculptures and studio environments in a
-fresh Blender scene. Ceramic folios, an anodized aperture, woven metal,
-concentric lenses, a continuous knot, and an orbital instrument give the
-collection a shared material vocabulary. These original forms and their materials, lighting, and cameras were authored
-for this site. They complement the separately credited public model collection.
+## The others are made automatically
 
-The script is an optional authoring tool. Run Blender with
-`--background --factory-startup --python scripts/render-art.py -- --output PATH`,
-then compress the PNG output with `cwebp`. The committed WebP assets are the
-production inputs. A normal Node build requires neither Blender nor an image
-encoder. The earlier vector studies remain in `scripts/sculptures.mjs` as
-source experiments.
+Below them, every other project shows a public model in one of seventeen media, such as
+engraving, neon, stained glass, linocut, mosaic or gouache. `site/artwork.json` assigns them. A new
+project gets a spare model and the medium that is used least, and keeps both. Pale, bright
+and deep posters take turns on the wall. A few posters are twice as wide, just enough to
+fill the last row for any number of projects.
 
-Curated artwork is assigned explicitly. New automatic entries receive spare
-objects and retain that assignment through their GitHub repository ID.
-The published registry preserves those choices across subsequent builds. Finished images are
-reused across the gallery, index, and project list. Explicit dimensions reserve
-space, and below-the-fold images load lazily. There is no canvas or WebGL runtime.
+Then a plain catalog lists every project by field, with its description and its source.
 
-## Native scroll, separately timed layers
+## Drawing costs nothing at rest
 
-On sufficiently large viewports, the opening composition sticks to the top
-while the first scene rises over it. The following four chapters share one
-sticky stage. Incoming imagery begins its wipe before outgoing copy leaves.
-Heading lines, supporting text, buttons, chapter numbers, and a thin progress
-rule have separate timing. Scroll input remains native and is never intercepted.
+A poster is drawn once, when it comes near the screen. After that it is drawn again only while
+it moves. The six lead posters settle in after the page opens. On a touch screen, the poster
+in the middle of the screen moves for a few seconds. The small posters share one WebGL
+context. A canvas never holds more than 2.8 million pixels.
 
-One requestAnimationFrame callback processes scroll updates. Layout metrics
-are measured on resize. The frame writes transforms and opacity without
-reading layout again. It stops when idle or in the background. A chapter's
-links are inert only while its enhanced presentation is out of view. The
-complete collection below provides direct access to every project throughout.
+Colours vary a little with each visit. Day and night are two editions with their own
+palettes, not an inversion. The page follows the device until the visitor chooses.
 
-Phones, short windows, motion-off mode, and visitors without JavaScript get
-readable normal-flow chapters. Device reduced-motion preferences override the
-persistent motion control. Toggling motion while reading a chapter preserves
-that chapter's position. Keyboard focus on the opening gallery returns it to
-view. Search and filters never delay links behind an animation.
+The motion control and the reduced-motion setting keep every poster still. The six lead
+posters have a still picture in the HTML, under the canvas. It shows until the browser can
+draw, it stays where WebGL is missing, and search engines can find it. The other posters are
+then a field of their own colour with their name and their link.
 
-The typographic index reveals portrait artwork while keeping labels at full
-contrast. Process columns settle at staggered offsets. The footer introduces
-its large lettering through a mask and extends its divider rule. All copy,
-links, structured data, and discovery files exist in the built HTML.
+`site/assets/social.jpg` is the wall at 1200 by 630 pixels, without the header. Take it again when
+a lead poster changes.
 
 ## Review
 
-Inspect phone, tablet, desktop, and wide layouts in both palettes. Test the
-middle of transitions as well as their endpoints. Verify keyboard access,
-search and filters, empty/reset states, index links, motion persistence,
-reduced-motion handling, and the page with scripts blocked. Read detailed
-audit findings and measure the eventual public deployment independently.
+Look at phone, tablet, laptop and wide layouts in both editions. Hover over each lead poster,
+and reach each with the keyboard. In all three crops the name has to stay clear of the
+picture. Check that nothing is drawn while nothing moves. Measure the public deployment
+as well, not only the local preview.

@@ -30,7 +30,6 @@ test('outages, access blocks, rate limits, and redirects are not missing pages',
 })
 
 import {readRepositories} from './github-repositories.mjs'
-import {sculpture,seedFor} from './sculptures.mjs'
 test('GitHub discovery paginates and excludes private, foreign, forked, archived, and root repositories',async()=>{
  let nextId=1
  const repo=name=>({id:nextId++,created_at:'2026-09-10T00:00:00Z',name,private:false,owner:{login:'studio'},description:'A project.',topics:[],homepage:''})
@@ -49,16 +48,6 @@ test('GitHub discovery paginates and excludes private, foreign, forked, archived
  assert(calls.every(c=>new URL(c.url).origin==='https://api.github.com'))
  assert(calls.every(c=>c.options.headers.authorization==='Bearer test-token'))
  await assert.rejects(readRepositories('studio',null,async()=>new Response('',{status:503})),/GitHub API returned 503/)
-})
-
-test('every sculpture produces nonempty, deterministic geometry without executing project text',()=>{
- for(const kind of ['stack','portal','wave','lens','knot','field','molecule']){
-  const text=sculpture(kind,seedFor('example'))
-  assert(text.length>1000,kind+' produced no useful geometry')
-  assert.equal(text,sculpture(kind,seedFor('example')))
-  assert(!/NaN|Infinity|<script|foreignObject|https?:/.test(text.replace('http://www.w3.org/2000/svg','')))
- }
- assert.equal(seedFor('example'),seedFor('example'))
 })
 
 import {homepageProblem,selectExhibits,resolveShelves} from './catalog-policy.mjs'

@@ -49,7 +49,7 @@ export const repos: OrgRepo[] = [
     ],
     "homepage": "https://appautomaton.com/agent-designer/",
     "hasSite": true,
-    "lastmod": "2026-09-10",
+    "lastmod": "2026-12-26",
     "sitemap": "https://appautomaton.com/agent-designer/sitemap.xml"
   },
   {
@@ -70,8 +70,30 @@ export const repos: OrgRepo[] = [
     ],
     "homepage": "https://appautomaton.com/automaton/",
     "hasSite": true,
-    "lastmod": "2026-09-10",
+    "lastmod": "2026-12-26",
     "sitemap": "https://appautomaton.com/automaton/sitemap.xml"
+  },
+  {
+    "repoId": 1419952918,
+    "createdAt": "2026-10-14T23:29:02Z",
+    "catalogOrder": 22,
+    "name": "delineate",
+    "description": "Drawings that move when you do: portraits, gardens and page footers drawn in code as SVG, each with a skill your AI agent can follow to make one like it.",
+    "topics": [
+      "agent-skills",
+      "claude-code",
+      "creative-coding",
+      "generative-art",
+      "illustration",
+      "parallax",
+      "scroll-animation",
+      "svg",
+      "typescript"
+    ],
+    "homepage": "https://delineate.appautomaton.com",
+    "hasSite": true,
+    "lastmod": "2026-11-26",
+    "sitemap": null
   },
   {
     "repoId": 1282632918,
@@ -93,7 +115,7 @@ export const repos: OrgRepo[] = [
     ],
     "homepage": "https://appautomaton.com/docker-for-apple-container/",
     "hasSite": true,
-    "lastmod": "2026-09-10",
+    "lastmod": "2026-12-26",
     "sitemap": "https://appautomaton.com/docker-for-apple-container/sitemap.xml"
   },
   {
@@ -116,7 +138,7 @@ export const repos: OrgRepo[] = [
     ],
     "homepage": "https://appautomaton.com/document-SKILLs/",
     "hasSite": true,
-    "lastmod": "2026-09-10",
+    "lastmod": "2026-12-26",
     "sitemap": "https://appautomaton.com/document-SKILLs/sitemap.xml"
   },
   {
@@ -149,7 +171,7 @@ export const repos: OrgRepo[] = [
     ],
     "homepage": "https://appautomaton.com/latex-arxiv-SKILL/",
     "hasSite": true,
-    "lastmod": "2026-09-10",
+    "lastmod": "2026-12-26",
     "sitemap": "https://appautomaton.com/latex-arxiv-SKILL/sitemap.xml"
   },
   {
@@ -201,7 +223,7 @@ export const repos: OrgRepo[] = [
     ],
     "homepage": "https://appautomaton.com/markmaton/",
     "hasSite": true,
-    "lastmod": "2026-09-10",
+    "lastmod": "2026-12-26",
     "sitemap": "https://appautomaton.com/markmaton/sitemap.xml"
   },
   {
@@ -227,7 +249,7 @@ export const repos: OrgRepo[] = [
     ],
     "homepage": "https://appautomaton.com/mlx-atomistic/",
     "hasSite": true,
-    "lastmod": "2026-09-10",
+    "lastmod": "2026-12-26",
     "sitemap": "https://appautomaton.com/mlx-atomistic/sitemap-index.xml"
   },
   {
@@ -256,7 +278,7 @@ export const repos: OrgRepo[] = [
     ],
     "homepage": "https://appautomaton.com/mlx-cv/",
     "hasSite": true,
-    "lastmod": "2026-09-10",
+    "lastmod": "2026-12-26",
     "sitemap": "https://appautomaton.com/mlx-cv/sitemap.xml"
   },
   {
@@ -277,7 +299,7 @@ export const repos: OrgRepo[] = [
     ],
     "homepage": "https://appautomaton.com/mlx-h3/",
     "hasSite": true,
-    "lastmod": "2026-09-10",
+    "lastmod": "2026-12-26",
     "sitemap": "https://appautomaton.com/mlx-h3/sitemap.xml"
   },
   {
@@ -301,7 +323,7 @@ export const repos: OrgRepo[] = [
     ],
     "homepage": "https://appautomaton.com/mlx-minimax-music3/",
     "hasSite": true,
-    "lastmod": "2026-09-10",
+    "lastmod": "2026-12-26",
     "sitemap": "https://appautomaton.com/mlx-minimax-music3/sitemap.xml"
   },
   {
@@ -330,7 +352,7 @@ export const repos: OrgRepo[] = [
     ],
     "homepage": "https://appautomaton.com/mlx-spatial/",
     "hasSite": true,
-    "lastmod": "2026-09-10",
+    "lastmod": "2026-12-26",
     "sitemap": "https://appautomaton.com/mlx-spatial/sitemap.xml"
   },
   {
@@ -353,7 +375,7 @@ export const repos: OrgRepo[] = [
     ],
     "homepage": "https://appautomaton.com/mlx-speech/",
     "hasSite": true,
-    "lastmod": "2026-09-11",
+    "lastmod": "2026-12-26",
     "sitemap": "https://appautomaton.com/mlx-speech/sitemap.xml"
   },
   {
@@ -422,7 +444,7 @@ export const repos: OrgRepo[] = [
     ],
     "homepage": "https://appautomaton.com/pi-arcweld/",
     "hasSite": true,
-    "lastmod": "2026-09-11",
+    "lastmod": "2026-12-26",
     "sitemap": "https://appautomaton.com/pi-arcweld/sitemap.xml"
   },
   {
@@ -482,7 +504,7 @@ export const repos: OrgRepo[] = [
     ],
     "homepage": "https://appautomaton.com/presentation/",
     "hasSite": true,
-    "lastmod": "2026-09-10",
+    "lastmod": "2026-12-26",
     "sitemap": "https://appautomaton.com/presentation/sitemap.xml"
   },
   {
@@ -490,7 +512,7 @@ export const repos: OrgRepo[] = [
     "createdAt": "2026-06-07T01:43:41Z",
     "catalogOrder": 21,
     "name": "setloom",
-    "description": "Taste-first club-music production that automates everything but the judgment. You direct in plain language; the agent writes each track's source, drives the synths, renders, and inspects. You never operate a DAW or plug-in; you make every musical call. Open-source, keyboard-first.",
+    "description": "An open-source music studio for agents. Say what you want to hear. The agent writes the score, plays it on synthesizers and gives you a recording.",
     "topics": [
       "agentic-ai",
       "ai-agents",
@@ -510,7 +532,7 @@ export const repos: OrgRepo[] = [
     ],
     "homepage": "https://appautomaton.com/setloom/",
     "hasSite": true,
-    "lastmod": "2026-09-11",
+    "lastmod": "2026-12-26",
     "sitemap": "https://appautomaton.com/setloom/sitemap.xml"
   },
   {
@@ -518,7 +540,7 @@ export const repos: OrgRepo[] = [
     "createdAt": "2026-02-14T15:56:37Z",
     "catalogOrder": 13,
     "name": "tnt-asr",
-    "description": "Terminal voice-to-text TUI — Qwen3-ASR-1.7B on the Apple GPU via MLX (mlx-speech). Fully local, no PyTorch, transcribes in ~1s. macOS Apple Silicon.",
+    "description": "Terminal voice-to-text TUI for Apple Silicon. Qwen3-ASR-1.7B or live-streaming Confucius4-R2T2 on the Apple GPU via MLX (mlx-speech). Fully local, no PyTorch.",
     "topics": [
       "apple-silicon",
       "asr",
@@ -537,7 +559,7 @@ export const repos: OrgRepo[] = [
     ],
     "homepage": "https://appautomaton.com/tnt-asr/",
     "hasSite": true,
-    "lastmod": "2026-09-10",
+    "lastmod": "2026-12-26",
     "sitemap": "https://appautomaton.com/tnt-asr/sitemap.xml"
   },
   {

@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Poster</title>
+<style>
+  body { margin: 0; padding: 20px; background: #777; display: grid; grid-template-columns: repeat(4, auto); gap: 20px; justify-content: start; align-items: start; font-family: Switzer, sans-serif; }
+  .tile { position: relative; overflow: hidden; }
+  canvas { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+  .name { position: absolute; left: 27px; bottom: 27px; white-space: nowrap; }
+  .name b { display: block; font-size: 44px; line-height: 1; font-weight: inherit; }
+  .name span { display: block; margin-top: 8px; font: 400 15px/1.35 Switzer, sans-serif; letter-spacing: 0; max-width: 24em; }
+</style>
+<script type="module">
+const q = new URLSearchParams(location.search), name = q.get('p'), n = k => Number(q.get(k) ?? 0)
+const {poster, type} = await import(`./${name}.js?${Date.now()}`)
+const id = type.family.toLowerCase().replaceAll(' ', '-')
+document.head.append(Object.assign(document.createElement('link'), {rel: 'stylesheet', href: `https://api.fontshare.com/v2/css?f%5B0%5D=${id}@${type.weight}&f%5B1%5D=switzer@400&display=swap`}))
+const words = {setloom: 'Make music by ear, with a coding agent', 'mlx-speech': 'Speech and voices on your Mac', delineate: 'Drawings that move when you do', 'latex-arxiv': 'Review papers with every citation checked', documents: 'Word, Excel, PowerPoint and PDF for agents', atomistic: 'Simulate molecules on your Mac'}
+const times = []
+for (const night of [false, true]) for (const [w, h, W, H] of [[360, 313, 720, 469], [480, 391, 720, 469], [720, 469, 720, 469], [390, 340, 390, 340]]) {
+  const tile = Object.assign(document.createElement('div'), {className: 'tile'}), canvas = document.createElement('canvas')
+  tile.style.cssText = `width:${w}px;height:${h}px`; canvas.style.cssText = `width:${W}px;height:${H}px`
+  const label = Object.assign(document.createElement('div'), {className: 'name', innerHTML: `<b>${{'latex-arxiv': 'latex-arxiv-SKILL', documents: 'document-SKILLs', atomistic: 'mlx-atomistic'}[name] ?? name}</b><span>${words[name] ?? ''}</span>`})
+  label.style.color = type.ink[night ? 'night' : 'day']
+  label.firstChild.style.cssText = `font-family:'${type.family}';font-weight:${type.weight};letter-spacing:${type.spacing};font-size:${44 * type.size}px`
+  tile.append(canvas, label); document.body.append(tile)
+  const made = await poster({canvas, base: new URL('./', import.meta.url), seed: n('seed')})
+  made.size(W, H, 2)
+  const state = {time: n('t'), near: n('near'), x: n('x'), y: n('y'), night}
+  made.draw(state)
+  // Click a grown poster to save the still picture that the page shows before it can draw.
+  if (w === 720) tile.onclick = async () => {
+    const paper = document.createElement('canvas'), one = await poster({canvas: paper, base: new URL('./', import.meta.url), seed: .5})
+    one.size(960, 626, 1); one.draw({time: 0, near: 0, x: 0, y: 0, night})
+    Object.assign(document.createElement('a'), {download: `${name}.${night ? 'night' : 'day'}.webp`, href: paper.toDataURL('image/webp', .8)}).click()
+  }
+  const start = performance.now(); for (let i = 0; i < 10; i++) made.draw({...state, time: state.time + i / 60}); canvas.getContext('webgl2')?.finish()
+  times.push(((performance.now() - start) / 10).toFixed(1)); made.draw(state)
+}
+document.title = `ready ${times.join(' ')} ms`
+</script>
