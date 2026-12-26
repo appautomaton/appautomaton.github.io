@@ -165,6 +165,10 @@ function fit() {
       out.push(left + (column + .5) * d, middle + side * row * d, row, 0, word ? word.at - .44 : t + .7, level > 1 ? t : NEVER * 2, Math.random(), level)
     }
   })
+  // The flat line that leads to the sound from the edge of the window.
+  for (let column = -Math.ceil(left / d); column < 0; column++) {
+    for (const side of [-1, 1]) out.push(left + (column + .5) * d, middle + side * .5 * d, .5, 0, column * across, NEVER * 2, Math.random(), 1)
+  }
   learn(said.textContent)
   const range = document.createRange()
   for (const {element, from, to, at} of words) {

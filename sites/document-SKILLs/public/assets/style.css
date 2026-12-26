@@ -43,13 +43,13 @@
 [data-theme=night] .day{display:none}
 
 *{box-sizing:border-box}
-html{font-size:max(100%,.6rem + .46vw);-webkit-text-size-adjust:none;text-size-adjust:none;background:var(--word)}
+html{-webkit-text-size-adjust:none;text-size-adjust:none;background:var(--word)}
 body{margin:0;font:380 1.125rem/1.5 Savate,system-ui,sans-serif}
 main{overflow-x:clip}
 h1,h2,h3,p,pre,table{margin:0}
 p{text-wrap:pretty}
-h1{font-size:clamp(3rem,1.7rem + 4.1vw,6.9rem);line-height:.95;font-weight:850;letter-spacing:-.025em;text-wrap:balance}
-h2{font-size:clamp(2.6rem,1.9rem + 2.8vw,4.8rem);line-height:.98;font-weight:850;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(3rem,1.7rem + 4.1vw,5.1rem);line-height:.95;font-weight:850;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(2.6rem,1.9rem + 2.8vw,4.25rem);line-height:.98;font-weight:850;letter-spacing:-.022em;text-wrap:balance}
 h3{font-size:1.5rem;line-height:1.15;font-weight:800;letter-spacing:-.01em}
 a{color:inherit;text-decoration-thickness:.09em;text-underline-offset:.18em}
 a:hover{text-decoration-thickness:.16em}
@@ -67,17 +67,21 @@ a:hover{text-decoration-thickness:.16em}
 body:lang(zh-Hans){font-family:var(--text);line-height:1.75}
 .note:lang(zh-Hans),.note:lang(zh-Hans) button{font-family:var(--text)}
 :is(h1,h2):lang(zh-Hans){font-family:Savate,Title,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;letter-spacing:0;line-height:1.14;word-break:keep-all}
-h1:lang(zh-Hans){font-size:clamp(2.7rem,1.5rem + 3.7vw,6.1rem)}
-h2:lang(zh-Hans){font-size:clamp(2.3rem,1.7rem + 2.4vw,4.2rem)}
+h1:lang(zh-Hans){font-size:clamp(2.7rem,1.5rem + 3.7vw,4.6rem)}
+h2:lang(zh-Hans){font-size:clamp(2.3rem,1.7rem + 2.4vw,3.7rem)}
 h3:lang(zh-Hans){letter-spacing:0;line-height:1.35}
 .lede:lang(zh-Hans),.columns:lang(zh-Hans){line-height:1.7}
+
+/* The content is never wider than 75rem. In a wider window the margins grow and the card fills the
+   rest, so every size stops growing at about 1333px. */
+:root{--edge:max(clamp(1.15rem,5vw,4.2rem),(100vw - 75rem)/2);--contract-wide:min(57vw,47.5rem)}
 
 /* The page is a stack of coloured card. Each sheet slides over the one before it. */
 .card{
   --a:var(--word);--b:var(--word-light);--c:var(--word-deep);
   color:var(--ink);
   position:sticky;top:min(0px,100svh - var(--tall,99999px));
-  padding:clamp(4rem,9vw,8.5rem) clamp(1.15rem,5vw,5.5rem);
+  padding:clamp(4rem,9vw,7.5rem) var(--edge);
   background:url(paper/fibre.webp) 0 0/384px,radial-gradient(130% 90% at 18% 0,var(--b),transparent 62%),radial-gradient(120% 90% at 100% 100%,var(--c),transparent 66%),var(--a);
   background-blend-mode:soft-light,normal,normal,normal;
 }
@@ -90,7 +94,7 @@ h3:lang(zh-Hans){letter-spacing:0;line-height:1.35}
 
 /* ---------------------------------------------------------------- Word */
 
-.word{padding-top:1.35rem;padding-bottom:clamp(2rem,5vw,5rem);display:grid;column-gap:2rem;grid-template-columns:minmax(0,1fr) min(57vw,60rem);grid-template-rows:auto auto 1fr}
+.word{padding-top:1.35rem;padding-bottom:clamp(2rem,5vw,4.2rem);display:grid;column-gap:2rem;grid-template-columns:minmax(0,1fr) var(--contract-wide);grid-template-rows:auto auto 1fr}
 .word>header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.2rem 2rem;justify-content:space-between;align-items:baseline;position:relative;z-index:2}
 header a{text-decoration:none}
 .name{white-space:nowrap;font-weight:850;font-size:2rem;line-height:1;letter-spacing:-.026em}
@@ -111,7 +115,7 @@ nav a:active::before{height:3px}
 .opening p{max-width:27rem}
 .lede{margin-top:1.8rem;font-size:1.3rem;line-height:1.42}
 .opening .ask{margin-top:1rem}
-.aside{grid-column:1;align-self:end;padding-top:clamp(3rem,8vw,7rem);scroll-margin-top:2rem}
+.aside{grid-column:1;align-self:end;padding-top:clamp(3rem,8vw,6.7rem);scroll-margin-top:2rem}
 
 .contract{grid-column:2;grid-row:2/4;container-type:inline-size;margin:-1.5rem -7rem -2rem -1rem;pointer-events:none}
 .sheet{
@@ -191,7 +195,7 @@ h1 del{opacity:.62;background-size:100% .08em}
 
 /* ---------------------------------------------------------------- Excel */
 
-.excel{display:grid;grid-template-columns:minmax(0,27rem) minmax(0,1fr);grid-template-rows:auto 1fr;gap:1.8rem 3rem;min-height:100svh;padding-block:clamp(3.5rem,8vh,6rem) 3rem}
+.excel{display:grid;grid-template-columns:minmax(0,27rem) minmax(0,1fr);grid-template-rows:auto 1fr;gap:1.8rem 3rem;min-height:min(100svh,60rem);padding-block:clamp(3.5rem,8vh,6rem) 3rem}
 .excel canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 .excel.live canvas{opacity:1}
 .excel :is(.words,.plan,.slot){position:relative}
@@ -203,7 +207,7 @@ h1 del{opacity:.62;background-size:100% .08em}
   box-shadow:.1rem .15rem .2rem rgb(0 8 30/.25),.8rem 1rem 1.6rem rgb(0 8 30/.36);transform:rotate(-1.2deg);
 }
 .report mark{background:var(--edit);color:var(--on-edit)}
-.plan{grid-column:2;grid-row:1/3;min-height:clamp(24rem,64vh,46rem);margin:0 -3.5vw 0 -2vw}
+.plan{grid-column:2;grid-row:1/3;min-height:clamp(24rem,64vh,46rem);margin:0 max(-3.5vw,-2.9rem) 0 max(-2vw,-1.7rem)}
 .plan table{border-collapse:collapse;margin:auto;font-size:1.3rem}
 .plan caption{text-align:left;padding-bottom:.6rem}
 .plan :is(th,td){padding:.7rem 1.2rem;text-align:right;border-top:2px solid}
@@ -225,7 +229,7 @@ h1 del{opacity:.62;background-size:100% .08em}
 /* ---------------------------------------------------------------- PDF */
 
 .pdf{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2rem 4rem;align-items:center}
-.form{position:relative;max-width:50rem;container-type:inline-size;aspect-ratio:1344/1450;margin:-3rem -3rem -4rem clamp(-6rem,-4vw,0rem);overflow:clip;overflow-clip-margin:4rem}
+.form{position:relative;max-width:50rem;container-type:inline-size;aspect-ratio:1344/1450;margin:-3rem -3rem -4rem max(-4vw,-3.3rem);overflow:clip;overflow-clip-margin:4rem}
 .form img:not(.tick){position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .form :is(.form-title,.label,.tick){position:absolute;z-index:2}
 .form-title{left:17.7%;top:13%;font-size:8.6cqi;line-height:1;font-weight:850;letter-spacing:-.025em}
@@ -253,7 +257,7 @@ h1 del{opacity:.62;background-size:100% .08em}
 /* ---------------------------------------------------------------- PowerPoint */
 
 .slides{display:grid;grid-template-columns:minmax(0,25rem) minmax(0,1fr);gap:2rem 2rem;align-items:center;overflow-x:clip}
-.fan{position:relative;width:100%;max-width:64rem;justify-self:end;aspect-ratio:1637/1440;margin:-3rem clamp(-9rem,-7vw,0rem) -5rem -2rem}
+.fan{position:relative;width:100%;max-width:64rem;justify-self:end;aspect-ratio:1637/1440;margin:-3rem max(-7vw,-5.8rem) -5rem -2rem}
 .fan img{position:absolute;inset:0;width:100%;height:100%}
 .slide{position:absolute;left:7.33%;top:41.5%;width:67.45%;height:43.1%;container-type:inline-size;color:#12332a}
 .box{position:absolute;border-radius:0}
@@ -283,7 +287,7 @@ h1 del{opacity:.62;background-size:100% .08em}
 .columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 3.5rem;margin-top:3rem;font-size:1.25rem;line-height:1.45}
 .install{padding-top:0;padding-bottom:2rem;background-image:url(paper/fibre.webp),linear-gradient(var(--top),transparent 26rem),radial-gradient(120% 90% at 100% 100%,var(--c),transparent 66%);--top:#0b4638}
 [data-theme=night] .install{--top:#04201a}
-.install>img{width:calc(100% + 2*clamp(1.15rem,5vw,5.5rem));max-width:none;height:auto;margin:0 calc(-1*clamp(1.15rem,5vw,5.5rem)) -17%;mask:linear-gradient(transparent,#000 9%,#000 60%,transparent 96%),linear-gradient(to right,transparent,#000 14%,#000 72%,transparent 92%);mask-composite:intersect}
+.install>img{--wide:min(100% + 2*var(--edge),90rem);width:var(--wide);max-width:none;height:auto;margin:0 0 -17% calc((100% - var(--wide))/2);mask:linear-gradient(transparent,#000 9%,#000 60%,transparent 96%),linear-gradient(to right,transparent,#000 14%,#000 72%,transparent 92%);mask-composite:intersect}
 .ways{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6rem 4rem}
 .ways h2{grid-column:1/-1}
 .way h3+p{margin-top:.5rem}
@@ -304,8 +308,8 @@ html:not(.js) :is(.ask,.note button),.excel.flat .ask{display:none}
 
 @media (min-width:68.01rem) and (max-width:80rem){.contract{margin-right:-4rem}}
 /* The links end where the paper of the contract ends. */
-@media (min-width:68.01rem){.word nav{margin-right:calc(.228*(min(57vw,60rem) + 5rem) - 4rem)}}
-@media (min-width:80.01rem){.word nav{margin-right:calc(.228*(min(57vw,60rem) + 8rem) - 7rem)}}
+@media (min-width:68.01rem){.word nav{margin-right:calc(.228*(var(--contract-wide) + 5rem) - 4rem)}}
+@media (min-width:80.01rem){.word nav{margin-right:calc(.228*(var(--contract-wide) + 8rem) - 7rem)}}
 @media (max-width:68rem){
   .word{grid-template-columns:minmax(0,1fr)}
   .contract,.aside,.opening{grid-column:1;grid-row:auto}
