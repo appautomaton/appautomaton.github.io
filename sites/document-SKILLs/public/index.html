@@ -38,6 +38,9 @@
 }
 </script>
 <script>(()=>{const r=document.documentElement;let t,m;r.classList.add('js');try{t=localStorage.getItem('aa-mode');m=localStorage.getItem('aa-motion')}catch{}r.dataset.theme=t==='light'?'day':t==='dark'?'night':matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';r.dataset.motion=m==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'
+// A reader whose browser is set to Chinese gets the Chinese edition here and can switch to English.
+// Everyone else reads English and sees no other language.
+if(/^zh\b/i.test(navigator.language)){r.classList.add('reads-chinese');let l='en';try{l=localStorage.getItem('aa-language')}catch{}const zh=new URL('zh/',location.href.split(/[?#]/)[0]).href;if(l!=='en'&&!document.referrer.startsWith(zh)){r.style.visibility='hidden';setTimeout(()=>{r.style.visibility=''},3e3);location.replace(zh+location.search+location.hash)}}
 // The poster on the homepage grows into the first sheet of this page.
 const carry=(e,url)=>{const v=e.viewTransition;if(!v)return;if(r.dataset.motion==='off'||!url||new URL(url).pathname!=='/'||scrollY>innerHeight)return v.skipTransition();r.classList.add('arriving');v.finished.finally(()=>r.classList.remove('arriving'))}
 addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.url));addEventListener('pageswap',e=>carry(e,e.activation?.entry.url))})()</script>

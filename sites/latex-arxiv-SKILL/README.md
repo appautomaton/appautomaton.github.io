@@ -2,10 +2,12 @@
 
 `public/` is served as written at https://appautomaton.com/latex-arxiv-SKILL/ . The Chinese
 edition is in `public/zh/`. It was written for its readers and shares everything in `assets/`.
+The README of document-SKILLs explains who sees which edition.
 
 The project shows that an agent can write a complete review paper. So the page shows the paper:
 visitors turn its pages, check its references and put their name in the author line, which the
-agent left open as "Author Name(s) TBD". The highlighter marks what is open or has changed.
+agent left open as "Author Name(s) TBD". The highlighter marks what is open or has changed, and
+nothing else is yellow. The rest is ballpoint blue, white paper and black print.
 
 ## Where the facts come from
 
@@ -27,6 +29,8 @@ agent left open as "Author Name(s) TBD". The highlighter marks what is open or h
 It draws only while a page moves.
 
 `make/fonts.py` makes the headline font from Dunhill, a version of Computer Modern by Donald
-Knuth. The text is in CMU Concrete and CMU Typewriter. The Chinese headlines are in Zhuque
+Knuth. It is for headlines only. Words that people have to read are in Uncut Sans, the text font of
+the homepage, and in the Chinese font of the system. Code is in the monospaced font of the system,
+and what comes from a paper is set in Times like the paper. The Chinese headlines are in Zhuque
 Fangsong, and `zhuque-headlines.woff2` holds only their characters, so a new headline needs a new
 file. All are under the SIL Open Font License. The licences are next to the fonts.

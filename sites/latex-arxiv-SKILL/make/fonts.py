@@ -4,8 +4,7 @@
 
 Donald Knuth drew Dunhill with Metafont: Computer Modern with very tall ascenders. The outlines
 stay as they are. The licence asks for another name, so the new file is called "Tall Modern".
-The other fonts are CMU Concrete and CMU Typewriter from cm-unicode, cut down to Latin with
-pyftsubset. All of them are under the SIL Open Font License, see public/assets/fonts.
+The licence is in public/assets/fonts.
 """
 import sys
 from pathlib import Path

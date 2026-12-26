@@ -8,7 +8,7 @@ const say = zh ? {page: (n, all) => `论文第 ${n} 页，共 ${all} 页`, count
 
 const read = key => { try { return localStorage.getItem(key) } catch { return null } }
 const dark = matchMedia('(prefers-color-scheme: dark)'), calm = matchMedia('(prefers-reduced-motion: reduce)')
-const night = () => root.dataset.theme === 'night', moves = () => root.dataset.motion === 'on'
+const moves = () => root.dataset.motion === 'on'
 function choose() {
   const mode = read('aa-mode'), theme = mode === 'light' ? 'day' : mode === 'dark' ? 'night' : dark.matches ? 'night' : 'day'
   if (root.dataset.theme !== theme) root.dataset.theme = theme
@@ -18,6 +18,8 @@ function choose() {
 choose()
 for (const query of [dark, calm]) query.addEventListener('change', choose)
 addEventListener('storage', choose); addEventListener('pageshow', choose)
+// The language a reader picks stays picked.
+for (const link of $$('header a[hreflang]')) link.addEventListener('click', () => { try { localStorage.setItem('aa-language', link.lang.slice(0, 2)) } catch {} })
 
 // ---------------------------------------------------------------- the author line
 
@@ -46,14 +48,17 @@ const paper = printout({
     if (n) return
     const line = $('.printed'), box = line.getBoundingClientRect(), page = image.getBoundingClientRect(), k = wide / page.width, style = getComputedStyle(line)
     pen.fillStyle = getComputedStyle(root).getPropertyValue('--mark'); pen.fillRect((box.left - page.left) * k, (box.top - page.top) * k, box.width * k, box.height * k)
-    pen.font = `${parseFloat(style.fontSize) * k}px ${style.fontFamily}`; pen.fillStyle = '#000'; pen.textAlign = 'center'; pen.textBaseline = 'middle'
-    pen.fillText(line.textContent, wide / 2, ((box.top + box.bottom) / 2 - page.top) * k)
+    pen.font = `${parseFloat(style.fontSize) * k}px ${style.fontFamily}`; pen.fillStyle = '#000'; pen.textAlign = 'center'; pen.textBaseline = 'alphabetic'
+    const letters = pen.measureText(line.textContent), middle = (box.top + box.bottom) / 2 - page.top + .01 * parseFloat(style.fontSize)
+    pen.fillText(line.textContent, wide / 2, middle * k + (letters.fontBoundingBoxAscent - letters.fontBoundingBoxDescent) / 2)
   },
   turned(n, going) {
     stage.dataset.page = going ? 'turning' : n + 1
     if (going) return
     image.alt = say.page(n + 1, pages.length); count.textContent = say.count(n + 1, pages.length)
+    const focused = document.activeElement
     back.disabled = !n; forth.disabled = n === pages.length - 1
+    if (focused?.disabled) (n ? back : forth).focus({preventScroll: true})
   },
 })
 back.addEventListener('click', () => paper.turn(-1)); forth.addEventListener('click', () => paper.turn(1))

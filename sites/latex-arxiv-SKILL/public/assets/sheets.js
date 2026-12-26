@@ -15,6 +15,8 @@ const vec2 HALF = vec2(.5, ${(TALL / 2).toFixed(6)});
 // How far a point is outside the sheet, in widths of the page.
 float off(vec2 p) { vec2 d = abs(p - HALF) - HALF; return length(max(d, 0.)) + min(max(d.x, d.y), 0.); }
 float on(vec2 p) { return clamp(.5 - off(p) * page.z, 0., 1.); }
+// Print on the paper. The highlighter keeps its colour on the dimmed paper of the night.
+vec3 ink(vec3 c) { return c * mix(sheet, vec3(1.), smoothstep(.35, .55, c.g - c.b)); }
 vec3 print(sampler2D t, vec2 p) { return texture(t, p / vec2(1., ${TALL.toFixed(6)}), -.6).rgb; }
 vec4 lay(vec4 below, vec3 c, float a) { return vec4(mix(below.rgb, c, a), a + below.a * (1. - a)); }
 void main() {
@@ -24,9 +26,9 @@ void main() {
   vec4 c = vec4(0.);
   // The page below, in the shade of the roll.
   float reach = max(x - f - r, 0.), near = smoothstep(.12, -.02, off(AT(f + 3.1416 * r))), here = smoothstep(0., .3, over), thin = max(over, .001), limp = .9 * (1. - over);
-  c = lay(c, print(under, p) * sheet * (1. - .42 * here * near * exp(-reach / (r * 1.3 + .004))), on(p));
+  c = lay(c, ink(print(under, p)) * (1. - .42 * here * near * exp(-reach / (r * 1.3 + .004))), on(p));
   // What still lies flat.
-  if (x <= f) c = lay(c, print(top, p) * sheet, on(p));
+  if (x <= f) c = lay(c, ink(print(top, p)), on(p));
   // The soft shadow of the part that has been turned over.
   // On its way to the back that part turns its edge to the reader and hangs down at the far end,
   // so it looks narrower and narrower.
@@ -36,7 +38,7 @@ void main() {
   // The roll itself: its inner front, then its outer back.
   if (x > f && x < f + r + one) {
     float a = asin(clamp((x - f) / r, 0., 1.)), edge = clamp((f + r - x) * page.z + .5, 0., 1.);
-    c = lay(c, print(top, AT(f + r * a)) * sheet * (1. - .5 * a * a / 2.4674), on(AT(f + r * a)) * edge * here);
+    c = lay(c, ink(print(top, AT(f + r * a))) * (1. - .5 * a * a / 2.4674), on(AT(f + r * a)) * edge * here);
     float b = 3.1416 - a, light = .80 + .23 * sin(clamp((b - 1.2) / 1.95, 0., 1.) * 3.1416);
     vec2 w = AT(f + r * b);
     c = lay(c, mix(vec3(1.), print(top, w), .07) * sheet * light, on(w) * edge * here);
@@ -53,8 +55,9 @@ const mix = (a, b, t) => a + (b - a) * t
 const picture = async src => { const image = new Image(); image.src = src; await image.decode(); return image }
 
 export function printout({stage, image, canvas, pages, colours, moves, stamp, turned}) {
-  const wide = image.naturalWidth || 1224, loaded = new Map(), load = n => { if (!loaded.has(n)) loaded.set(n, picture(pages[n])); return loaded.get(n) }
+  const wide = image.naturalWidth || 1224, loaded = new Map(), load = n => { if (!loaded.has(n)) loaded.set(n, picture(pages[n]).catch(error => { loaded.delete(n); throw error })); return loaded.get(n) }
   let gl, uniform, at = 0, busy = false, request = 0
+  canvas.addEventListener('webglcontextlost', event => event.preventDefault()); canvas.addEventListener('webglcontextrestored', () => { gl = null })
 
   function open() {
     if (gl && !gl.isContextLost()) return true
@@ -80,7 +83,7 @@ export function printout({stage, image, canvas, pages, colours, moves, stamp, tu
   }
   // The canvas covers the whole first screen, because the turned part leaves the paper.
   function fit() {
-    const all = stage.getBoundingClientRect(), box = image.getBoundingClientRect(), k = Math.min(devicePixelRatio, 2, Math.sqrt(3.2e6 / (all.width * all.height)))
+    const all = stage.getBoundingClientRect(), box = image.getBoundingClientRect(), k = Math.min(devicePixelRatio, 2, Math.sqrt(6e6 / (all.width * all.height)))
     canvas.width = Math.round(all.width * k); canvas.height = Math.round(all.height * k); gl.viewport(0, 0, canvas.width, canvas.height)
     gl.uniform4f(uniform('page'), (box.left - all.left) * k, (box.top - all.top) * k, box.width * k, box.height * k); gl.uniform1f(uniform('high'), canvas.height)
     const {sheet, shade} = colours(); gl.uniform3fv(uniform('sheet'), sheet); gl.uniform3fv(uniform('shade'), shade)
@@ -140,9 +143,9 @@ export function printout({stage, image, canvas, pages, colours, moves, stamp, tu
     if (!pull || event.pointerId !== pull.id) return
     pull.now = place(event)
     if (!pull.moved) {
-      if (Math.hypot(pull.now[0] - pull.start[0], pull.now[1] - pull.start[1]) < .015 || !moves()) return
+      if (Math.hypot(pull.now[0] - pull.start[0], pull.now[1] - pull.start[1]) < .04 || !moves()) return
       pull.moved = busy = true; const mine = pull
-      if (!await begin(at).catch(() => false)) { busy = false; pull = null; return }
+      if (!await begin(at).catch(() => false)) { busy = false; pull = null; if (mine.end !== 'pointercancel') turn(1); return }
       if (pull !== mine && !mine.end) { busy = false; return }
       mine.ready = true; draw(bend(mine.now)); canvas.hidden = false; turned(at + 1, true)
       if (mine.end) finish(mine)
@@ -153,13 +156,13 @@ export function printout({stage, image, canvas, pages, colours, moves, stamp, tu
   async function finish(p) {
     cancelAnimationFrame(request); request = 0
     const from = bend(p.now)
-    if (from.f < SPAN * .62) { await glide(from, gone, rise, 800); await end(at + 1) } else { await glide(from, {...flat, angle: from.angle, f: Math.cos(from.angle) + Math.sin(from.angle) * TALL + .02}, () => 1, 420); await end(at) }
+    if (p.end !== 'pointercancel' && from.f < SPAN * .62) { await glide(from, gone, rise, 800); await end(at + 1) } else { await glide(from, {...flat, angle: from.angle, f: Math.cos(from.angle) + Math.sin(from.angle) * TALL + .02}, () => 1, 420); await end(at) }
   }
   for (const kind of ['pointerup', 'pointercancel']) addEventListener(kind, event => {
     if (!pull || event.pointerId !== pull.id) return
     const p = pull; pull = null
     if (!p.moved) { if (kind === 'pointerup') turn(1); return }
-    p.end = true; if (p.ready) finish(p)
+    p.end = kind; if (p.ready) finish(p)
   })
   return {turn, ready: () => load(1).catch(() => {}), get at() { return at }}
 }

@@ -9,7 +9,7 @@
 <link rel="alternate" hreflang="en" href="https://appautomaton.com/latex-arxiv-SKILL/">
 <link rel="alternate" hreflang="zh-Hans" href="https://appautomaton.com/latex-arxiv-SKILL/zh/">
 <link rel="alternate" hreflang="x-default" href="https://appautomaton.com/latex-arxiv-SKILL/">
-<meta name="theme-color" content="#1546e8">
+<meta name="theme-color" content="#0a50e6">
 <meta property="og:type" content="website">
 <meta property="og:title" content="An agent wrote this paper">
 <meta property="og:description" content="It got two prompts. Turn the pages, check the references, and put your name on it.">
@@ -38,12 +38,15 @@
 }
 </script>
 <script>(()=>{const r=document.documentElement;let t,m;r.classList.add('js');try{t=localStorage.getItem('aa-mode');m=localStorage.getItem('aa-motion')}catch{}r.dataset.theme=t==='light'?'day':t==='dark'?'night':matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';r.dataset.motion=m==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'
+// A reader whose browser is set to Chinese gets the Chinese edition here and can switch to English.
+// Everyone else reads English and sees no other language.
+if(/^zh\b/i.test(navigator.language)){r.classList.add('reads-chinese');let l='en';try{l=localStorage.getItem('aa-language')}catch{}const zh=new URL('zh/',location.href.split(/[?#]/)[0]).href;if(l!=='en'&&!document.referrer.startsWith(zh)){r.style.visibility='hidden';setTimeout(()=>{r.style.visibility=''},3e3);location.replace(zh+location.search+location.hash)}}
 // The poster on the homepage grows into the first screen of this page.
 const carry=(e,url)=>{const v=e.viewTransition;if(!v)return;if(r.dataset.motion==='off'||!url||new URL(url).pathname!=='/'||scrollY>innerHeight)return v.skipTransition();r.classList.add('arriving');v.finished.finally(()=>r.classList.remove('arriving'))}
 addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.url));addEventListener('pageswap',e=>carry(e,e.activation?.entry.url))})()</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231546e8'/%3E%3Cpath d='M8 5h16v22H8z' fill='%23fff'/%3E%3Cpath d='M6 11h20v5H6z' fill='%23fff133'/%3E%3Cpath d='M11 20h10M11 23h7' stroke='%230c0d10' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a50e6'/%3E%3Cpath d='M8 5h16v22H8z' fill='%23fff'/%3E%3Cpath d='M6 11h20v5H6z' fill='%23fff133'/%3E%3Cpath d='M11 20h10M11 23h7' stroke='%230c0d10' stroke-width='1.4'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/tall-modern.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/concrete.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/UncutSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <script type="module" src="assets/page.js"></script>
 </head>
@@ -63,7 +66,7 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
     </nav>
   </header>
   <div class="words">
-    <h1 id="title">An agent wrote this paper.</h1>
+    <h1 id="title">An agent wrote this paper.</h1>
     <p class="lede">It got two prompts on a Saturday. The plan was saved at 12:43, and the PDF was done at 13:58, with seven pages, four figures and 49 references. The author line is still empty.</p>
     <p class="sign"><label for="author">Go on, put your name on it.</label><input id="author" type="text" placeholder="Author Name(s) TBD" maxlength="48" autocomplete="off" spellcheck="false"></p>
     <p class="turner"><button type="button" class="back" disabled hidden>Back</button><button type="button" class="forth" hidden>Turn the page</button><span class="count" role="status">Page 1 of 7</span><a href="assets/papers/text-to-image.pdf">Open the PDF</a></p>
@@ -78,12 +81,14 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
 </section>
 
 <section class="prompts" aria-labelledby="prompts">
-  <h2 id="prompts">Two prompts. That’s all it got.</h2>
-  <ol>
-    <li><span class="who">You</span><blockquote>write a review article for arxiv that is about SOTA generative image models</blockquote></li>
-    <li><span class="who">12:43</span><p>The agent has looked through the literature. It saves a plan with an outline, a title and five questions for you.</p></li>
-    <li><span class="who">You</span><blockquote>I will let you choose the best title and the topics and inclusion of material that you see the best fit</blockquote></li>
-    <li><span class="who">13:58</span><p>The PDF is done. You left the title and the scope to the agent, so it chose them itself.</p></li>
+  <h2 id="prompts">Two prompts. <br>That’s all it got.</h2>
+  <ol class="chat">
+    <li class="you"><span class="who">You</span><blockquote>write a review article for arxiv that is about SOTA generative image models</blockquote></li>
+    <li><time class="who" datetime="2025-12-27T12:43">12:43</time><p>The agent looks through the literature and saves a plan.</p>
+      <a class="file" href="https://github.com/appautomaton/latex-arxiv-SKILL/blob/main/example/v0-single-SKILL/plan/2025-12-27_12-43-32-generative-image-models-review.md"><span class="thumb" aria-hidden="true"><i style="width:70%"></i><i style="width:100%"></i><i style="width:88%"></i><i style="width:96%"></i><i style="width:54%"></i></span><span><b>The plan</b>An outline, a title and five questions for you</span></a></li>
+    <li class="you"><span class="who">You</span><blockquote>I will let you choose the best title and the topics and inclusion of material that you see the best fit</blockquote></li>
+    <li><time class="who" datetime="2025-12-27T13:58">13:58</time><p>You left the title and the scope to the agent, so it chose them itself.</p>
+      <a class="file" href="assets/papers/text-to-image.pdf"><span class="thumb" aria-hidden="true"><img src="assets/pages/1.webp" alt="" width="1224" height="1584" loading="lazy" decoding="async"></span><span><b>The paper</b>PDF, seven pages</span></a></li>
   </ol>
 </section>
 
@@ -94,7 +99,7 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
     <p class="ask">Tick the box.</p>
   </div>
   <div class="plan">
-    <p class="file">plan/2025-12-27_12-43-32-generative-image-models-review.md</p>
+    <p class="path">plan/2025-12-27_12-43-32-generative-image-models-review.md</p>
     <p>## Kickoff Gate (must be confirmed before writing)</p>
     <label>- <input type="checkbox" id="gate" checked> User confirmed scope + outline in chat</label>
     <p class="printout" role="status">Created issues: issues/2025-12-27_12-43-32-generative-image-models-review.csv</p>
@@ -296,7 +301,7 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
     <p>A real source can still be the wrong one. Look at <a href="#r22">[22]</a> in the first paper. It’s about code completion, but the paper cites it to explain why large images take long to generate.</p>
     <p>Nobody has peer reviewed these two papers, and we haven’t checked every claim in them. That part is up to you.</p>
     <p>On arXiv, the people who sign a paper <a href="https://info.arxiv.org/help/moderation/index.html">answer for everything in it</a>, however it was written. They have to say so if AI did a significant part, and an AI can’t be an author.</p>
-    <p>Since October 2025, arXiv takes review papers in computer science only <a href="https://blog.arxiv.org/2025/10/31/attention-authors-updated-practice-for-review-articles-and-position-papers-in-arxiv-cs-category/">with proof that they passed peer review</a> and a journal or conference accepted them.</p>
+    <p>Since October 2025, arXiv takes review papers in computer science only <a href="https://blog.arxiv.org/2025/10/31/attention-authors-updated-practice-for-review-articles-and-position-papers-in-arxiv-cs-category/">with proof that they passed peer review</a> and were accepted by a journal or conference.</p>
   </div>
 </section>
 
@@ -324,7 +329,7 @@ claude</code></pre>
   </div>
   <p class="byline" aria-hidden="true">The next paper is by <span data-author>Author Name(s) TBD</span></p>
   <footer>
-    <p>The skill is free under the <a href="https://github.com/appautomaton/latex-arxiv-SKILL/blob/main/LICENSE">MIT license</a>. Set in Computer Modern by Donald Knuth. The headlines are in Dunhill, a version with very tall letters.</p>
+    <p>The skill is free under the <a href="https://github.com/appautomaton/latex-arxiv-SKILL/blob/main/LICENSE">MIT license</a>. The headlines are in Dunhill, a very tall version of Donald Knuth’s Computer Modern. The text is in Uncut Sans by Kasper Nordkvist.</p>
     <p><a href="https://appautomaton.com/">More from App Automaton</a></p>
   </footer>
 </section>

@@ -41,3 +41,8 @@ heading before you settle on it.
 sections and share everything in `assets/`. The Chinese was written for its readers and is not
 a translation, so when a fact changes, write it anew in both. `assets/page.js` keeps the few
 sentences the script says at the top of the file. What the skills print stays in English.
+
+The main address picks the edition. A browser set to Chinese goes to `zh/` and is offered
+English. Every other browser stays in English and is not shown that another language exists.
+The choice is kept in `aa-language`, which all pages and the homepage share. `zh/` itself never
+sends anyone away, because people share that address and search engines need to read it.

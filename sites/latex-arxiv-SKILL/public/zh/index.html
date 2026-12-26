@@ -9,7 +9,7 @@
 <link rel="alternate" hreflang="en" href="https://appautomaton.com/latex-arxiv-SKILL/">
 <link rel="alternate" hreflang="zh-Hans" href="https://appautomaton.com/latex-arxiv-SKILL/zh/">
 <link rel="alternate" hreflang="x-default" href="https://appautomaton.com/latex-arxiv-SKILL/">
-<meta name="theme-color" content="#1546e8">
+<meta name="theme-color" content="#0a50e6">
 <meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="这篇论文是 agent 写的">
 <meta property="og:description" content="它只收到两条提示词。翻一翻论文，查一查文献，再写上你的名字。">
@@ -41,9 +41,9 @@
 // The poster on the homepage grows into the first screen of this page.
 const carry=(e,url)=>{const v=e.viewTransition;if(!v)return;if(r.dataset.motion==='off'||!url||new URL(url).pathname!=='/'||scrollY>innerHeight)return v.skipTransition();r.classList.add('arriving');v.finished.finally(()=>r.classList.remove('arriving'))}
 addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.url));addEventListener('pageswap',e=>carry(e,e.activation?.entry.url))})()</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231546e8'/%3E%3Cpath d='M8 5h16v22H8z' fill='%23fff'/%3E%3Cpath d='M6 11h20v5H6z' fill='%23fff133'/%3E%3Cpath d='M11 20h10M11 23h7' stroke='%230c0d10' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a50e6'/%3E%3Cpath d='M8 5h16v22H8z' fill='%23fff'/%3E%3Cpath d='M6 11h20v5H6z' fill='%23fff133'/%3E%3Cpath d='M11 20h10M11 23h7' stroke='%230c0d10' stroke-width='1.4'/%3E%3C/svg%3E">
 <link rel="preload" href="../assets/fonts/tall-modern.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/concrete.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/UncutSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
 <script type="module" src="../assets/page.js"></script>
 </head>
@@ -63,7 +63,7 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
     </nav>
   </header>
   <div class="words">
-    <h1 id="title">这篇论文是 agent 写的。</h1>
+    <h1 id="title">这篇论文<wbr>是 agent <wbr>写的。</h1>
     <p class="lede">那是一个星期六，它只收到两条提示词。12:43 存好计划，13:58 就编译出了 PDF。全文七页，有四张图、49 篇参考文献，作者栏还空着。</p>
     <p class="sign"><label for="author">来，把你的名字写上去。</label><input id="author" type="text" placeholder="Author Name(s) TBD" maxlength="48" autocomplete="off" spellcheck="false"></p>
     <p class="turner"><button type="button" class="back" disabled hidden>往回翻</button><button type="button" class="forth" hidden>翻一页</button><span class="count" role="status">第 1 页，共 7 页</span><a href="../assets/papers/text-to-image.pdf">打开 PDF</a></p>
@@ -78,12 +78,14 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
 </section>
 
 <section class="prompts" aria-labelledby="prompts">
-  <h2 id="prompts">提示词一共就两条。</h2>
-  <ol>
-    <li><span class="who">你</span><div><blockquote lang="en">write a review article for arxiv that is about SOTA generative image models</blockquote><p>写一篇能发 arXiv 的综述，讲现在最好的图像生成模型。</p></div></li>
-    <li><span class="who">12:43</span><p>agent 查完一轮文献，存下一份计划，里面有大纲、题目，还有五个要问你的问题。</p></li>
-    <li><span class="who">你</span><div><blockquote lang="en">I will let you choose the best title and the topics and inclusion of material that you see the best fit</blockquote><p>题目、主题和要收哪些材料，你觉得怎么合适就怎么定。</p></div></li>
-    <li><span class="who">13:58</span><p>PDF 编译好了。题目和取舍你都交给了 agent，它就自己定了。</p></li>
+  <h2 id="prompts">提示词<wbr>一共<wbr>就两条。</h2>
+  <ol class="chat">
+    <li class="you"><span class="who">你</span><blockquote><p>写一篇能发 arXiv 的综述，讲现在最好的图像生成模型。</p><p class="original" lang="en">write a review article for arxiv that is about SOTA generative image models</p></blockquote></li>
+    <li><time class="who" datetime="2025-12-27T12:43">12:43</time><p>agent 查完一轮文献，存下一份计划。</p>
+      <a class="file" href="https://github.com/appautomaton/latex-arxiv-SKILL/blob/main/example/v0-single-SKILL/plan/2025-12-27_12-43-32-generative-image-models-review.md"><span class="thumb" aria-hidden="true"><i style="width:70%"></i><i style="width:100%"></i><i style="width:88%"></i><i style="width:96%"></i><i style="width:54%"></i></span><span><b>计划</b>大纲、题目，还有五个要问你的问题</span></a></li>
+    <li class="you"><span class="who">你</span><blockquote><p>题目、主题和要收哪些材料，你觉得怎么合适就怎么定。</p><p class="original" lang="en">I will let you choose the best title and the topics and inclusion of material that you see the best fit</p></blockquote></li>
+    <li><time class="who" datetime="2025-12-27T13:58">13:58</time><p>题目和取舍你都交给了 agent，它就自己定了。</p>
+      <a class="file" href="../assets/papers/text-to-image.pdf"><span class="thumb" aria-hidden="true"><img src="../assets/pages/1.webp" alt="" width="1224" height="1584" loading="lazy" decoding="async"></span><span><b>论文</b>PDF，共七页</span></a></li>
   </ol>
 </section>
 
@@ -94,7 +96,7 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
     <p class="ask">把框勾上。</p>
   </div>
   <div class="plan" lang="en">
-    <p class="file">plan/2025-12-27_12-43-32-generative-image-models-review.md</p>
+    <p class="path">plan/2025-12-27_12-43-32-generative-image-models-review.md</p>
     <p>## Kickoff Gate (must be confirmed before writing)</p>
     <label>- <input type="checkbox" id="gate" checked> User confirmed scope + outline in chat</label>
     <p class="printout" role="status">Created issues: issues/2025-12-27_12-43-32-generative-image-models-review.csv</p>
@@ -143,7 +145,7 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
 
 <section class="real" aria-labelledby="real">
   <svg class="threads" aria-hidden="true"></svg>
-  <h2 id="real">参考文献都是真的。</h2>
+  <h2 id="real">参考文献<wbr>都是真的。</h2>
   <p>语言模型爱编造文献，这是出了名的。所以这个 agent 每引用一篇，都得先上网找到原文，打开看过才行。</p>
   <p class="key">2026 年 12 月 26 日，我们把两篇论文列出的 118 篇 arXiv 文献全查了一遍。每一篇都存在，第一作者也都对得上。其中四篇后来<mark>改了标题</mark>。</p>
   <p class="excerpt" lang="en">Token-based approaches instead reduce image generation to sequence modeling over discrete codes, using either autoregressive factorization or masked token prediction <a href="#r8">[8]</a>, <a href="#r15">[15]</a>, <a href="#r16">[16]</a>. While GANs remain competitive for specific domains and high-fidelity unconditional synthesis, recent SOTA for text-to-image is dominated by diffusion and token-based families <a href="#r17">[17]</a>, <a href="#r18">[18]</a>.</p>
@@ -301,7 +303,7 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
 </section>
 
 <section class="yours" id="install" aria-labelledby="yours">
-  <h2 id="yours">这两篇只是抛砖引玉，好论文等你来写。</h2>
+  <h2 id="yours">这两篇<wbr>只是<wbr>抛砖引玉，<wbr>好论文<wbr>等你来写。</h2>
   <div>
     <h3>开始写一篇</h3>
     <p>在这个文件夹里打开 Claude Code 或 Codex，告诉它题目，让它写一篇综述。</p>
@@ -324,7 +326,7 @@ claude</code></pre>
   </div>
   <p class="byline" aria-hidden="true">下一篇论文的作者是 <span data-author>Author Name(s) TBD</span></p>
   <footer>
-    <p>这个 skill 以 <a href="https://github.com/appautomaton/latex-arxiv-SKILL/blob/main/LICENSE">MIT 许可证</a>开源。西文用的是高德纳设计的 Computer Modern，标题用的是其中特别瘦高的 Dunhill，中文标题用的是朱雀仿宋。</p>
+    <p>这个 skill 以 <a href="https://github.com/appautomaton/latex-arxiv-SKILL/blob/main/LICENSE">MIT 许可证</a>开源。西文标题用的是 Dunhill，它是高德纳设计的 Computer Modern 里特别瘦高的一款。中文标题用的是朱雀仿宋，西文正文用的是 Kasper Nordkvist 设计的 Uncut Sans。</p>
     <p><a href="https://appautomaton.com/">App Automaton 的其他项目</a></p>
   </footer>
 </section>
