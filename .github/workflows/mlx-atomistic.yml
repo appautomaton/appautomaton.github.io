@@ -66,6 +66,12 @@ jobs:
           path: .build/project
           persist-credentials: false
 
+      # The template and the scripts belong to this repository. Any copy in the
+      # project is removed first, so a build that still needs one fails here.
+      - name: Remove the project's own website files
+        working-directory: .build/project
+        run: rm -rf site scripts/{gen_api_docs,sync_site_docs,check_site_links}.py
+
       - name: Set up Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -101,10 +107,14 @@ jobs:
 
       - name: Assemble and check the whole website with this build
         env:
+          REPOSITORY: ${{ steps.source.outputs.repository }}
           COMMIT: ${{ steps.source.outputs.commit }}
+          SNAPSHOT: ${{ runner.temp }}/snapshot
         run: |
-          node tooling/apply-snapshot.mjs mlx-atomistic sites/mlx-atomistic/site/dist "$COMMIT" \
-            | tee -a "$GITHUB_STEP_SUMMARY"
+          mkdir "$SNAPSHOT"
+          cp -R sites/mlx-atomistic/site/dist "$SNAPSHOT/public"
+          jq -n '{repository: env.REPOSITORY, commit: env.COMMIT}' > "$SNAPSHOT/source.json"
+          node tooling/apply-snapshot.mjs mlx-atomistic "$SNAPSHOT" | tee -a "$GITHUB_STEP_SUMMARY"
           npm run build
 
       - name: Save the preview of the whole website
@@ -116,12 +126,10 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Save the files a reviewed update would commit
+      - name: Save the build for a reviewed update
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mlx-atomistic-snapshot
-          path: |
-            sites/mlx-atomistic/public
-            registry/sites.json
+          path: ${{ runner.temp }}/snapshot
           if-no-files-found: error
           retention-days: 14

@@ -475,7 +475,13 @@ def main() -> None:
     griffe_logger.addHandler(drift)
     griffe_logger.setLevel(logging.WARNING)
 
-    package = griffe.load(PACKAGE, search_paths=[str(source)], docstring_parser=Parser.google)
+    # Griffe imports a module that it cannot read as source unless this is off.
+    package = griffe.load(
+        PACKAGE,
+        search_paths=[str(source)],
+        docstring_parser=Parser.google,
+        allow_inspection=False,
+    )
     modules = sorted(set(iter_target_modules(package)), key=lambda m: order_for(m.path))
 
     expected: dict[Path, str] = {}

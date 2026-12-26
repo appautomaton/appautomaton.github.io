@@ -24,28 +24,49 @@ async function fixture(t) {
   ]}))
   await write('sites/docs/public/index.html', 'published')
   await write('sites/docs/public/old-asset.js', '')
-  await write('build/index.html', 'new')
-  await write('build/guide/index.html', 'guide')
-  await write('build/sitemap-0.xml', mapXML(['/docs/', '/docs/guide/']))
-  return {root, write, apply: () => applySnapshot(root, 'docs', join(root, 'build'), commit)}
+  await write('snapshot/source.json', JSON.stringify({repository: 'appautomaton/docs', commit}))
+  await write('snapshot/public/index.html', 'new')
+  await write('snapshot/public/guide/index.html', 'guide')
+  await write('snapshot/public/sitemap-0.xml', mapXML(['/docs/', '/docs/guide/']))
+  const before = await readFile(join(root, 'registry/sites.json'), 'utf8')
+  const unchanged = async () => {
+    assert.equal(await readFile(join(root, 'registry/sites.json'), 'utf8'), before)
+    assert.deepEqual((await readdir(join(root, 'sites/docs/public'))).sort(), ['index.html', 'old-asset.js'])
+  }
+  return {root, write, unchanged, apply: () => applySnapshot(root, 'docs', join(root, 'snapshot'))}
 }
 
 test('a build replaces the published files and records its routes and commit', async t => {
   const {root, write, apply} = await fixture(t)
-  await write('build/plan/index.html', moved('/docs/guide/'))
-  assert.deepEqual(await apply(), {added: ['/docs/guide/'], redirected: ['/docs/plan/']})
+  await write('snapshot/public/plan/index.html', moved('/docs/guide/'))
+  const homeBefore = (await readJSON(join(root, 'registry/sites.json'))).sites[0]
+  assert.deepEqual(await apply(), {commit, added: ['/docs/guide/'], redirected: ['/docs/plan/']})
   assert.deepEqual((await readdir(join(root, 'sites/docs/public'))).sort(), ['guide', 'index.html', 'plan', 'sitemap-0.xml'])
-  const site = (await readJSON(join(root, 'registry/sites.json'))).sites[1]
+  assert.deepEqual(await readdir(join(root, '.build')), [])
+  const [home, site] = (await readJSON(join(root, 'registry/sites.json'))).sites
+  assert.deepEqual(home, homeBefore)
   assert.deepEqual(site.pages, ['/docs/', '/docs/guide/'])
   assert.deepEqual(site.source, {repository: 'appautomaton/docs', commit})
 })
 
 test('a removed page without a working redirect leaves the published files alone', async t => {
-  const {root, write, apply} = await fixture(t)
+  const {write, unchanged, apply} = await fixture(t)
   await assert.rejects(apply(), /needs a redirect.*\/docs\/plan\//)
-  await write('build/plan/index.html', moved('/docs/elsewhere/'))
+  await write('snapshot/public/plan/index.html', moved('/docs/elsewhere/'))
   await assert.rejects(apply(), /needs a redirect/)
-  assert.equal(await readFile(join(root, 'sites/docs/public/index.html'), 'utf8'), 'published')
+  await write('snapshot/public/plan/index.html', moved('https://elsewhere.example/docs/guide/'))
+  await assert.rejects(apply(), /leaves the origin/)
+  await unchanged()
+})
+
+test('a snapshot from another repository or without a full commit is refused', async t => {
+  const {write, unchanged, apply} = await fixture(t)
+  await write('snapshot/public/plan/index.html', moved('/docs/guide/'))
+  await write('snapshot/source.json', JSON.stringify({repository: 'someone/docs', commit}))
+  await assert.rejects(apply(), /another repository/)
+  await write('snapshot/source.json', JSON.stringify({repository: 'appautomaton/docs', commit: 'main'}))
+  await assert.rejects(apply(), /full SHA/)
+  await unchanged()
 })
 
 test('the MLX Atomistic template redirects its retired roadmap address', async () => {

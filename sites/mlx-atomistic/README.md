@@ -52,17 +52,19 @@ node tooling/serve.mjs
 Publishing stays a reviewed pull request that replaces `public/`:
 
 ```sh
-rm -rf sites/mlx-atomistic/public registry/sites.json
-gh run download <run-id> --name mlx-atomistic-snapshot --dir .
+snapshot=$(mktemp -d)
+gh run download <run-id> --name mlx-atomistic-snapshot --dir "$snapshot"
+node tooling/apply-snapshot.mjs mlx-atomistic "$snapshot"
 ```
 
-The download also updates this site's routes and source commit in
-`registry/sites.json`. After publication, `.well-known/publisher.json` on the
+The last command replaces `public/` and updates only this site's routes and source
+commit in `registry/sites.json`. It changes nothing when the snapshot comes from
+another repository or fails a check. After publication, `.well-known/publisher.json` on the
 site names that commit. To go back, revert the pull request.
 
 A page can leave the site only when a redirect replaces it. Add one under
 `site/public/`, as `dft/dft-roadmap/` does. The build stops when a listed page
-disappears without one.
+disappears without one, or when the redirect leaves `appautomaton.com`.
 
 `registry/sites.json` records the project commit behind the current `public/`, and
 `registry/baselines.json` records its first import.

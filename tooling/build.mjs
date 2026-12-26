@@ -7,7 +7,7 @@ import {readJSON, validateRegistry, sourceOutput, copyModule, writeDiscovery, va
 
 export const workspaceRoot = resolve(fileURLToPath(new URL('..', import.meta.url)))
 
-async function promote(pairs, backupRoot) {
+export async function promote(pairs, backupRoot) {
   const saved = [], installed = []
   try {
     for (const [candidate, destination] of pairs) {
