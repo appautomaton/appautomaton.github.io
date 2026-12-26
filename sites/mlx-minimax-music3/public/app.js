@@ -75,6 +75,8 @@
     let raf = 0;
     let head = 0;
     let last = 0;
+    let due = 0;
+    let seen = !('IntersectionObserver' in window);
 
     const build = () => {
       const w = svg.clientWidth || svg.getBoundingClientRect().width;
@@ -148,17 +150,23 @@
       paint();
     };
 
+    /* The sweep runs at the model's frame rate. The drawing is refreshed about thirty
+       times a second on any screen, and the beat keeps its own time. */
+    const BEAT = 1000 / 30;
+
     const tick = (now) => {
+      raf = requestAnimationFrame(tick);
+      if (now < due - 2) return;
+      due = now - due > BEAT ? now + BEAT : due + BEAT;
       if (!last) last = now;
       head += ((now - last) / 1000) * FPS;
       last = now;
       if (head > cols + TRAIL + FADE) { head = 0; }
       paint();
-      raf = requestAnimationFrame(tick);
     };
 
     const start = () => {
-      if (raf || reduced.matches) return;
+      if (raf || !seen || document.hidden || reduced.matches) return;
       last = 0;
       raf = requestAnimationFrame(tick);
     };
@@ -176,13 +184,18 @@
     reset();
 
     /* Only animate while the artwork is actually on screen. */
-    if ('IntersectionObserver' in window) {
+    if (!seen) {
       new IntersectionObserver((entries) => {
-        for (const e of entries) (e.isIntersecting ? start : stop)();
+        seen = entries[entries.length - 1].isIntersecting;
+        (seen ? start : stop)();
       }, { threshold: 0 }).observe(svg);
     } else {
       start();
     }
+
+    document.addEventListener('visibilitychange', () => {
+      (document.hidden ? stop : start)();
+    });
 
     let resizeTimer = 0;
     addEventListener('resize', () => {

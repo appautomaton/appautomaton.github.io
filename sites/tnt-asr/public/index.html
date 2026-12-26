@@ -639,7 +639,7 @@
 <script>
 (function(){
   "use strict";
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)"), reduce = calm.matches;
 
   /* Optional motion never controls whether text is visible. */
   if (!reduce && "IntersectionObserver" in window) {
@@ -727,43 +727,53 @@
     }
     return {push:push, render:render, fill:function(){ for(var i=0;i<DOT_COLS+4;i++) push(i); }};
   }
-  var scopes=[];
-  var s1=document.getElementById("scope");  if(s1) scopes.push(makeScope(s1,11,6,0));
-  var s2=document.getElementById("scope2"); if(s2) scopes.push(makeScope(s2,34,3,3.1));
-  if(scopes.length){
-    if(reduce){ scopes.forEach(function(s){ s.fill(); s.render(0); }); }
-    else {
-      var gtick=0;
-      setInterval(function(){ gtick++; scopes.forEach(function(s){ s.push(gtick); s.render(gtick); }); }, 95);
-      scopes.forEach(function(s){ s.render(0); });
+  /* Calls step every ms milliseconds, but only while el is on screen, the page is shown and
+     the visitor has not asked for less motion.
+     It goes on from where it stood and does not catch up. */
+  function whileSeen(el, ms, step){
+    var watch="IntersectionObserver" in window, seen=!watch, timer=0;
+    function set(){
+      var on=seen && !document.hidden && !calm.matches;
+      if(on && !timer) timer=setInterval(step, ms);
+      else if(!on && timer){ clearInterval(timer); timer=0; }
     }
+    if(watch) new IntersectionObserver(function(entries){ seen=entries[entries.length-1].isIntersecting; set(); }).observe(el);
+    document.addEventListener("visibilitychange", set);
+    calm.addEventListener("change", set);
+    set();
   }
+
+  [["scope",11,6,0],["scope2",34,3,3.1]].forEach(function(size){
+    var el=document.getElementById(size[0]); if(!el) return;
+    var s=makeScope(el,size[1],size[2],size[3]), tick=0;
+    if(reduce) s.fill();
+    s.render(0);
+    whileSeen(el, 95, function(){ tick++; s.push(tick); s.render(tick); });
+  });
 
   /* ---- REC timer ---- */
   var tmr=document.getElementById("tmr");
-  if(tmr && !reduce){
+  if(tmr){
     var t=0;
-    setInterval(function(){
+    whileSeen(tmr, 100, function(){
       t+=0.1; if(t>=180) t=0;
       var m=Math.floor(t/60), s=t-m*60;
       tmr.textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s.toFixed(1);
-    },100);
+    });
   }
 
   /* ---- typing the live transcript entry ---- */
   var liveline=document.getElementById("liveline"), blk=document.getElementById("blk");
-  if(liveline && !reduce){
+  if(liveline){
     var phrases=["把这段中文也转写出来","speak and it lands, no mouse needed","ship it"];
-    var pi=0;
-    function typeLoop(){
-      var txt=phrases[pi%phrases.length], i=0;
-      liveline.textContent=""; blk.style.display="inline-block";
-      var typer=setInterval(function(){
-        liveline.textContent=txt.slice(0,++i);
-        if(i>=txt.length){ clearInterval(typer); setTimeout(function(){ pi++; typeLoop(); }, 2400); }
-      },60);
-    }
-    setTimeout(typeLoop, 900);
+    /* One letter every 60 ms. A pause counts the same beats: 15 before the first phrase, 40 after each. */
+    var pi=0, i=0, pause=15;
+    whileSeen(liveline.parentNode, 60, function(){
+      if(pause){ if(!--pause){ liveline.textContent=""; blk.style.display="inline-block"; } return; }
+      var txt=phrases[pi%phrases.length];
+      liveline.textContent=txt.slice(0,++i);
+      if(i>=txt.length){ pi++; i=0; pause=40; }
+    });
   }
 })();
 </script>
