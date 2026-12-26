@@ -91,21 +91,24 @@ const head=(title,desc,canonical=rootUrl)=>`<meta charset="utf-8">
 // A poster grows into the page of its project and shrinks back on the way home. This stands here
 // because a page that opens fresh is shown before its modules run.
 const carry=(e,url)=>{const v=e.viewTransition;if(!v)return;const a=r.dataset.motion==='on'&&url&&[...document.links].find(a=>url.startsWith(a.href)&&a.querySelector('canvas')),f=a&&(a.querySelector('.art')??a),b=f&&f.getBoundingClientRect();if(!b||b.bottom<0||b.top>innerHeight)return v.skipTransition();f.style.viewTransitionName='poster';v.finished.finally(()=>{f.style.viewTransitionName=''})}
-addEventListener('pageswap',e=>carry(e,e.activation?.entry.url));addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.url))})()</script>
+addEventListener('pageswap',e=>carry(e,e.activation?.entry.url));addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.url))
+// Readers whose browser is set to Chinese go straight to the Chinese edition, unless they chose English.
+if(/^zh\\b/i.test(navigator.language))addEventListener('DOMContentLoaded',()=>{let l='en';try{l=localStorage.getItem('aa-language')}catch{}if(l!=='en')for(const a of document.querySelectorAll('[data-chinese]'))a.href+='zh/'})})()</script>
 <link rel="stylesheet" href="${style.url}">`
 
 const destination=p=>e(p.site??p.source)
+const link=p=>`href="${destination(p)}"${p.site&&p.chinese?' data-chinese':''}`
 const name=p=>e(p.repo)
 const lead=p=>`<article class="lead" style="--ground:${p.ground[0]};--ground-night:${p.ground[1]};--ink:${p.type.ink.day};--ink-night:${p.type.ink.night};--family:'${p.type.family}';--weight:${p.type.weight-italic(p.type)};${italic(p.type)?'--style:italic;':''}--size:${p.type.size};--spacing:${p.type.spacing}">
-<a href="${destination(p)}"><picture><source srcset="${folder}${p.poster}.night.webp" media="(prefers-color-scheme: dark)"><img src="${folder}${p.poster}.day.webp" alt="${e(p.alt)}" width="960" height="626"></picture><canvas data-lead="${p.poster}" aria-hidden="true"></canvas><h2>${name(p)}</h2><p>${e(p.line)}</p></a>
+<a ${link(p)}><picture><source srcset="${folder}${p.poster}.night.webp" media="(prefers-color-scheme: dark)"><img src="${folder}${p.poster}.day.webp" alt="${e(p.alt)}" width="960" height="626"></picture><canvas data-lead="${p.poster}" aria-hidden="true"></canvas><h2>${name(p)}</h2><p>${e(p.line)}</p></a>
 </article>`
 const poster=p=>{
  const {turn,zoom,shift}=models.get(p.artwork.key),[day,night]=media.get(p.artwork.medium).ground
  return `<article class="poster${p.wide?' wide':''}" style="--ground:${day};--ground-night:${night}">
-<a href="${destination(p)}"><span class="art"><canvas data-art="${e(JSON.stringify({object:p.artwork.key,medium:p.artwork.medium,turn,zoom,shift}))}" aria-hidden="true"></canvas></span><h3>${name(p)}</h3><p>${e(p.line)}</p></a>
+<a ${link(p)}><span class="art"><canvas data-art="${e(JSON.stringify({object:p.artwork.key,medium:p.artwork.medium,turn,zoom,shift}))}" aria-hidden="true"></canvas></span><h3>${name(p)}</h3><p>${e(p.line)}</p></a>
 </article>`
 }
-const entry=p=>`<li id="project-${e(p.repo)}"><h4><a href="${destination(p)}">${name(p)}</a></h4>${p.site?`<a class="source" href="${e(p.source)}">Source<span class="sr-only"> of ${e(p.repo)}</span></a>`:''}<p>${e(p.description)}</p></li>`
+const entry=p=>`<li id="project-${e(p.repo)}"><h4><a ${link(p)}>${name(p)}</a></h4>${p.site?`<a class="source" href="${e(p.source)}">Source<span class="sr-only"> of ${e(p.repo)}</span></a>`:''}<p>${e(p.description)}</p></li>`
 const page=(attributes,top,body)=>`<!doctype html>
 <html lang="en" data-theme="day">
 <head>

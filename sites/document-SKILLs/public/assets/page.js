@@ -33,6 +33,8 @@ choose()
 for (const query of [dark, calm]) query.addEventListener('change', choose)
 addEventListener('storage', choose)
 addEventListener('pageshow', choose)
+// The language a reader picks stays picked.
+for (const link of $$('header a[hreflang]')) link.addEventListener('click', () => { try { localStorage.setItem('aa-language', link.lang.slice(0, 2)) } catch {} })
 
 // Each sheet of card stays while the next one slides over it, once its own end has been seen.
 const heights = new ResizeObserver(entries => { for (const e of entries) e.target.style.setProperty('--tall', `${Math.ceil(e.borderBoxSize[0].blockSize)}px`) })

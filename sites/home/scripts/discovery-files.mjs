@@ -14,6 +14,7 @@ export function renderLlms(catalog, origin) {
       '',
       ...shelf.items.map((project) =>
         `- [${project.repo}](${project.site ?? project.source}): ${project.description}` +
+        (project.site && project.chinese ? ` [In Chinese](${project.site}zh/).` : '') +
         (project.site ? ` [Source](${project.source}).` : ''),
       ),
       '',

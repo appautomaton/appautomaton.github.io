@@ -99,6 +99,8 @@ h3:lang(zh-Hans){letter-spacing:0;line-height:1.35}
 .word>header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;justify-content:space-between;align-items:center;position:relative;z-index:2}
 .word header a{display:inline-block;padding:.6rem 0;text-decoration:none}
 .word header a:hover{text-decoration:underline}
+/* Only readers of Chinese are offered it. */
+.js:not(.reads-chinese) header a[hreflang^=zh]{display:none}
 .name{font-weight:800;font-size:1.25rem;letter-spacing:-.01em}
 nav{display:flex;gap:1.6rem}
 .opening{grid-column:1;padding-top:clamp(2rem,6.5vh,5rem);position:relative;z-index:1}

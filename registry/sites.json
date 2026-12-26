@@ -121,7 +121,8 @@
       },
       "outputDir": ".",
       "pages": [
-        "/latex-arxiv-SKILL/"
+        "/latex-arxiv-SKILL/",
+        "/latex-arxiv-SKILL/zh/"
       ]
     },
     {

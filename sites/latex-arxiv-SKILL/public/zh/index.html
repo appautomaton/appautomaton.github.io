@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-Hans" data-theme="day" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>这篇论文是 agent 写的：给 Claude Code 和 Codex 的 LaTeX 综述论文 skill</title>
+<meta name="description" content="给 Claude Code 和 Codex 用的免费 skill，能用 LaTeX 写综述论文。它先列计划，等你点头才动笔，每引用一篇文献都得先打开原文。页面上有它写的两篇论文。">
+<link rel="canonical" href="https://appautomaton.com/latex-arxiv-SKILL/zh/">
+<link rel="alternate" hreflang="en" href="https://appautomaton.com/latex-arxiv-SKILL/">
+<link rel="alternate" hreflang="zh-Hans" href="https://appautomaton.com/latex-arxiv-SKILL/zh/">
+<link rel="alternate" hreflang="x-default" href="https://appautomaton.com/latex-arxiv-SKILL/">
+<meta name="theme-color" content="#0a50e6">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="这篇论文是 agent 写的">
+<meta property="og:description" content="它只收到两条提示词。翻一翻论文，查一查文献，再写上你的名字。">
+<meta property="og:url" content="https://appautomaton.com/latex-arxiv-SKILL/zh/">
+<meta property="og:image" content="https://appautomaton.com/latex-arxiv-SKILL/assets/social-zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="一份订好的论文，作者栏空着，用荧光笔标了出来，旁边写着“这篇论文是 agent 写的”。">
+<meta name="twitter:card" content="summary_large_image">
+<!-- The @id and isPartOf match the nodes of the App Automaton catalog, so both describe one project. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "@id": "https://appautomaton.com/latex-arxiv-SKILL/#project",
+  "name": "latex-arxiv-SKILL",
+  "alternateName": ["LaTeX arXiv SKILL", "latex arxiv skill", "arXiv Review Paper Harness"],
+  "description": "给 Claude Code 和 Codex 用的免费 skill，能用 LaTeX 写综述论文。它先列计划，等你点头才动笔，每引用一篇文献都得先打开原文。页面上有它写的两篇论文。",
+  "url": "https://appautomaton.com/latex-arxiv-SKILL/",
+  "image": "https://appautomaton.com/latex-arxiv-SKILL/assets/social.jpg",
+  "codeRepository": "https://github.com/appautomaton/latex-arxiv-SKILL",
+  "programmingLanguage": ["Python", "LaTeX"],
+  "license": "https://opensource.org/licenses/MIT",
+  "isPartOf": {"@id": "https://appautomaton.com/#website"},
+  "author": {"@type": "Organization", "name": "App Automaton", "url": "https://appautomaton.com/"}
+}
+</script>
+<script>(()=>{const r=document.documentElement;let t,m;r.classList.add('js');try{t=localStorage.getItem('aa-mode');m=localStorage.getItem('aa-motion')}catch{}r.dataset.theme=t==='light'?'day':t==='dark'?'night':matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';r.dataset.motion=m==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'
+// The poster on the homepage grows into the first screen of this page.
+const carry=(e,url)=>{const v=e.viewTransition;if(!v)return;if(r.dataset.motion==='off'||!url||new URL(url).pathname!=='/'||scrollY>innerHeight)return v.skipTransition();r.classList.add('arriving');v.finished.finally(()=>r.classList.remove('arriving'))}
+addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.url));addEventListener('pageswap',e=>carry(e,e.activation?.entry.url))})()</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a50e6'/%3E%3Cpath d='M8 5h16v22H8z' fill='%23fff'/%3E%3Cpath d='M6 11h20v5H6z' fill='%23fff133'/%3E%3Cpath d='M11 20h10M11 23h7' stroke='%230c0d10' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/tall-modern.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/UncutSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="module" src="../assets/page.js"></script>
+</head>
+<body>
+<a class="skip" href="#install">跳到安装步骤</a>
+
+<main>
+<section class="first" data-page="1" aria-labelledby="title">
+  <canvas hidden aria-hidden="true"></canvas>
+  <header>
+    <a class="name" href="https://github.com/appautomaton/latex-arxiv-SKILL">latex-arxiv-SKILL</a>
+    <nav aria-label="链接">
+      <a href="#install">安装</a>
+      <a href="https://github.com/appautomaton/latex-arxiv-SKILL">GitHub</a>
+      <a href="https://appautomaton.com/">App Automaton</a>
+      <a href="../" hreflang="en" lang="en">English</a>
+    </nav>
+  </header>
+  <div class="words">
+    <h1 id="title">这篇论文<wbr>是 agent <wbr>写的。</h1>
+    <p class="lede">那是一个星期六，它只收到两条提示词。12:43 存好计划，13:58 就编译出了 PDF。全文七页，有四张图、49 篇参考文献，作者栏还空着。</p>
+    <p class="sign"><label for="author">来，把你的名字写上去。</label><input id="author" type="text" placeholder="Author Name(s) TBD" maxlength="48" autocomplete="off" spellcheck="false"></p>
+    <p class="turner"><button type="button" class="back" disabled hidden>往回翻</button><button type="button" class="forth" hidden>翻一页</button><span class="count" role="status">第 1 页，共 7 页</span><a href="../assets/papers/text-to-image.pdf">打开 PDF</a></p>
+  </div>
+  <div class="paper">
+    <div>
+      <img src="../assets/pages/1.webp" width="1224" height="1584" alt="论文第 1 页，共 7 页" draggable="false" fetchpriority="high">
+      <span class="printed" data-author aria-hidden="true">Author Name(s) TBD</span>
+      <span class="staple"></span>
+    </div>
+  </div>
+</section>
+
+<section class="prompts" aria-labelledby="prompts">
+  <h2 id="prompts">提示词<wbr>一共<wbr>就两条。</h2>
+  <ol class="chat">
+    <li class="you"><span class="who">你</span><blockquote><p>写一篇能发 arXiv 的综述，讲现在最好的图像生成模型。</p><p class="original" lang="en">write a review article for arxiv that is about SOTA generative image models</p></blockquote></li>
+    <li><time class="who" datetime="2025-12-27T12:43">12:43</time><p>agent 查完一轮文献，存下一份计划。</p>
+      <a class="file" href="https://github.com/appautomaton/latex-arxiv-SKILL/blob/main/example/v0-single-SKILL/plan/2025-12-27_12-43-32-generative-image-models-review.md"><span class="thumb" aria-hidden="true"><i style="width:70%"></i><i style="width:100%"></i><i style="width:88%"></i><i style="width:96%"></i><i style="width:54%"></i></span><span><b>计划</b>大纲、题目，还有五个要问你的问题</span></a></li>
+    <li class="you"><span class="who">你</span><blockquote><p>题目、主题和要收哪些材料，你觉得怎么合适就怎么定。</p><p class="original" lang="en">I will let you choose the best title and the topics and inclusion of material that you see the best fit</p></blockquote></li>
+    <li><time class="who" datetime="2025-12-27T13:58">13:58</time><p>题目和取舍你都交给了 agent，它就自己定了。</p>
+      <a class="file" href="../assets/papers/text-to-image.pdf"><span class="thumb" aria-hidden="true"><img src="../assets/pages/1.webp" alt="" width="1224" height="1584" loading="lazy" decoding="async"></span><span><b>论文</b>PDF，共七页</span></a></li>
+  </ol>
+</section>
+
+<section class="gate" aria-labelledby="gate-title">
+  <div>
+    <h2 id="gate-title">动笔之前，它得先问你。</h2>
+    <p>范围和大纲要你点头，agent 才动笔。只要这个框还空着，脚本就不会生成任务清单。</p>
+    <p class="ask">把框勾上。</p>
+  </div>
+  <div class="plan" lang="en">
+    <p class="path">plan/2025-12-27_12-43-32-generative-image-models-review.md</p>
+    <p>## Kickoff Gate (must be confirmed before writing)</p>
+    <label>- <input type="checkbox" id="gate" checked> User confirmed scope + outline in chat</label>
+    <p class="printout" role="status">Created issues: issues/2025-12-27_12-43-32-generative-image-models-review.csv</p>
+    <template id="no">error: Kickoff gate is not confirmed in the plan. Edit the plan and check the box '- [x] User confirmed scope + outline in chat' before creating issues.</template>
+    <template id="yes">Created issues: issues/2025-12-27_12-43-32-generative-image-models-review.csv</template>
+  </div>
+  <div class="jobs">
+    <div>
+      <h3>查资料</h3>
+      <ol lang="en">
+        <li style="--n:0"><code>R1</code> Skeleton main.tex (no prose)</li>
+        <li style="--n:1"><code>R2</code> Taxonomy + glossary sources</li>
+        <li style="--n:2"><code>R3</code> Frontier timeline + primary sources</li>
+        <li style="--n:3"><code>R4</code> Benchmarks/metrics survey</li>
+        <li style="--n:4"><code>R5</code> Safety + provenance survey</li>
+        <li style="--n:5"><code>R6</code> Seed ref.bib (verified)</li>
+      </ol>
+    </div>
+    <div>
+      <h3>写作</h3>
+      <ol lang="en">
+        <li style="--n:6"><code>W1</code> Introduction and scope</li>
+        <li style="--n:7"><code>W2</code> Foundations and building blocks</li>
+        <li style="--n:8"><code>W3</code> Diffusion models: DDPM to DiT/flow</li>
+        <li style="--n:9"><code>W4</code> Autoregressive and token-based image generators</li>
+        <li style="--n:10"><code>W5</code> Conditioning, control, personalization, editing</li>
+        <li style="--n:11"><code>W6</code> Frontier systems and practical tradeoffs</li>
+        <li style="--n:12"><code>W7</code> Evaluation, benchmarks, and failure modes</li>
+        <li style="--n:13"><code>W8</code> Safety, provenance, and open problems</li>
+        <li style="--n:14"><code>W9</code> Abstract, keywords, and conclusion</li>
+      </ol>
+    </div>
+    <div>
+      <h3>检查</h3>
+      <ol lang="en">
+        <li style="--n:15"><code>Q1</code> Citations: 100% verified</li>
+        <li style="--n:16"><code>Q2</code> Compile cleanly (latexmk)</li>
+        <li style="--n:17"><code>Q3</code> Layout sanity</li>
+        <li style="--n:18"><code>Q4</code> Figure/table integrity</li>
+        <li style="--n:19"><code>Q5</code> Consistency + terminology</li>
+        <li style="--n:20"><code>Q6</code> Final polish</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="real" aria-labelledby="real">
+  <svg class="threads" aria-hidden="true"></svg>
+  <h2 id="real">参考文献<wbr>都是真的。</h2>
+  <p>语言模型爱编造文献，这是出了名的。所以这个 agent 每引用一篇，都得先上网找到原文，打开看过才行。</p>
+  <p class="key">2026 年 12 月 26 日，我们把两篇论文列出的 118 篇 arXiv 文献全查了一遍。每一篇都存在，第一作者也都对得上。其中四篇后来<mark>改了标题</mark>。</p>
+  <p class="excerpt" lang="en">Token-based approaches instead reduce image generation to sequence modeling over discrete codes, using either autoregressive factorization or masked token prediction <a href="#r8">[8]</a>, <a href="#r15">[15]</a>, <a href="#r16">[16]</a>. While GANs remain competitive for specific domains and high-fidelity unconditional synthesis, recent SOTA for text-to-image is dominated by diffusion and token-based families <a href="#r17">[17]</a>, <a href="#r18">[18]</a>.</p>
+  <p class="from">这段话出自论文第 1 页。顺着线往下，就能找到那五篇文献。</p>
+  <p class="wall" lang="en">
+    <a href="https://arxiv.org/abs/2006.11239">Denoising Diffusion Probabilistic Models</a>.
+    <a href="https://arxiv.org/abs/2207.12598">Classifier-Free Diffusion Guidance</a>.
+    <a href="https://arxiv.org/abs/2112.10752">High-Resolution Image Synthesis with Latent Diffusion Models</a>.
+    <a href="https://arxiv.org/abs/2205.11487">Photorealistic Text-to-Image Diffusion Models with Deep Language Understanding</a>.
+    <a href="https://arxiv.org/abs/1706.08500">GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium</a>.
+    <a href="https://arxiv.org/abs/2104.08718">CLIPScore: A Reference-free Evaluation Metric for Image Captioning</a>.
+    <a href="https://arxiv.org/abs/2210.08402">LAION-5B: An open large-scale dataset for training next generation image-text models</a>.
+    <a href="https://arxiv.org/abs/2202.04200" id="r8">MaskGIT: Masked Generative Image Transformer</a>.
+    <a href="https://arxiv.org/abs/2212.09748">Scalable Diffusion Models with Transformers</a>.
+    <a href="https://arxiv.org/abs/2302.05543">Adding Conditional Control to Text-to-Image Diffusion Models</a>.
+    <a href="https://arxiv.org/abs/2010.02502">Denoising Diffusion Implicit Models</a>.
+    <a href="https://arxiv.org/abs/2206.00927">DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps</a>.
+    <a href="https://arxiv.org/abs/2211.09800">InstructPix2Pix: Learning to Follow Image Editing Instructions</a>.
+    <a href="https://arxiv.org/abs/2011.13456">Score-Based Generative Modeling through Stochastic Differential Equations</a>.
+    <a href="https://arxiv.org/abs/1711.00937" id="r15">Neural Discrete Representation Learning</a>.
+    <a href="https://arxiv.org/abs/2012.09841" id="r16">Taming Transformers for High-Resolution Image Synthesis</a>.
+    <a href="https://arxiv.org/abs/1912.04958" id="r17">Analyzing and Improving the Image Quality of StyleGAN</a>.
+    <a href="https://arxiv.org/abs/2303.05511" id="r18">Scaling up GANs for Text-to-Image Synthesis</a>.
+    <a href="https://arxiv.org/abs/2103.00020">Learning Transferable Visual Models From Natural Language Supervision</a>.
+    <a href="https://arxiv.org/abs/2301.00704">Muse: Text-To-Image Generation via Masked Generative Transformers</a>.
+    <a href="https://arxiv.org/abs/2310.00426">PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis</a>.
+    <a href="https://arxiv.org/abs/2004.05249" id="r22">Sequence Model Design for Code Completion in the Modern IDE</a>.
+    <a href="https://arxiv.org/abs/2206.00364">Elucidating the Design Space of Diffusion-Based Generative Models</a>.
+    <a href="https://arxiv.org/abs/2202.00512">Progressive Distillation for Fast Sampling of Diffusion Models</a>.
+    <a href="https://arxiv.org/abs/2303.01469">Consistency Models</a>.
+    <a href="https://arxiv.org/abs/2310.04378">Latent Consistency Models: Synthesizing High-Resolution Images with Few-Step Inference</a>.
+    <a href="https://arxiv.org/abs/2403.03206">Scaling Rectified Flow Transformers for High-Resolution Image Synthesis</a>.
+    <a href="https://arxiv.org/abs/2403.04692">PixArt-Σ: Weak-to-Strong Training of Diffusion Transformer for 4K Text-to-Image Generation</a>.
+    <a href="https://arxiv.org/abs/2206.10789">Scaling Autoregressive Models for Content-Rich Text-to-Image Generation</a>.
+    <a href="https://arxiv.org/abs/2106.09685">LoRA: Low-Rank Adaptation of Large Language Models</a>.
+    <a href="https://arxiv.org/abs/2208.12242">DreamBooth: Fine Tuning Text-to-Image Diffusion Models for Subject-Driven Generation</a>.
+    <a href="https://arxiv.org/abs/2208.01618">An Image is Worth One Word: Personalizing Text-to-Image Generation using Textual Inversion</a>.
+    <a href="https://arxiv.org/abs/2108.01073">SDEdit: Guided Image Synthesis and Editing with Stochastic Differential Equations</a>.
+    <a href="https://arxiv.org/abs/2208.01626">Prompt-to-Prompt Image Editing with Cross Attention Control</a>.
+    <a href="https://arxiv.org/abs/1904.06991">Improved Precision and Recall Metric for Assessing Generative Models</a>.
+    <a href="https://arxiv.org/abs/2112.10741">GLIDE: Towards Photorealistic Image Generation and Editing with Text-Guided Diffusion Models</a>.
+    <a href="https://arxiv.org/abs/2204.06125">Hierarchical Text-Conditional Image Generation with CLIP Latents</a>.
+    <a href="https://arxiv.org/abs/2305.20030">Tree-Ring Watermarks: Fingerprints for Diffusion Images that are Invisible and Robust</a>.
+    <a href="https://arxiv.org/abs/2305.08694">A Reproducible Extraction of Training Images from Diffusion Models</a>.
+    <a href="https://arxiv.org/abs/2404.00230">Latent Watermark: Inject and Detect Watermarks in Latent Diffusion Space</a>.
+    <a href="https://arxiv.org/abs/2406.12752">Extracting Training Data from Unconditional Diffusion Models</a>.
+    <a href="https://arxiv.org/abs/2310.02664">On Memorization in Diffusion Models</a>.
+    <a href="https://arxiv.org/abs/2405.05846">An Inversion-based Measure of Memorization for Diffusion Models</a>.
+    <a href="https://arxiv.org/abs/1606.03498">Improved Techniques for Training GANs</a>.
+    <a href="https://arxiv.org/abs/1405.0312">Microsoft COCO: Common Objects in Context</a>.
+    <a href="https://arxiv.org/abs/2302.01316">Are Diffusion Models Vulnerable to Membership Inference Attacks?</a>
+    <a href="https://arxiv.org/abs/2306.12983">Towards More Realistic Membership Inference Attacks on Large Diffusion Models</a>.
+    <a href="https://arxiv.org/abs/2305.12502">Watermarking Diffusion Model</a>.
+    <a href="https://arxiv.org/abs/2306.03436">Intellectual Property Protection of Diffusion Models via the Watermark Diffusion Process</a>.
+    <a href="https://arxiv.org/abs/2102.09672">Improved Denoising Diffusion Probabilistic Models</a>.
+    <a href="https://arxiv.org/abs/2102.12092">Zero-Shot Text-to-Image Generation</a>.
+    <a href="https://arxiv.org/abs/2106.12423">Alias-Free Generative Adversarial Networks</a>.
+    <a href="https://arxiv.org/abs/2111.02114">LAION-400M: Open Dataset of CLIP-Filtered 400 Million Image-Text Pairs</a>.
+    <a href="https://arxiv.org/abs/2204.03458">Video Diffusion Models</a>.
+    <a href="https://arxiv.org/abs/2210.02303">Imagen Video: High Definition Video Generation with Diffusion Models</a>.
+    <a href="https://arxiv.org/abs/2311.15127">Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets</a>.
+    <a href="https://arxiv.org/abs/2401.12945">Lumiere: A Space-Time Diffusion Model for Video Generation</a>.
+    <a href="https://arxiv.org/abs/2210.02399">Phenaki: Variable Length Video Generation From Open Domain Textual Description</a>.
+    <a href="https://arxiv.org/abs/2312.14125">VideoPoet: A Large Language Model for Zero-Shot Video Generation</a>.
+    <a href="https://arxiv.org/abs/2410.13720">Movie Gen: A Cast of Media Foundation Models</a>.
+    <a href="https://arxiv.org/abs/2402.15391">Genie: Generative Interactive Environments</a>.
+    <a href="https://arxiv.org/abs/2504.02515">Exploration-Driven Generative Interactive Environments</a>.
+    <a href="https://arxiv.org/abs/2512.12751">GenieDrive: Towards Physics-Aware Driving World Model with 4D Occupancy Guided Video Generation</a>.
+    <a href="https://arxiv.org/abs/2003.08934">NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis</a>.
+    <a href="https://arxiv.org/abs/2308.04079">3D Gaussian Splatting for Real-Time Radiance Field Rendering</a>.
+    <a href="https://arxiv.org/abs/2310.08528">4D Gaussian Splatting for Real-Time Dynamic Scene Rendering</a>.
+    <a href="https://arxiv.org/abs/2210.02747">Flow Matching for Generative Modeling</a>.
+    <a href="https://arxiv.org/abs/2209.03003">Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow</a>.
+    <a href="https://arxiv.org/abs/2307.04725">AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning</a>.
+    <a href="https://arxiv.org/abs/2312.03641">MotionCtrl: A Unified and Flexible Motion Controller for Video Generation</a>.
+    <a href="https://arxiv.org/abs/2303.04761">Video-P2P: Video Editing with Cross-attention Control</a>.
+    <a href="https://arxiv.org/abs/2512.05076">BulletTime: Decoupled Control of Time and Camera Pose for Video Generation</a>.
+    <a href="https://arxiv.org/abs/2506.08015">4DGT: Learning a 4D Gaussian Transformer Using Real-World Monocular Videos</a>.
+    <a href="https://arxiv.org/abs/1812.01717">Towards Accurate Generative Models of Video: A New Metric &amp; Challenges</a>.
+    <a href="https://arxiv.org/abs/2311.17982">VBench: Comprehensive Benchmark Suite for Video Generative Models</a>.
+    <a href="https://arxiv.org/abs/2407.14505">T2V-CompBench: A Comprehensive Benchmark for Compositional Text-to-video Generation</a>.
+    <a href="https://arxiv.org/abs/2503.02341">GRADEO: Towards Human-Like Evaluation for Text-to-Video Generation via Multi-Step Reasoning</a>.
+    <a href="https://arxiv.org/abs/2412.17254"><mark>Enhancing Long Video Generation Consistency without Tuning</mark></a> <i><span lang="zh-Hans">现在叫</span> ViDE: Tuning-Free Video Coherence via Temporal Attention Reweighting and Prompt Blending.</i>
+    <a href="https://arxiv.org/abs/2512.16371"><mark>Factorized Video Generation: Decoupling Scene Construction and Temporal Synthesis in Text-to-Video Diffusion Models</mark></a> <i><span lang="zh-Hans">现在叫</span> Anchored Video Generation: Decoupling Scene Construction and Temporal Synthesis in Text-to-Video Diffusion Models.</i>
+    <a href="https://arxiv.org/abs/2512.12430">Endless World: Real-Time 3D-Aware Long Video Generation</a>.
+    <a href="https://arxiv.org/abs/2511.04675">InfinityStar: Unified Spacetime AutoRegressive Modeling for Visual Generation</a>.
+    <a href="https://arxiv.org/abs/2512.19678">WorldWarp: Propagating 3D Geometry with Asynchronous Video Diffusion</a>.
+    <a href="https://arxiv.org/abs/2512.08931">Astra: General Interactive World Model with Autoregressive Denoising</a>.
+    <a href="https://arxiv.org/abs/2501.03847">Diffusion as Shader: 3D-aware Video Diffusion for Versatile Video Generation Control</a>.
+    <a href="https://arxiv.org/abs/2212.11565">Tune-A-Video: One-Shot Tuning of Image Diffusion Models for Text-to-Video Generation</a>.
+    <a href="https://arxiv.org/abs/2406.16863">FreeTraj: Tuning-Free Trajectory Control in Video Diffusion Models</a>.
+    <a href="https://arxiv.org/abs/2401.10150">Motion-Zero: Zero-Shot Moving Object Control Framework for Diffusion-Based Video Generation</a>.
+    <a href="https://arxiv.org/abs/2411.05003">ReCapture: Generative Video Camera Controls for User-Provided Videos using Masked Video Fine-Tuning</a>.
+    <a href="https://arxiv.org/abs/2503.09151">Reangle-A-Video: 4D Video Generation as Video-to-Video Translation</a>.
+    <a href="https://arxiv.org/abs/2512.17650">Region-Constraint In-Context Generation for Instructional Video Editing</a>.
+    <a href="https://arxiv.org/abs/2512.11792">Structure From Tracking: Distilling Structure-Preserving Motion for Video Generation</a>.
+    <a href="https://arxiv.org/abs/2512.16954">Lights, Camera, Consistency: A Multistage Pipeline for Character-Stable AI Video Stories</a>.
+    <a href="https://arxiv.org/abs/2505.21653">Think Before You Diffuse: Infusing Physical Rules into Video Diffusion</a>.
+    <a href="https://arxiv.org/abs/2512.13290">LINA: Learning INterventions Adaptively for Physical Alignment and Generalization in Diffusion Models</a>.
+    <a href="https://arxiv.org/abs/2510.02284">Learning to Generate Rigid Body Interactions with Video Diffusion Models</a>.
+    <a href="https://arxiv.org/abs/2404.13026">PhysDreamer: Physics-Based Interaction with 3D Objects via Video Generation</a>.
+    <a href="https://arxiv.org/abs/2512.09646">VHOI: Controllable Video Generation of Human-Object Interactions from Sparse Trajectories via Motion Densification</a>.
+    <a href="https://arxiv.org/abs/2512.05094">From Generated Human Videos to Physically Plausible Robot Trajectories</a>.
+    <a href="https://arxiv.org/abs/2512.09406">H2R-Grounder: A Paired-Data-Free Paradigm for Translating Human Interaction Videos into Physically Grounded Robot Videos</a>.
+    <a href="https://arxiv.org/abs/2011.13961">D-NeRF: Neural Radiance Fields for Dynamic Scenes</a>.
+    <a href="https://arxiv.org/abs/2512.19648">4D Gaussian Splatting as a Learned Dynamical System</a>.
+    <a href="https://arxiv.org/abs/2209.14988">DreamFusion: Text-to-3D using 2D Diffusion</a>.
+    <a href="https://arxiv.org/abs/2309.16653">DreamGaussian: Generative Gaussian Splatting for Efficient 3D Content Creation</a>.
+    <a href="https://arxiv.org/abs/2312.17142">DreamGaussian4D: Generative 4D Gaussian Splatting</a>.
+    <a href="https://arxiv.org/abs/2312.13763">Align Your Gaussians: Text-to-4D with Dynamic 3D Gaussians and Composed Diffusion Models</a>.
+    <a href="https://arxiv.org/abs/2405.19957">PLA4D: Pixel-Level Alignments for Text-to-4D Gaussian Splatting</a>.
+    <a href="https://arxiv.org/abs/2504.18318">STP4D: Spatio-Temporal-Prompt Consistent Modeling for Text-to-4D Gaussian Splatting</a>.
+    <a href="https://arxiv.org/abs/2512.10940">OmniView: An All-Seeing Diffusion Model for 3D and 4D View Synthesis</a>.
+    <a href="https://arxiv.org/abs/2512.04315">SyncTrack4D: Cross-Video Motion Alignment and Video Synchronization for Multi-Video 4D Gaussian Splatting</a>.
+    <a href="https://arxiv.org/abs/2512.06774"><mark>RDSplat: Robust Watermarking Against Diffusion Editing for 3D Gaussian Splatting</mark></a> <i><span lang="zh-Hans">现在叫</span> RDSplat: Robust Watermarking for 3D Gaussian Splatting Against 2D and 3D Diffusion Editing.</i>
+    <a href="https://arxiv.org/abs/2511.13704">TiViBench: Benchmarking Think-in-Video Reasoning for Video Generative Models</a>.
+    <a href="https://arxiv.org/abs/2512.09299">VABench: A Comprehensive Benchmark for Audio-Video Generation</a>.
+    <a href="https://arxiv.org/abs/2512.21094">T2AV-Compass: Towards Unified Evaluation for Text-to-Audio-Video Generation</a>.
+    <a href="https://arxiv.org/abs/2512.12090">SPDMark: Selective Parameter Displacement for Robust Video Watermarking</a>.
+    <a href="https://arxiv.org/abs/2512.19048">WaTeRFlow: Watermark Temporal Robustness via Flow Consistency</a>.
+    <a href="https://arxiv.org/abs/2512.10248">RobustSora: De-Watermarked Benchmark for Robust AI-Generated Video Detection</a>.
+    <a href="https://arxiv.org/abs/2512.13281"><mark>Video Reality Test: Can AI-Generated ASMR Videos fool VLMs and Humans?</mark></a> <i><span lang="zh-Hans">现在叫</span> VideoASMR-Bench: Can AI-Generated ASMR Videos Fool VLMs and Humans?</i>
+    <a href="https://arxiv.org/abs/2209.14792">Make-A-Video: Text-to-Video Generation without Text-Video Data</a>.
+  </p>
+  <button type="button" class="all">看全部 118 篇</button>
+</section>
+
+<section class="second" aria-labelledby="second">
+  <h2 id="second">第二篇更长。</h2>
+  <p>它讲的是生成视频和 4D 场景的模型，一共 11 页，有 80 篇参考文献、十张图和 11 张表，图也是 agent 用 LaTeX 画的。前一天晚上定计划，第二天早上编译出 PDF。</p>
+  <p>这 80 篇里有 11 条是网页，比如产品文档。其中讲 Sora 2 的那个，现在已经打不开了。<a href="../assets/papers/video-and-4d-scenes.pdf">打开 PDF</a></p>
+  <ol class="fan" aria-label="第二篇论文的每一页">
+    <li style="--n:0"><a href="../assets/papers/video-and-4d-scenes.pdf#page=1"><img src="../assets/pages/b1.webp" width="612" height="792" alt="第二篇论文的第 1 页" loading="lazy" decoding="async"></a></li>
+    <li style="--n:1"><a href="../assets/papers/video-and-4d-scenes.pdf#page=2"><img src="../assets/pages/b2.webp" width="612" height="792" alt="第二篇论文的第 2 页" loading="lazy" decoding="async"></a></li>
+    <li style="--n:2"><a href="../assets/papers/video-and-4d-scenes.pdf#page=3"><img src="../assets/pages/b3.webp" width="612" height="792" alt="第二篇论文的第 3 页" loading="lazy" decoding="async"></a></li>
+    <li style="--n:3"><a href="../assets/papers/video-and-4d-scenes.pdf#page=4"><img src="../assets/pages/b4.webp" width="612" height="792" alt="第二篇论文的第 4 页" loading="lazy" decoding="async"></a></li>
+    <li style="--n:4"><a href="../assets/papers/video-and-4d-scenes.pdf#page=5"><img src="../assets/pages/b5.webp" width="612" height="792" alt="第二篇论文的第 5 页" loading="lazy" decoding="async"></a></li>
+    <li style="--n:5"><a href="../assets/papers/video-and-4d-scenes.pdf#page=6"><img src="../assets/pages/b6.webp" width="612" height="792" alt="第二篇论文的第 6 页" loading="lazy" decoding="async"></a></li>
+    <li style="--n:6"><a href="../assets/papers/video-and-4d-scenes.pdf#page=7"><img src="../assets/pages/b7.webp" width="612" height="792" alt="第二篇论文的第 7 页" loading="lazy" decoding="async"></a></li>
+    <li style="--n:7"><a href="../assets/papers/video-and-4d-scenes.pdf#page=8"><img src="../assets/pages/b8.webp" width="612" height="792" alt="第二篇论文的第 8 页" loading="lazy" decoding="async"></a></li>
+    <li style="--n:8"><a href="../assets/papers/video-and-4d-scenes.pdf#page=9"><img src="../assets/pages/b9.webp" width="612" height="792" alt="第二篇论文的第 9 页" loading="lazy" decoding="async"></a></li>
+    <li style="--n:9"><a href="../assets/papers/video-and-4d-scenes.pdf#page=10"><img src="../assets/pages/b10.webp" width="612" height="792" alt="第二篇论文的第 10 页" loading="lazy" decoding="async"></a></li>
+    <li style="--n:10"><a href="../assets/papers/video-and-4d-scenes.pdf#page=11"><img src="../assets/pages/b11.webp" width="612" height="792" alt="第二篇论文的第 11 页" loading="lazy" decoding="async"></a></li>
+  </ol>
+</section>
+
+<section class="before" aria-labelledby="before">
+  <h2 id="before">签名之前，先读一遍。</h2>
+  <div>
+    <p>文献是真的，也可能用错了地方。看第一篇里的 <a href="#r22">[22]</a>，它讲的是代码补全，却被用来解释大图为什么生成得慢。</p>
+    <p>这两篇论文都没有经过同行评审，里面的说法我们也没有逐条核对。这一步得你来。</p>
+    <p>arXiv 规定，署名的人要<a href="https://info.arxiv.org/help/moderation/index.html">对全文负责</a>，不管文字是怎么写出来的。AI 参与得多，要在文中说明。AI 也不能当作者。</p>
+    <p>从 2025 年 10 月起，向 arXiv 投计算机科学的综述，得<a href="https://blog.arxiv.org/2025/10/31/attention-authors-updated-practice-for-review-articles-and-position-papers-in-arxiv-cs-category/">附上证明</a>，说明它已经通过同行评审，也被期刊或会议接收了。</p>
+  </div>
+</section>
+
+<section class="yours" id="install" aria-labelledby="yours">
+  <h2 id="yours">这两篇<wbr>只是<wbr>抛砖引玉，<wbr>好论文<wbr>等你来写。</h2>
+  <div>
+    <h3>开始写一篇</h3>
+    <p>在这个文件夹里打开 Claude Code 或 Codex，告诉它题目，让它写一篇综述。</p>
+    <pre><code id="commands">git clone https://github.com/appautomaton/latex-arxiv-SKILL.git
+cd latex-arxiv-SKILL
+claude</code></pre>
+    <button type="button" class="copy" data-copy="#commands" hidden>复制命令</button>
+    <p>电脑上要有 Python 3.8 或更新的版本，还要有 <code>pdflatex</code> 和 <code>bibtex</code>。装了 <code>latexmk</code> 的话，编译脚本会自动用它。agent 也得能上网搜索。</p>
+    <p>手上已经有论文的话，也可以只让它检查参考文献，别的地方它不会动。</p>
+  </div>
+  <div>
+    <h3>让它按你的想法写</h3>
+    <p>这个 skill 基本都是纯文本。改掉下面这几个文件，它写出来的论文就不一样了。</p>
+    <dl class="files">
+      <div><dt><a href="https://github.com/appautomaton/latex-arxiv-SKILL/blob/main/.codex/skills/arxiv-paper-writer/assets/template/main.template.tex">main.template.tex</a></dt><dd>章节和版式，现在是 IEEE 双栏。</dd></div>
+      <div><dt><a href="https://github.com/appautomaton/latex-arxiv-SKILL/blob/main/.codex/skills/arxiv-paper-writer/assets/paper-plan-template.md">paper-plan-template.md</a></dt><dd>它怎么列计划，会问你什么。</dd></div>
+      <div><dt><a href="https://github.com/appautomaton/latex-arxiv-SKILL/blob/main/.codex/skills/arxiv-paper-writer/references/writing-style.md">writing-style.md</a></dt><dd>句子该怎么写。</dd></div>
+      <div><dt><a href="https://github.com/appautomaton/latex-arxiv-SKILL/blob/main/.codex/skills/arxiv-paper-writer/references/visual-templates.md">visual-templates.md</a></dt><dd>画哪些图和表。</dd></div>
+    </dl>
+  </div>
+  <p class="byline" aria-hidden="true">下一篇论文的作者是 <span data-author>Author Name(s) TBD</span></p>
+  <footer>
+    <p>这个 skill 以 <a href="https://github.com/appautomaton/latex-arxiv-SKILL/blob/main/LICENSE">MIT 许可证</a>开源。西文标题用的是 Dunhill，它是高德纳设计的 Computer Modern 里特别瘦高的一款。中文标题用的是朱雀仿宋，西文正文用的是 Kasper Nordkvist 设计的 Uncut Sans。</p>
+    <p><a href="https://appautomaton.com/">App Automaton 的其他项目</a></p>
+  </footer>
+</section>
+</main>
+</body>
+</html>

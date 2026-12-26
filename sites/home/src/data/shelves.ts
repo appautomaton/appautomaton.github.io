@@ -33,6 +33,8 @@ export type Placement = {
       matches case-insensitively, and an entry that adds no new string only
       dilutes the ones that do. */
   alsoKnownAs?: string[]
+  /** Its page also has a Chinese edition, at `zh/` under the page. */
+  chinese?: boolean
   /** Why this project ships without a page of its own. Set it only when that
       is a decision rather than a to-do: an exhibit with no page and no reason
       here reads exactly like one that forgot to publish, and the sync step
@@ -73,6 +75,7 @@ export const shelves: Shelf[] = [
         chips: ['uv', 'PEP 723'],
         span: 5,
         alsoKnownAs: ['Document SKILLs', 'document skills'],
+        chinese: true,
       },
       {
         repo: 'presentation',
@@ -104,15 +107,16 @@ export const shelves: Shelf[] = [
       },
       {
         repo: 'latex-arxiv-SKILL',
-        line: 'Review papers with every citation checked',
+        line: 'Two prompts, a seven-page review paper',
         description:
-          'Turns a topic into an arXiv-ready ML review paper. Gated literature discovery, every citation verified, compiled to a two-column IEEEtran PDF.',
+          'Writes a complete review paper in LaTeX. It plans first, waits for your approval, and opens every source before it cites it.',
         chips: ['arXiv', 'IEEEtran'],
         span: 3,
-        /* Its own page titles itself `arXiv Review Paper Harness`, which shares
+        /* Its README is titled `arXiv Review Paper Harness`, which shares
            no substring with the repository name. Carrying that here is what
            lets the two records resolve to one project. */
         alsoKnownAs: ['LaTeX arXiv SKILL', 'latex arxiv skill', 'arXiv Review Paper Harness'],
+        chinese: true,
       },
     ],
   },
