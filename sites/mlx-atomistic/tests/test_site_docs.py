@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from check_site import check_links, check_routes, check_search  # noqa: E402
 from pages import write_pages  # noqa: E402
-from sync_site_docs import published_guides, render, site_link  # noqa: E402
+from sync_site_docs import _summary, published_guides, render, site_link  # noqa: E402
 
 
 class FolderTestCase(TestCase):
@@ -98,6 +98,20 @@ class GuideTests(FolderTestCase):
             render(broken, project=self.root, guides=guides)
         with self.assertRaisesRegex(ValueError, "must start with one H1"):
             render(untitled, project=self.root, guides=guides)
+
+
+    def test_a_guide_is_described_by_its_own_opening(self):
+        cases = {
+            "Relax `ions` with [ASE](./ase.md). Then stop.\n\nMore.": "Relax ions with ASE. Then stop.",
+            "Date: 2026-07-15\n\n## Scope\n\nTimes one step.": "Times one step.",
+            "Engine: `reference`. Times one step.": "Times one step.",
+            "`source` Times one step.": "Times one step.",
+            "| a |\n|---|\n\n- item": "",
+        }
+        for body, expected in cases.items():
+            with self.subTest(body=body):
+                self.assertEqual(_summary(body), expected)
+        self.assertLessEqual(len(_summary("word " * 100)), 201)
 
 
 class WritePagesTests(FolderTestCase):

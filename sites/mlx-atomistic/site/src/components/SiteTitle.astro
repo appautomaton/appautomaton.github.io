@@ -1,0 +1,10 @@
+---
+import Mark from "./Mark.astro";
+
+const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+---
+
+<a href={siteTitleHref} class="site-title sl-flex">
+  <Mark />
+  <span translate="no">{siteTitle}</span>
+</a>
