@@ -13,8 +13,9 @@ agent left open as "Author Name(s) TBD". The highlighter marks what is open or h
   repeats them word for word. The times are `created_at` in the plan and the date in the PDF.
 - The first paper lists 53 papers and cites 49 of them. The second lists 81 sources and cites 80.
   70 of the 81 are on arXiv and 11 are web pages. Together that is 118 different arXiv papers.
-- On 26 December 2026 all 118 were looked up through the arXiv API. Every title and first author
-  matched, except for three papers whose authors have changed the title. The page shows both
+- On 26 December 2026 all 118 were looked up through the arXiv API. Every first author
+  matched. Four papers have a new title now. Compare titles letter by letter, because one of them
+  changed only its first word. The page shows both
   titles. One of the 11 web pages was gone. When you check again, change the date on the page.
 - Reference 22 of the first paper is the wrong source. The key in `ref.bib` is `chen2020imagegpt`,
   but the entry is a paper about code completion. The page says so on purpose.
