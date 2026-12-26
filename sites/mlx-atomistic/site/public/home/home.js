@@ -74,8 +74,8 @@ async function start() {
   ])
   const plates = [...document.querySelectorAll('canvas[data-shape]')]
   let palette = readPalette(), rooms, layout, visible = true
-  let tilt = .9, spin = .3, turning = [0, 0], held = null, touch = [0, 0, 0], wanted = 0
-  let painted = '', time = 0, energy = still ? 0 : 1, gather = still ? 1 : 0, last = 0, request = 0
+  let tilt = .9, spin = .3, turning = [0, 0], held = null, dragged = false, touch = [0, 0, 0], wanted = 0
+  let painted = '', time = 0, energy = still ? 0 : 1, gather = still ? 1 : 0, last = 0, due = 0, request = 0
 
   function arrange() {
     const wide = canvas.clientWidth, high = canvas.clientHeight
@@ -96,22 +96,32 @@ async function start() {
     }
   }
 
+  // Calm water gets thirty pictures a second on any screen, and a hand that turns the protein sixty.
+  // The beat keeps its own time, so that other refresh rates get as many on average. A screen
+  // is never exact, so a picture may come two milliseconds early.
+  const early = 2
   function frame(now) {
-    const passed = last ? Math.min((now - last) / 1000, .1) : 0
-    // Calm water needs no more than thirty pictures a second. A hand on it gets them all.
-    if (last && !held && passed < .03) { request = requestAnimationFrame(frame); return }
+    if (!visible || document.hidden) { request = last = 0; return }
+    const beat = 1000 / (dragged ? 60 : 30)
+    if (now < due - early) { request = requestAnimationFrame(frame); return }
+    due = now - due > beat ? now + beat : due + beat
+    const gap = last ? now - last : 0, passed = (gap < 100 ? gap : beat) / 1000
     last = now
     time += passed * energy * 1.5
     energy *= Math.exp(-passed / 4)
     gather += (1 - gather) * (1 - Math.exp(-passed * 2.2))
     touch[2] += (wanted - touch[2]) * (1 - Math.exp(-passed * 7))
-    if (!held) turning = turning.map(value => value * Math.exp(-passed * 4))
-    spin += turning[0] * passed
-    tilt = Math.max(-1.3, Math.min(1.3, tilt + turning[1] * passed))
+    // A hand that holds still stops the turn. A hand that lets go passes it on.
+    if (!dragged) turning = turning.map(value => value * Math.exp(-passed * (held ? 12 : 4)))
+    if (!held) {
+      spin += turning[0] * passed
+      tilt = Math.max(-1.3, Math.min(1.3, tilt + turning[1] * passed))
+    }
+    dragged = false
     paintPlates()
     scene.draw({time, tilt, spin, gather, touch, palette, dry: rooms, ...layout})
     // Once everything has come to rest the page draws nothing at all.
-    const moving = energy > .03 || 1 - gather > .002 || Math.abs(touch[2] - wanted) > .01 || Math.hypot(...turning) > .01 || held
+    const moving = energy > .03 || 1 - gather > .002 || Math.abs(touch[2] - wanted) > .01 || Math.hypot(...turning) > .01
     request = moving && visible && !document.hidden ? requestAnimationFrame(frame) : 0
     if (!request) last = 0
   }
@@ -127,12 +137,14 @@ async function start() {
   const local = event => { const box = canvas.getBoundingClientRect(); return [event.clientX - box.left, event.clientY - box.top] }
   stage.addEventListener('pointermove', event => {
     if (held) {
-      const step = [(event.clientX - held[0]) * .006, (event.clientY - held[1]) * .006]
+      const step = [(event.clientX - held[0]) * .012, (event.clientY - held[1]) * .012]
       const seconds = Math.max((event.timeStamp - held[2]) / 1000, .008)
       spin += step[0]
       tilt = Math.max(-1.3, Math.min(1.3, tilt + step[1]))
-      turning = step.map(value => Math.max(-3, Math.min(3, value / seconds)))
+      turning = step.map(value => Math.max(-3, Math.min(3, value / seconds / 2)))
       held = [event.clientX, event.clientY, event.timeStamp]
+      dragged = true
+      due = Math.min(due, last + 1000 / 60 + early)
     } else if (event.pointerType === 'mouse' && !still) {
       [touch[0], touch[1]] = local(event)
       wanted = 1
