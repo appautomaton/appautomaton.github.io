@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Studio</title>
+<style>body{margin:0;font:14px system-ui}canvas{display:block;max-width:100%;height:auto}</style>
+<script type="module">
+// index.html?p=contract&scale=600&night takes one picture. `save(quality)` returns it as WebP.
+import {cutout} from './studio.js'
+import {scenes} from './scenes.js'
+const q = new URLSearchParams(location.search), name = q.get('p'), scene = scenes[name], night = q.has('night')
+const scale = Number(q.get('scale') ?? 600), [l, b, r, t] = scene.view
+document.body.style.background = {contract: ['#ffce00', '#571549'], strip: ['#f8f5f0', '#ffd9b5'], form: ['#4fc39c', '#4a53b8'], tick: ['#7fdcbb', '#7f8cf0'], fan: ['#ff5fa2', '#7a1f63']}[name][+night]
+const picture = await cutout({...scene, scale, aim: [(l + r) / 2, (b + t) / 2]}, Math.round((r - l) * scale), Math.round((t - b) * scale), night, scene.shade[night ? 'night' : 'day'])
+document.body.append(picture)
+window.save = quality => picture.toDataURL('image/webp', quality)
+document.title = `ready ${picture.width} ${picture.height}`
+</script>

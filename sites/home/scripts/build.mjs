@@ -87,7 +87,11 @@ const head=(title,desc,canonical=rootUrl)=>`<meta charset="utf-8">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${touch.url}" sizes="180x180">
 <link rel="preload" href="assets/fonts/UncutSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<script>(()=>{const r=document.documentElement;let t,m;try{t=localStorage.getItem('aa-mode');m=localStorage.getItem('aa-motion')}catch{}r.dataset.theme=t==='light'?'day':t==='dark'?'night':matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';r.dataset.motion=m==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'})()</script>
+<script>(()=>{const r=document.documentElement;let t,m;try{t=localStorage.getItem('aa-mode');m=localStorage.getItem('aa-motion')}catch{}r.dataset.theme=t==='light'?'day':t==='dark'?'night':matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';r.dataset.motion=m==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'
+// A poster grows into the page of its project and shrinks back on the way home. This stands here
+// because a page that opens fresh is shown before its modules run.
+const carry=(e,url)=>{const v=e.viewTransition;if(!v)return;const a=r.dataset.motion==='on'&&url&&[...document.links].find(a=>url.startsWith(a.href)&&a.querySelector('canvas')),f=a&&(a.querySelector('.art')??a),b=f&&f.getBoundingClientRect();if(!b||b.bottom<0||b.top>innerHeight)return v.skipTransition();f.style.viewTransitionName='poster';v.finished.finally(()=>{f.style.viewTransitionName=''})}
+addEventListener('pageswap',e=>carry(e,e.activation?.entry.url));addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.url))})()</script>
 <link rel="stylesheet" href="${style.url}">`
 
 const destination=p=>e(p.site??p.source)

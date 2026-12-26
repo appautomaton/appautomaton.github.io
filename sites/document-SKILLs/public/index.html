@@ -1,24 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="day" data-motion="on">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Document Skills for Claude Code and Codex</title>
-<meta name="description" content="Four self-contained skills that let coding agents fill PDF forms, redline Word documents, build PowerPoint decks, and recalculate Excel formulas.">
-<!-- The custom domain is what serves this page; appautomaton.github.io answers
-     every request for it with a redirect here. Naming the redirect as the page's
-     own address asks a crawler to resolve a contradiction, and sends every
-     link-preview scraper that reads og:url literally through an extra hop. -->
+<title>Word, Excel, PDF and PowerPoint skills for Claude Code and Codex</title>
+<meta name="description" content="Four free skills that let Claude Code and Codex edit Word with tracked changes, keep Excel formulas live, fill in PDF forms and build PowerPoint slides.">
 <link rel="canonical" href="https://appautomaton.com/document-SKILLs/">
-
-<meta property="og:title" content="Document Skills for Claude Code and Codex">
-<meta property="og:description" content="Your agent can edit Office documents. PDF, Word, PowerPoint, and Excel skills, installable in two commands.">
-<meta property="og:url" content="https://appautomaton.com/document-SKILLs/">
+<link rel="alternate" hreflang="en" href="https://appautomaton.com/document-SKILLs/">
+<link rel="alternate" hreflang="zh-Hans" href="https://appautomaton.com/document-SKILLs/zh/">
+<link rel="alternate" hreflang="x-default" href="https://appautomaton.com/document-SKILLs/">
+<meta name="theme-color" content="#ffce00">
 <meta property="og:type" content="website">
-
-<!-- The @id and isPartOf match the nodes the App Automaton catalog publishes,
-     so the two graphs describe one entity rather than two that resemble
-     each other. -->
+<meta property="og:title" content="Your agent can edit Office documents">
+<meta property="og:description" content="Four free skills for Claude Code and Codex. Accept and reject real tracked changes, drag a folded spreadsheet and fill in a form on the page.">
+<meta property="og:url" content="https://appautomaton.com/document-SKILLs/">
+<meta property="og:image" content="https://appautomaton.com/document-SKILLs/assets/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A paper contract on a yellow table. Orange strips of paper carry the words that the agent changed.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- The @id and isPartOf match the nodes of the App Automaton catalog, so both describe one project. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -26,370 +27,213 @@
   "@id": "https://appautomaton.com/document-SKILLs/#project",
   "name": "document-SKILLs",
   "alternateName": ["Document SKILLs", "document skills"],
-  "description": "Four self-contained skills that let coding agents fill PDF forms, redline Word documents, build PowerPoint decks, and recalculate Excel formulas. Runs on uv with PEP 723, no virtualenv.",
+  "description": "Four skills that let coding agents edit Word documents with tracked changes, build and recalculate Excel workbooks, fill in PDF forms and make PowerPoint slides that stay editable.",
   "url": "https://appautomaton.com/document-SKILLs/",
+  "image": "https://appautomaton.com/document-SKILLs/assets/social.jpg",
   "codeRepository": "https://github.com/appautomaton/document-SKILLs",
-  "programmingLanguage": "Python",
+  "programmingLanguage": ["Python", "JavaScript"],
   "license": "https://opensource.org/licenses/MIT",
-  "isPartOf": { "@id": "https://appautomaton.com/#website" },
-  "author": {
-    "@type": "Organization",
-    "name": "App Automaton",
-    "url": "https://appautomaton.com/"
-  }
+  "isPartOf": {"@id": "https://appautomaton.com/#website"},
+  "author": {"@type": "Organization", "name": "App Automaton", "url": "https://appautomaton.com/"}
 }
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 2h14l6 6v22H6z' fill='%23FCFCFA' stroke='%231C1B18' stroke-width='2'/%3E%3Cpath d='M20 2v6h6' fill='none' stroke='%231C1B18' stroke-width='2'/%3E%3Cpath d='M10 16h12M10 21h12' stroke='%23B42318' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --paper: #FCFCFA;
-    --ink: #1C1B18;
-    --ink-soft: #55534E;
-    --rule: #E4E2DC;
-    --mark: #B42318;
-    --chip-bg: #F4F3EF;
-    --pdf: #B30B00;
-    --docx: #185ABD;
-    --pptx: #C43E1C;
-    --xlsx: #107C41;
-    --serif: "Source Serif 4", Georgia, serif;
-    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --paper: #15171A;
-      --ink: #E9E7E2;
-      --ink-soft: #A5A29B;
-      --rule: #2C2F33;
-      --mark: #E5675A;
-      --chip-bg: #1E2125;
-      --pdf: #F0655A;
-      --docx: #6FA3EC;
-      --pptx: #E98A6B;
-      --xlsx: #4FBE82;
-    }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--serif);
-    font-size: 1.0625rem;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--mark); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  a:hover { text-decoration-thickness: 2px; }
-  a:focus-visible, pre:focus-visible {
-    outline: 2px solid var(--mark);
-    outline-offset: 3px;
-    border-radius: 2px;
-  }
-  main { max-width: 76rem; margin: 0 auto; padding: 0 1.5rem 4rem; }
-
-  /* Each row is document column + margin-comment rail, like a page under review */
-  .row {
-    display: grid;
-    grid-template-columns: minmax(0, 44rem) 15rem;
-    justify-content: center;
-    column-gap: 4rem;
-  }
-  .row > div, ol.setup li > div { min-width: 0; }
-  .note {
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    line-height: 1.55;
-    color: var(--ink-soft);
-    border-left: 2px solid var(--mark);
-    padding: 0.35rem 0 0.35rem 0.75rem;
-    margin-top: 0.5rem;
-    align-self: start;
-  }
-  .note b { color: var(--ink); font-weight: 500; }
-  @media (max-width: 68rem) {
-    .row { grid-template-columns: minmax(0, 44rem); }
-    .note { margin: 0.75rem 0 0; max-width: 30rem; }
-  }
-
-  header.masthead {
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    color: var(--ink-soft);
-    padding: 1.4rem 0 0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 1rem;
-    max-width: 63rem;
-    margin: 0 auto;
-  }
-  header.masthead a { color: var(--ink-soft); overflow-wrap: anywhere; }
-
-  .row.hero { padding-top: 4.5rem; }
-  h1 {
-    font-size: clamp(2.1rem, 5.4vw, 3.4rem);
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.015em;
-    margin: 0 0 1.4rem;
-  }
-  /* Tracked-change marks: strike draws first, insertion underlines after */
-  del, ins {
-    text-decoration: none;
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-  }
-  del {
-    color: var(--ink-soft);
-    background-image: linear-gradient(to top, transparent 46%, var(--mark) 46%, var(--mark) 54%, transparent 54%);
-  }
-  ins {
-    color: var(--mark);
-    background-image: linear-gradient(to top, var(--mark) 0, var(--mark) 7%, transparent 7%);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    del, ins { animation: draw 0.45s ease-out backwards; }
-    del { animation-delay: 0.5s; }
-    ins { animation-delay: 1.0s; }
-    @keyframes draw {
-      from { background-size: 0% 100%; }
-      to   { background-size: 100% 100%; }
-    }
-    ins { color: var(--mark); transition: none; }
-  }
-  .lede { font-size: 1.2rem; color: var(--ink-soft); max-width: 38rem; margin: 0 0 2.2rem; }
-
-  pre {
-    font-family: var(--mono);
-    font-size: 0.86rem;
-    line-height: 1.7;
-    background: var(--chip-bg);
-    border: 1px solid var(--rule);
-    border-radius: 6px;
-    padding: 1rem 1.25rem;
-    overflow-x: auto;
-    margin: 0;
-  }
-  pre .p { color: var(--ink-soft); user-select: none; }
-  .caption {
-    font-family: var(--mono);
-    font-size: 0.74rem;
-    color: var(--ink-soft);
-    margin: 0.6rem 0 0;
-  }
-
-  h2 {
-    font-size: 0.8rem;
-    font-family: var(--mono);
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    border-top: 1px solid var(--rule);
-    padding-top: 1.1rem;
-    margin: 4rem 0 1.6rem;
-  }
-
-  ul.skills { list-style: none; margin: 0; padding: 0; }
-  ul.skills li {
-    display: grid;
-    grid-template-columns: 5.4rem 1fr;
-    gap: 1.25rem;
-    padding: 1.05rem 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  ul.skills li:last-child { border-bottom: none; }
-  .chip {
-    font-family: var(--mono);
-    font-size: 0.8rem;
-    font-weight: 500;
-    align-self: start;
-    margin-top: 0.2rem;
-    white-space: nowrap;
-  }
-  .chip::before {
-    content: "";
-    display: inline-block;
-    width: 0.55em; height: 0.55em;
-    border-radius: 1px;
-    margin-right: 0.5em;
-    background: var(--c, var(--ink));
-  }
-  ul.skills p { margin: 0; }
-  ul.skills p b { font-weight: 600; }
-
-  ol.setup { list-style: none; margin: 0; padding: 0; counter-reset: step; }
-  ol.setup li {
-    counter-increment: step;
-    display: grid;
-    grid-template-columns: 2.2rem 1fr;
-    gap: 1rem;
-    padding: 0.9rem 0;
-  }
-  ol.setup li::before {
-    content: counter(step) ".";
-    font-family: var(--mono);
-    font-size: 0.9rem;
-    color: var(--mark);
-    padding-top: 0.15rem;
-  }
-  ol.setup p { margin: 0 0 0.6rem; }
-  ol.setup pre { margin-top: 0.4rem; }
-
-  .prose p { margin: 0 0 1.1rem; max-width: 40rem; }
-  .prose code, li code {
-    font-family: var(--mono);
-    font-size: 0.85em;
-    background: var(--chip-bg);
-    border: 1px solid var(--rule);
-    border-radius: 3px;
-    padding: 0.08em 0.35em;
-    white-space: nowrap;
-  }
-
-  footer {
-    border-top: 1px solid var(--rule);
-    margin-top: 4.5rem;
-    padding: 1.4rem 0 0.5rem;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    color: var(--ink-soft);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.6rem;
-  }
-  footer a { color: var(--ink-soft); }
-</style>
+<script>(()=>{const r=document.documentElement;let t,m;r.classList.add('js');try{t=localStorage.getItem('aa-mode');m=localStorage.getItem('aa-motion')}catch{}r.dataset.theme=t==='light'?'day':t==='dark'?'night':matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';r.dataset.motion=m==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'
+// The poster on the homepage grows into the first sheet of this page.
+const carry=(e,url)=>{const v=e.viewTransition;if(!v)return;if(r.dataset.motion==='off'||!url||new URL(url).pathname!=='/'||scrollY>innerHeight)return v.skipTransition();r.classList.add('arriving');v.finished.finally(()=>r.classList.remove('arriving'))}
+addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.url));addEventListener('pageswap',e=>carry(e,e.activation?.entry.url))})()</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffce00'/%3E%3Cpath d='M8 5h12l5 5v17H8z' fill='%23f8f5f0'/%3E%3Cpath d='M20 5v5h5z' fill='%23d9d2c6'/%3E%3Cpath d='M4 15h24v6H4z' fill='%23ff6414'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/savate.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="module" src="assets/page.js"></script>
 </head>
 <body>
-<header class="masthead">
-  <span>document-SKILLs</span>
-  <a href="https://github.com/appautomaton/document-SKILLs">github.com/appautomaton/document-SKILLs</a>
-</header>
+<a class="skip" href="#skills">Skip to the skills</a>
+
 <main>
+<section class="card word" aria-labelledby="title">
+  <header>
+    <a class="name" href="https://github.com/appautomaton/document-SKILLs">document-SKILLs</a>
+    <nav aria-label="Links">
+      <a href="#install">Install</a>
+      <a href="https://github.com/appautomaton/document-SKILLs">GitHub</a>
+      <a href="https://appautomaton.com/">App Automaton</a>
+      <a href="zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+    </nav>
+  </header>
 
-  <div class="row hero">
-    <div>
-      <h1>Your agent <del>can&rsquo;t</del> <ins>can</ins> edit Office&nbsp;documents.</h1>
-      <p class="lede">Four self-contained skills that teach Claude&nbsp;Code and Codex to fill PDF forms, redline Word documents, build PowerPoint decks, and recalculate Excel formulas.</p>
-      <pre tabindex="0"><span class="p">&gt; </span>/plugin marketplace add appautomaton/document-SKILLs
-<span class="p">&gt; </span>/plugin install document-skills@appautomaton-skills</pre>
-      <p class="caption">Claude Code plugin installation. System tools and per-skill dependencies are still required. For a local checkout, follow the setup below.</p>
-    </div>
-    <aside class="note"><b>tracked changes</b><br>the docx skill produces real redlines, the kind that survive review in Word</aside>
+  <div class="opening">
+    <h1 id="title">Your agent <span class="swap"><del aria-hidden="true">can’t</del> <ins>can</ins></span> edit Office documents.</h1>
+    <p class="lede">With these four skills, Claude Code and Codex can mark up a contract, recalculate a workbook, fill in a PDF form and build slides you can still edit.</p>
+    <p class="ask">Here is a contract that Claude has marked up. Accept or reject its changes.</p>
   </div>
 
-  <div class="row">
-    <div>
-      <h2>The skills</h2>
-      <ul class="skills">
-        <li>
-          <span class="chip" style="--c: var(--pdf)">.pdf</span>
-          <p><b>Read, build, and fill.</b> Extract text and tables, merge and split, create from scratch, OCR scanned pages, and fill forms two ways: native form fields, or drawn annotations validated against a rendered image.</p>
-        </li>
-        <li>
-          <span class="chip" style="--c: var(--docx)">.docx</span>
-          <p><b>Write and redline.</b> Create documents from JavaScript, edit the raw OOXML, add comments, and produce genuine tracked changes for legal and academic review.</p>
-        </li>
-        <li>
-          <span class="chip" style="--c: var(--pptx)">.pptx</span>
-          <p><b>Design and rearrange.</b> Build decks from HTML with pixel-accurate positioning, reorder and edit existing slides, and render thumbnails so the agent can check its own work.</p>
-        </li>
-        <li>
-          <span class="chip" style="--c: var(--xlsx)">.xlsx</span>
-          <p><b>Model and recalculate.</b> Create and edit spreadsheets while preserving formulas, then recalculate through headless LibreOffice and get back every <code>#REF!</code> and <code>#DIV/0!</code> by cell address.</p>
-        </li>
-      </ul>
+  <div class="contract" data-term="open" data-clause="open">
+    <div class="sheet" lang="en">
+      <p class="heading"><b lang="zh-Hans">供货合同</b><span>Supply agreement</span></p>
+      <div class="clause" data-change="term">
+        <p lang="zh-Hans" class="zh">本合同期限为<span class="swap"><del><span class="unseen">删去 </span><span>30</span></del><ins><span class="unseen">插入 </span><span>45</span></ins></span>天。</p>
+        <p>The <i><span class="swap"><del><span class="unseen">deleted: </span><span>term</span></del><ins><span class="unseen">inserted: </span><span>period</span></ins></span></i> is <span class="swap"><del><span class="unseen">deleted: </span><span>30</span></del><ins><span class="unseen">inserted: </span><span>45</span></ins></span> days.</p>
+        <div class="note" role="group" aria-label="Change to the term">
+          <p><b>Claude</b> <span class="what">changed 30 days to 45 days</span></p>
+          <button type="button" data-answer="accepted">Accept</button><button type="button" data-answer="rejected">Reject</button><button type="button" data-answer="open" hidden>Undo</button>
+        </div>
+      </div>
+      <div class="clause">
+        <p lang="zh-Hans" class="zh">运费由卖方承担。</p>
+        <p>The Seller pays for shipping.</p>
+      </div>
+      <div class="clause" data-change="clause">
+        <div class="fold"><div>
+          <p lang="zh-Hans" class="zh"><del><span class="unseen">删去 </span>卖方可随时涨价，无须通知。</del></p>
+          <p><del><span class="unseen">deleted: </span>The Seller may raise prices at any time without notice.</del></p>
+        </div></div>
+        <div class="note" role="group" aria-label="Deleted clause">
+          <p><b>Claude</b> <span class="what">deleted this clause</span></p>
+          <button type="button" data-answer="accepted">Accept</button><button type="button" data-answer="rejected">Reject</button><button type="button" data-answer="open" hidden>Undo</button>
+        </div>
+      </div>
+      <div class="clause">
+        <p lang="zh-Hans" class="zh">双方各执一份。</p>
+        <p>Each party keeps one copy.</p>
+      </div>
+      <p class="spoken" role="status" aria-live="polite"></p>
     </div>
-    <aside class="note"><b>self-contained</b><br>each skill folder carries its scripts, reference docs, and the ECMA-376 schemas it validates against</aside>
   </div>
 
-  <div class="row">
-    <div>
-      <h2 id="setup">Set up a local checkout</h2>
-      <p>This walkthrough uses macOS with Git and Homebrew installed. For Linux system packages, see the <a href="https://github.com/appautomaton/document-SKILLs#dependencies">repository dependencies</a>.</p>
-      <ol class="setup">
-        <li>
-          <div>
-            <p>Clone the repository and enter it. The remaining commands run from this directory, which contains the Brewfile and all four skills.</p>
-            <pre tabindex="0">git clone https://github.com/appautomaton/document-SKILLs.git
-cd document-SKILLs</pre>
-          </div>
-        </li>
-        <li>
-          <div>
-            <p>Install the system tools. The Brewfile provides Poppler, Pandoc, and LibreOffice. It skips uv and Node when they are already on your PATH.</p>
-            <pre tabindex="0">brew bundle --no-upgrade</pre>
-            <p>For scanned-PDF OCR, also install <code>tesseract</code> with Homebrew. HTML-to-slide rendering on macOS uses Google Chrome.</p>
-          </div>
-        </li>
-        <li>
-          <div>
-            <p>Install the Node packages used by Word and PowerPoint workflows. PDF and spreadsheet workflows do not need these packages.</p>
-            <pre tabindex="0">npm --prefix docx install
-npm --prefix pptx install</pre>
-            <p>Python dependencies resolve when each script runs through <code>uv run</code>.</p>
-          </div>
-        </li>
-        <li>
-          <div>
-            <p>Link the skills into your agent&rsquo;s skills directory. This example uses Codex. For Claude Code, set <code>skills_dir</code> to <code>"$HOME/.claude/skills"</code> instead. Existing entries are reported and kept.</p>
-            <pre tabindex="0">skills_dir="$HOME/.codex/skills"
-mkdir -p "$skills_dir"
-for skill in docx pdf pptx xlsx; do
-  skill_target="$skills_dir/$skill"
-  if [ -e "$skill_target" ] || [ -L "$skill_target" ]; then
-    printf 'Already exists: %s\n' "$skill_target"
-  else
-    ln -s "$PWD/$skill" "$skill_target"
-  fi
-done</pre>
-          </div>
-        </li>
-        <li>
-          <div>
-            <p>Check the dependencies from the repository root, then ask your agent to use a skill with one of your documents.</p>
-            <pre tabindex="0">brew bundle check
-npm --prefix docx ls --depth=0
-npm --prefix pptx ls --depth=0</pre>
-            <p>For example: &ldquo;Use the docx skill to replace this paragraph with the revised text and return a Word file with tracked changes.&rdquo;</p>
-          </div>
-        </li>
-      </ol>
-      <p>If you use the plugin installation above, follow the prerequisites in its installed <a href="https://github.com/appautomaton/document-SKILLs/blob/master/docx/SKILL.md">docx</a> and <a href="https://github.com/appautomaton/document-SKILLs/blob/master/pptx/SKILL.md">pptx</a> skills. Their Node packages must be installed in the plugin&rsquo;s skill directories.</p>
-    </div>
-    <aside class="note"><b>prerequisites</b><br>each skill&rsquo;s SKILL.md lists its system tools and package requirements</aside>
+  <div class="aside" id="skills" tabindex="-1">
+    <h2>Word</h2>
+    <p>Claude marked only the words that differ, and the new text keeps the formatting of the old. By default, the skill won’t save a file with an edit that isn’t tracked.</p>
+    <p>The agent can also write new documents, add comments, and accept or reject changes that other people made. <a href="assets/files/agreement.docx" download>Download the sample contract</a> and open it in Word.</p>
   </div>
+</section>
 
-  <div class="row">
-    <div>
-      <h2>How it&rsquo;s built</h2>
-      <div class="prose">
-        <p>Every script declares its dependencies in a <a href="https://peps.python.org/pep-0723/">PEP&nbsp;723</a> header and runs under <code>uv run</code>. There is nothing to install into, nothing to activate, and nothing to break six months later.</p>
-        <p>Each skill folder is the unit of distribution. Its prerequisites are written in the SKILL.md the agent actually reads, so a copied folder works the same on the next machine.</p>
-        <p>Office file edits are validated against the ECMA-376 and ISO/IEC&nbsp;29500 schemas that define the formats, before anything is handed back to you.</p>
+<section class="card excel" aria-labelledby="excel">
+  <canvas aria-hidden="true"></canvas>
+  <div class="words">
+    <h2 id="excel">Excel</h2>
+    <p>The agent writes formulas instead of results, so the workbook still works after you change a number. LibreOffice then recalculates it and a report lists the cells that broke.</p>
+    <p>The report gives up to 50 addresses for each kind of error and points out circular references, so the agent knows where to look. <a href="assets/files/plan.xlsx" download>Download the sample workbook</a>.</p>
+    <p class="ask">Drag the orange block up or down. At zero orders, all four margins turn into #DIV/0!</p>
+  </div>
+  <div class="plan">
+    <table>
+      <caption>plan.xlsx, sheet Plan</caption>
+      <thead><tr><td></td><th scope="col">Orders</th><th scope="col">Revenue</th><th scope="col">Cost</th><th scope="col">Margin</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Week 1</th><td>16</td><td>$320</td><td>$110</td><td>66%</td></tr>
+        <tr><th scope="row">Week 2</th><td>8</td><td>$160</td><td>$70</td><td>56%</td></tr>
+        <tr><th scope="row">Week 3</th><td>4</td><td>$80</td><td>$50</td><td>38%</td></tr>
+        <tr><th scope="row">Week 4</th><td>2</td><td>$40</td><td>$40</td><td>0%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slot"><pre class="report" role="status" aria-label="Report of the last recalculation"><code>{
+  "file": "plan.xlsx",
+  "total_formulas": 15,
+  "status": "success",
+  "recalculated": true,
+  "total_errors": 0,
+  "errors": {}
+}</code></pre></div>
+</section>
+
+<section class="card pdf" aria-labelledby="pdf">
+  <div class="form" role="img" aria-label="A library card form. The answers below are filled in on orange strips.">
+    <span class="slip name-slip"><b>Simpson</b></span>
+    <span class="slip state-slip"><b>NY</b></span>
+    <img class="day" src="assets/paper/form.day.webp" width="1344" height="1450" alt="" loading="lazy" decoding="async">
+    <img class="night" src="assets/paper/form.night.webp" width="1344" height="1450" alt="" loading="lazy" decoding="async">
+    <b class="form-title">Library card</b>
+    <span class="label name-label">Last name</span>
+    <span class="label adult-label">I am over 18</span>
+    <span class="label state-label">State</span>
+    <img class="tick day" src="assets/paper/tick.day.webp" width="422" height="378" alt="" loading="lazy" decoding="async">
+    <img class="tick night" src="assets/paper/tick.night.webp" width="422" height="378" alt="" loading="lazy" decoding="async">
+  </div>
+  <div class="words">
+    <h2 id="pdf">PDF</h2>
+    <p>Before it fills in a form, the agent lists every field and the values each one takes. It puts its answers in a small file like this one.</p>
+    <p class="ask">Edit the answers. Try Moon as the state.</p>
+    <div class="values">
+      <p class="file">field_values.json</p>
+      <p>[</p>
+      <p class="in">{"field_id": "last_name", "page": 1, "value": <span class="answer">"<input id="last_name" value="Simpson" maxlength="18" autocomplete="off" spellcheck="false" aria-label="Value of last_name">"</span>},</p>
+      <p class="in">{"field_id": "over_18", "page": 1, "value": <span class="answer">"<select id="over_18" aria-label="Value of over_18"><option>/Yes</option><option>/Off</option></select>"</span>},</p>
+      <p class="in">{"field_id": "state", "page": 1, "value": <span class="answer">"<select id="state" aria-label="Value of state"><option>CA</option><option selected>NY</option><option>TX</option><option>Moon</option></select>"</span>}</p>
+      <p>]</p>
+      <p class="outcome" role="status">Filled 3 fields; saved library-card.pdf</p>
+    </div>
+    <p class="after">If you choose Moon, the script lists the states it accepts and stops before it writes the PDF. The skill also fills in scanned forms that have no fields, reads tables, and merges, splits and stamps pages. <a href="assets/files/library-card.pdf" download>Download the sample form</a>.</p>
+  </div>
+</section>
+
+<section class="card slides" aria-labelledby="slides">
+  <div class="words">
+    <h2 id="slides">PowerPoint</h2>
+    <p>The agent lays out each slide as a web page, then builds it in PowerPoint with text, shapes and charts you can still edit.</p>
+    <p class="ask">Rewrite the title. Drag the edge of the orange slice.</p>
+    <p class="after">It can also fill in your company’s template, reorder slides and write speaker notes. <a href="assets/files/tickets.pptx" download>Download the sample slide</a>.</p>
+  </div>
+  <div class="fan">
+    <img class="day" src="assets/paper/fan.day.webp" width="1637" height="1440" alt="" loading="lazy" decoding="async">
+    <img class="night" src="assets/paper/fan.night.webp" width="1637" height="1440" alt="" loading="lazy" decoding="async">
+    <div class="slide">
+      <div class="box title" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="Title of the slide" spellcheck="false">Passwords cause a third of our support tickets.</div>
+      <div class="box text" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="Text of the slide" spellcheck="false">Reset links stop working after ten minutes, so people write to us instead.</div>
+      <div class="box chart">
+        <svg viewBox="-110 -110 220 220" role="slider" tabindex="0" aria-label="Share of tickets about passwords" aria-valuemin="5" aria-valuemax="95" aria-valuenow="34" aria-valuetext="34%">
+          <defs><filter id="lift" x="-30%" y="-30%" width="170%" height="170%"><feDropShadow dx="5" dy="7" stdDeviation="4" flood-color="#5c0038" flood-opacity=".42"/></filter></defs>
+          <circle class="disc" r="100" filter="url(#lift)"/>
+          <path class="slice" filter="url(#lift)" d="M0 0L0.00 -103.00A103 103 0 0 1 86.97 55.19Z"/>
+          <path class="edge" d="M23.64 15.00L86.97 55.19"/>
+          <text class="share" x="54.33" y="-29.87">34%</text><text class="other" x="-54.33" y="29.87">66%</text>
+        </svg>
       </div>
     </div>
-    <aside class="note"><b>provenance</b><br>a maintained fork of Anthropic&rsquo;s official document skills, MIT licensed</aside>
   </div>
+</section>
 
-  <div class="row">
-    <footer>
-      <span>MIT license</span>
-      <a href="https://github.com/anthropics/skills">based on Anthropic&rsquo;s skills</a>
-      <!-- This page is one of a set served from the same host. The link back is
-           what makes them a site rather than a row of leaves. -->
-      <a href="https://appautomaton.com/">App Automaton</a>
-      <a href="https://github.com/appautomaton">appautomaton</a>
-      <a href="https://appcubic.com">an appcubic project</a>
-    </footer>
+<section class="card checks" aria-labelledby="checks">
+  <h2 id="checks">The agent checks its work before you see it.</h2>
+  <div class="columns">
+    <p>Word and PowerPoint files are checked against the schemas that define the formats.</p>
+    <p>Workbooks are recalculated, and the agent reads the report of broken cells.</p>
+    <p>Then the agent turns the pages into pictures and looks for text that is cut off, overlaps or sits in the wrong box.</p>
   </div>
+</section>
 
+<section class="card install" id="install" aria-labelledby="get">
+  <img class="day" src="assets/paper/set.day.webp" width="1920" height="1080" alt="Slides, a contract, a form and a spreadsheet, all cut and folded from paper." loading="lazy" decoding="async">
+  <img class="night" src="assets/paper/set.night.webp" width="1920" height="1080" alt="Slides, a contract, a form and a spreadsheet, all cut and folded from paper." loading="lazy" decoding="async">
+  <div class="ways">
+    <h2 id="get">Install the skills</h2>
+    <div class="way">
+      <h3>In Claude Code</h3>
+      <p>Type these two commands. The Word and PowerPoint skills fetch their Node packages the first time they need them.</p>
+      <pre><code>/plugin marketplace add appautomaton/document-SKILLs
+/plugin install document-skills@appautomaton-skills</code></pre>
+    </div>
+    <div class="way">
+      <h3>In Codex or another agent</h3>
+      <p>Clone the repository, install the Node packages, and link each skill into the folder where your agent looks for skills. The last two lines use the folder of Codex, so change it for another agent.</p>
+      <pre><code>git clone https://github.com/appautomaton/document-SKILLs.git ~/skills/documents
+cd ~/skills/documents
+npm --prefix docx install
+npm --prefix pptx install
+mkdir -p ~/.codex/skills
+for s in docx pdf pptx xlsx; do ln -s "$PWD/$s" ~/.codex/skills/$s; done</code></pre>
+    </div>
+    <div class="way">
+      <h3>What they need</h3>
+      <p>LibreOffice, pandoc and poppler do the converting. uv runs the Python scripts, and Node runs the rest. On a Mac, <code>brew bundle</code> in the repository installs all of them. The <a href="https://github.com/appautomaton/document-SKILLs#dependencies">README</a> has the Linux packages.</p>
+    </div>
+  </div>
+  <footer>
+    <p>The skills are free under the <a href="https://github.com/appautomaton/document-SKILLs/blob/master/LICENSE">MIT license</a> and adapted from <a href="https://github.com/anthropics/skills">Anthropic’s skills</a>. The four files on this page were made with them.</p>
+    <p>Set in <a href="https://github.com/maxesnee/savate">Savate</a> by Max Esnée. The contract is in Noto Serif SC and Source Serif.</p>
+    <p><a href="https://appautomaton.com/">More from App Automaton</a></p>
+  </footer>
+</section>
 </main>
 </body>
 </html>

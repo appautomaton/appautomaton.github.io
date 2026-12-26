@@ -99,7 +99,8 @@
       },
       "outputDir": ".",
       "pages": [
-        "/document-SKILLs/"
+        "/document-SKILLs/",
+        "/document-SKILLs/zh/"
       ]
     },
     {
