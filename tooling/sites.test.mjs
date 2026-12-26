@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {mkdtemp, mkdir, writeFile, readFile, rm, realpath, symlink} from 'node:fs/promises'
+import {mkdtemp, mkdir, writeFile, readFile, readdir, rm, realpath, symlink} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {once} from 'node:events'
-import {buildWorkspace} from './build.mjs'
-import {fileHashes, validateRegistry, flattenSitemaps, parseSitemap} from './sites.mjs'
+import {buildWorkspace, workspaceRoot} from './build.mjs'
+import {fileHashes, readJSON, validateRegistry, flattenSitemaps, parseSitemap} from './sites.mjs'
 import {createPreviewServer, localNavigation, byteRange} from './serve.mjs'
 
 const origin = 'https://appautomaton.com'
@@ -30,6 +30,14 @@ async function fixture(t) {
   await write('sites/sound/public/data.bin', Buffer.from('0123456789abcdefghijklmnopqrstuv'))
   await write('sites/sound/public/sitemap.xml', mapXML(origin + '/sound/'))
   return {root, write}
+}
+
+async function listen(t, ...options) {
+  const server = createPreviewServer(...options).listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  t.after(() => new Promise(resolve => { server.close(resolve); server.closeAllConnections() }))
+  const url = 'http://127.0.0.1:' + server.address().port
+  return (path, init) => fetch(url + path, {redirect: 'manual', ...init})
 }
 
 test('registry rejects ambiguous mounts, escaping sources, and cross-origin sitemap leaves', () => {
@@ -147,6 +155,58 @@ test('preview serves directory routes, ranges, real 404s, and isolated external 
   await write('private.txt', 'Outside the preview')
   await symlink(join(root, 'private.txt'), join(root, 'dist/leak.txt'))
   assert.equal((await fetch(url + '/leak.txt')).status, 403)
+})
+
+test('source preview reads each static site from its own folder and writes nothing', async t => {
+  const {root, write} = await fixture(t)
+  const r = registry()
+  r.sites[0].build = {kind: 'node', script: 'build.mjs', check: 'check.mjs'}
+  r.sites[1].build.exclude = ['notes.txt']
+  await write('sites/sound/public/index.html', page('/sound/', `<a href="${origin}/sound/#models">Models</a><a href="${origin}/">Home</a>`))
+  await write('sites/sound/public/notes.txt', 'Not published')
+  await write('sites/sound/README.md', 'Beside the published folder')
+  await write('sites/home/public/sound/intruder.html', 'Wrong site')
+  await symlink(join(root, 'sites/sound/README.md'), join(root, 'sites/sound/public/leak.md'))
+  const before = await fileHashes(join(root, 'sites/home'))
+  const get = await listen(t, root, r, {source: true})
+
+  const response = await get('/sound/')
+  assert.equal(response.status, 200)
+  assert.equal(response.headers.get('x-robots-tag'), 'noindex, nofollow')
+  const html = await response.text()
+  assert(html.includes('href="/sound/#models"'))
+  assert(html.includes(`href="${origin}/"`), 'links to a built site stay live')
+  await write('sites/sound/public/index.html', page('/sound/', 'Edited'))
+  assert((await (await get('/sound/')).text()).includes('Edited'), 'an edit appears on reload')
+
+  const slash = await get('/sound')
+  assert.deepEqual([slash.status, slash.headers.get('location')], [308, '/sound/'])
+  for (const path of ['/', '/robots.txt', '/external/guide/']) {
+    const live = await get(path)
+    assert.deepEqual([live.status, live.headers.get('location')], [302, origin + path])
+  }
+  const range = await get('/sound/data.bin', {headers: {Range: 'bytes=10-15'}})
+  assert.deepEqual([range.status, range.headers.get('content-range'), await range.text()], [206, 'bytes 10-15/32', 'abcdef'])
+  assert.equal((await get('/sound/data.bin', {headers: {Range: 'bytes=100-'}})).status, 416)
+
+  for (const path of ['/sound/missing.html', '/sound/intruder.html', '/sound/notes.txt', '/sound/README.md']) {
+    const missing = await get(path)
+    assert.deepEqual([missing.status, await missing.text()], [404, 'Not found'], path)
+    assert.equal(missing.headers.get('x-robots-tag'), 'noindex, nofollow')
+  }
+  for (const path of ['/sound/%2e%2e%2fREADME.md', '/sound/%2e%2e%2f%2e%2e%2fhome/public/index.html', '/sound/leak.md']) {
+    assert.equal((await get(path)).status, 403, path)
+  }
+  assert.deepEqual((await readdir(root)).sort(), ['sites'])
+  assert.deepEqual(await fileHashes(join(root, 'sites/home')), before)
+})
+
+test('source preview serves every registered page of the static sites', async t => {
+  const r = await readJSON(join(workspaceRoot, 'registry/sites.json'))
+  const get = await listen(t, workspaceRoot, r, {source: true})
+  for (const site of r.sites) for (const route of site.pages) {
+    assert.equal((await get(route)).status, site.build.kind === 'static' ? 200 : 302, route)
+  }
 })
 
 test('staged and central modules publish only through explicit ownership', async t => {

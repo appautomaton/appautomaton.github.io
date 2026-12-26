@@ -35,6 +35,8 @@ global project styles. Homepage guidance is in `sites/home/AGENTS.md`.
   changes should document differences from that historical baseline.
 - Reuse the existing browser tab for preview. Do not create a browser window
   or tab for review.
+- Preview static sites with `node tooling/serve.mjs --source`. It reads their
+  source files and writes nothing. Leave whole-website builds to GitHub.
 - Write code, comments, and documents in English. Avoid the excluded terms
   `SEO`, `GEO`, and `GO` in commit messages and PR titles or descriptions.
 - Keep private plans and account-only observations in the parent App Automaton

@@ -1,10 +1,14 @@
+// Preview the website on this machine.
+// node tooling/serve.mjs            serves the last build in dist/
+// node tooling/serve.mjs --source   serves each static site from its own folder, without a build
+// Add --no-js to block scripts.
 import {createServer} from 'node:http'
 import {createReadStream} from 'node:fs'
 import {readFile, realpath, stat} from 'node:fs/promises'
 import {resolve, extname, join, sep} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {workspaceRoot} from './build.mjs'
-import {readJSON, ownerFor, routeFile} from './sites.mjs'
+import {readJSON, ownerFor, routeFile, sourceOutput} from './sites.mjs'
 
 const types = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8',
@@ -30,7 +34,13 @@ export function byteRange(value, size) {
   return {start, end}
 }
 
-export function createPreviewServer(root, registry, {noScripts = false} = {}) {
+// A site that needs a build has no finished files to read. Without a local folder it
+// counts as external, so its addresses lead to the live site.
+export const staticSites = registry => ({...registry, sites: registry.sites.map(site =>
+  site.build?.kind === 'static' ? site : {...site, sourceDir: undefined})})
+
+export function createPreviewServer(root, registry, {noScripts = false, source = false} = {}) {
+  if (source) registry = staticSites(registry)
   return createServer(async (request, response) => {
     const headers = {'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow',
       'X-Content-Type-Options': 'nosniff', ...(noScripts ? {'Content-Security-Policy': "script-src 'none'"} : {})}
@@ -55,19 +65,22 @@ export function createPreviewServer(root, registry, {noScripts = false} = {}) {
         response.writeHead(302, {...headers, Location: registry.origin + url.pathname + url.search}).end()
         return
       }
-      const file = resolve(root, '.' + routeFile(pathname))
-      if (!file.startsWith(resolve(root) + sep)) {
+      const folder = source ? await sourceOutput(root, owner) : resolve(root)
+      const path = routeFile(pathname).slice(source ? owner.publicPath.length : 1)
+      const file = resolve(folder, './' + path)
+      if (!file.startsWith(folder + sep)) {
         response.writeHead(403, headers).end('Outside preview')
         return
       }
       const actual = await realpath(file)
-      const actualRoot = await realpath(root)
+      const actualRoot = await realpath(folder)
       if (!actual.startsWith(actualRoot + sep)) {
         response.writeHead(403, headers).end('Outside preview')
         return
       }
       const info = await stat(file)
-      if (!info.isFile()) throw Object.assign(new Error('Not found'), {code: 'ENOENT'})
+      const excluded = source && owner.build.exclude?.includes(path)
+      if (!info.isFile() || excluded) throw Object.assign(new Error('Not found'), {code: 'ENOENT'})
       const type = types[extname(file)] || 'application/octet-stream'
       if (file.endsWith('.html')) {
         const content = Buffer.from(localNavigation(await readFile(file, 'utf8'), registry))
@@ -88,7 +101,7 @@ export function createPreviewServer(root, registry, {noScripts = false} = {}) {
     } catch (error) {
       if (error instanceof URIError) response.writeHead(400, headers).end('Invalid path')
       else if (error.code === 'ENOENT' || error.code === 'ENOTDIR') {
-        const page = await readFile(join(root, '404.html')).catch(() => Buffer.from('Not found'))
+        const page = source ? 'Not found' : await readFile(join(root, '404.html')).catch(() => 'Not found')
         response.writeHead(404, {...headers, 'Content-Type': 'text/html; charset=utf-8'}).end(request.method === 'HEAD' ? undefined : page)
       } else {
         console.error(error)
@@ -102,6 +115,11 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   const registry = await readJSON(join(workspaceRoot, 'registry/sites.json'))
   const port = Number(process.env.PORT || 8748)
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid preview port')
-  createPreviewServer(join(workspaceRoot, 'dist'), registry, {noScripts: process.argv.includes('--no-js')})
-    .listen(port, '127.0.0.1', () => console.log(`Preview: http://127.0.0.1:${port}/ (three local sites; other projects remain live)`))
+  const source = process.argv.includes('--source'), address = `http://127.0.0.1:${port}`
+  createPreviewServer(source ? workspaceRoot : join(workspaceRoot, 'dist'), registry, {noScripts: process.argv.includes('--no-js'), source})
+    .listen(port, '127.0.0.1', () => {
+      if (!source) return console.log(`Preview of the last build in dist/: ${address}/`)
+      console.log('Preview of the source files. Edit a file and reload. Other addresses lead to the live website.')
+      for (const site of staticSites(registry).sites) if (site.sourceDir) console.log(`  ${address}${site.publicPath}`)
+    })
 }

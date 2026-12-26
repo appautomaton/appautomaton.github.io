@@ -85,6 +85,24 @@ The Docker for Apple Container site keeps its release version, modification
 date, footer, and sitemap date together in its central module. After a validated
 runtime release, update those fields and run the Docker site consistency test.
 
+### Preview a static site from source
+
+A static site is served as written, so it needs no build. Many open straight from
+their `public/index.html`. A site that loads module scripts or data, or uses
+addresses that start at the domain root, needs the local server:
+
+```sh
+node tooling/serve.mjs --source
+```
+
+Edit a file and reload. The server reads each site's own folder and writes
+nothing. MLX Atomistic shows its published files.
+
+The homepage is generated, so its address leads to the live site. To preview it,
+run `node scripts/build.mjs && node scripts/serve.mjs` in `sites/home`, which
+writes only that folder's `dist/`. The sitemap index, publisher markers, and link
+checks also need a build. GitHub runs that build on every pull request.
+
 ## Structure and ownership
 
 ```text
