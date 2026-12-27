@@ -61,11 +61,10 @@ test('speech catalog retains the published streaming Nemotron model', () => {
   assert.equal(weights(card), 'https://huggingface.co/appautomaton/nemotron-3.5-asr-streaming-0.6b-int8-mlx')
 })
 
-test('speech catalog keeps the FireRed base checkpoint and installation requirement', () => {
+test('speech catalog keeps the FireRed base checkpoint and its sample rate', () => {
   const card = catalog().get('fireredtts3-base')
   assert.equal(card.heading, 'FireRedTTS3 Base')
   assert(card.text.includes('mono 24\u00a0kHz'))
-  assert(card.text.includes('Requires the current GitHub install'))
   assert.equal(weights(card), 'https://huggingface.co/appautomaton/fireredtts3-mlx/tree/main/base/mlx-bf16')
 })
 

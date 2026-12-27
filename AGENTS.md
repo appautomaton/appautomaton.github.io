@@ -57,6 +57,11 @@ them before you publish it, and redo it when it looks weaker.
   knowing the project.
 - The content has a maximum width and stays in the middle. The ground fills the
   window. Tall windows get no stretched gaps.
-- A WebGL picture has form, light and depth, and it shows what the project does.
+- The first picture explains the project without a caption. Cover the text and ask
+  what the project does. When nobody could tell, change the picture. In WebGL it
+  has form, light and depth.
+- A page is short. It says every fact once and has no section that repeats the
+  first screen. Two or three screens are enough for most projects.
+- The mark is one simple, flat idea that is clear at 16 pixels.
 - Look at the page at 390, 1440 and 2560 pixels and at 1314 by 1289, by day and by
   night, at rest and in motion.
