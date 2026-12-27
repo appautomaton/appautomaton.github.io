@@ -1,260 +1,126 @@
-@charset "utf-8";
-/* Mint is the room, orange is the voice. Dark panels are terminals, and only they are set in a
-   monospaced face. */
+/* One picture explains the app: a voice runs through a wire into a terminal and comes out as text.
+   Orange is the voice. The content is never wider than 1200px, and the ground fills the window. */
 :root {
   color-scheme: light;
-  --room: color(display-p3 .85 .914 .843);
-  --ink: color(display-p3 .075 .19 .13);
-  --soft: color(display-p3 .22 .345 .27);
-  --voice: color(display-p3 .97 .6 .28);
-  --pale: color(display-p3 .985 .82 .6);
-  --key: color(display-p3 .97 .6 .28); --key-light: color(display-p3 .995 .72 .42); --key-side: color(display-p3 .75 .34 .12); --on-key: color(display-p3 .16 .08 .03);
-  --cap: color(display-p3 .91 .954 .905); --cap-light: #fff;
-  --screen: #17150f; --screen-2: #211e17; --screen-3: #2f2a21; --glass: #f5efe2; --dim: #a39a88; --said: #f0935c; --moss: #8fae97;
-  --shade: 9 40 24;
-  --head: Ranade, "General Sans", system-ui, sans-serif;
-  --text: "General Sans", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-  /* The content is never wider than 1200px. In a wider window the margins grow and the ground fills
-     the rest, so every size below stops growing at about 1333px. */
+  --ground: #eef2ea; --ink: #13261b; --soft: #4a5c50; --rule: #cfd8cc; --voice: #f2561d; --press: #ff7a33; --on-press: #1c0d04;
+  --screen: #15140f; --screen-ink: #f4efe4; --screen-soft: #a09888; --green: #8fb99c;
+  --shadow: 0 2px 5px rgb(10 26 16/.16), 0 34px 60px -22px rgb(10 26 16/.42);
+  --head: Switzer, system-ui, "Helvetica Neue", Arial, sans-serif; --text: Switzer, system-ui, "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
   --edge: max(clamp(20px, 5vw, 66px), (100vw - 1200px) / 2);
-  --gap: clamp(32px, 5vw, 66px);
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme=day]) { color-scheme: dark;
-  --room: color(display-p3 .07 .145 .1);
-  --ink: color(display-p3 .86 .935 .87);
-  --soft: color(display-p3 .66 .77 .69);
-  --voice: color(display-p3 .93 .53 .22);
-  --pale: color(display-p3 .97 .74 .47);
-  --key: color(display-p3 .92 .54 .24); --key-light: color(display-p3 .98 .66 .36); --key-side: color(display-p3 .55 .23 .07);
-  --cap: color(display-p3 .7 .79 .72); --cap-light: color(display-p3 .87 .93 .88);
-  --screen: #0c0b08; --screen-2: #1a1812; --screen-3: #2a261e;
-  --foot: color(display-p3 .045 .1 .065); --on-foot: var(--ink);
-  --shade: 0 8 4;
-} }
-:root[data-theme=night] { color-scheme: dark;
-  --room: color(display-p3 .07 .145 .1);
-  --ink: color(display-p3 .86 .935 .87);
-  --soft: color(display-p3 .66 .77 .69);
-  --voice: color(display-p3 .93 .53 .22);
-  --pale: color(display-p3 .97 .74 .47);
-  --key: color(display-p3 .92 .54 .24); --key-light: color(display-p3 .98 .66 .36); --key-side: color(display-p3 .55 .23 .07);
-  --cap: color(display-p3 .7 .79 .72); --cap-light: color(display-p3 .87 .93 .88);
-  --screen: #0c0b08; --screen-2: #1a1812; --screen-3: #2a261e;
-  --foot: color(display-p3 .045 .1 .065); --on-foot: var(--ink);
-  --shade: 0 8 4;
+:root[data-theme=night] {
+  color-scheme: dark;
+  --ground: #0f1b14; --ink: #e6f0e4; --soft: #a3b5a7; --rule: #2a3a30; --voice: #ff7d3d; --press: #f97433;
+  --screen: #060705; --shadow: 0 0 0 1px rgb(230 240 228/.1), 0 34px 60px -22px rgb(0 0 0/.8);
 }
 
 *, ::before, ::after { box-sizing: border-box }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--room) }
-body { margin: 0; background: var(--room); color: var(--ink); font: 400 18px/1.55 var(--text); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-wrap: break-word }
-h1, h2, h3, p, dl, dd, figure, pre, ul { margin: 0; padding: 0 }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--ground) }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.55 var(--text); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-wrap: break-word }
+h1, h2, h3, p, dl, dd, dt, pre, ul { margin: 0; padding: 0; font: inherit }
 ul { list-style: none }
-i { font-style: normal }
-b { font-weight: 600 }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em }
 a:hover { text-decoration-thickness: 2px }
-button { font: inherit; color: inherit; cursor: pointer }
-code, pre, kbd { font-family: var(--mono) }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 4px }
-::selection { background: var(--voice); color: #1b0d03 }
-h1, h2 { font-family: var(--head); font-weight: 500; letter-spacing: -.04em; text-wrap: balance }
-h1 { font-size: clamp(2.75rem, 1.2rem + 5.7vw, 5.9rem); line-height: .98 }
-h2 { font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.5rem); line-height: 1.04 }
+button { font: inherit; color: inherit; cursor: pointer; appearance: none; border: 0; background: none; padding: 0 }
+code, pre, kbd { font-family: var(--mono); font-size: .88em }
 p { text-wrap: pretty }
-
-.skip { position: absolute; z-index: 5; left: var(--edge); top: -60px; padding: 10px 16px; background: var(--ink); color: var(--room) }
+:focus-visible { outline: 3px solid var(--voice); outline-offset: 4px; border-radius: 4px }
+::selection { background: var(--voice); color: #fff }
+.skip { position: absolute; z-index: 5; left: var(--edge); top: -60px; padding: 10px 16px; background: var(--ink); color: var(--ground) }
 .skip:focus { top: 12px }
-header { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 18px var(--edge) 0 }
+
+header { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 26px var(--edge) 0 }
 header a { text-decoration: none }
-.name { display: inline-flex; align-items: center; gap: .4em; font: 500 1.75rem/1 var(--head); letter-spacing: -.02em; white-space: nowrap }
-.voices { height: 1.7em; overflow: visible }
-header nav { display: flex; gap: clamp(20px, 22vw - 55px, 36px) }
-header nav a { position: relative; display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; font-weight: 500 }
-/* A fine line draws itself under a link and leaves on the other side. */
-header nav a::before { content: ""; position: absolute; inset: calc(50% + .75em) 0 auto; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: 100% 0; transition: transform .45s cubic-bezier(.2, .8, .25, 1) }
-header nav a:is(:hover, :focus-visible)::before { transform: none; transform-origin: 0 0 }
-/* The mark speaks once when the page opens. app.js repeats it when somebody points at the name. */
-.voices path { --wait: 0s; transform-origin: 0 32px }
-.voices path:nth-of-type(3) { --wait: .1s }
-.voices path:nth-of-type(2) { --wait: .2s }
-[data-motion=on] .voices path { animation: speak .8s calc(var(--wait) + .15s) cubic-bezier(.3, 1.35, .4, 1) backwards }
-@keyframes speak { from { transform: scaleY(.07) } }
+.name { display: flex; align-items: center; gap: 12px; font: 600 24px/1 var(--head); letter-spacing: -.02em }
+.mark { width: 34px; height: 34px }
+nav { display: flex; gap: 32px }
+nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500 }
+nav a:hover { text-decoration: underline }
 
 /* ---------------------------------------------------------------- the first screen */
 
-/* The canvas lies under the whole screen, so that the shadows have no border. .scene is the place
-   where the sculpture should stand. scene.js fits it in. */
-.first { position: relative; isolation: isolate; overflow: clip; display: grid; padding: 88px var(--edge) 40px }
+.first { position: relative; isolation: isolate; overflow-x: clip; display: grid; padding: 0 var(--edge) }
 .first canvas { position: absolute; z-index: -1; left: 0; top: 0; opacity: 0; transition: opacity .5s }
 .first canvas.drawn { opacity: 1 }
-.scene { height: min(64vw, 440px); margin: 0 calc(-1 * var(--edge)) 14px; z-index: -1; pointer-events: none }
-/* A still picture for browsers that can’t draw the scene. */
-:root:not([data-motion]) .scene, .scene.still { background: url(still.day.webp) 60% 100% / contain no-repeat; mask: linear-gradient(#0000, #000 20% 95%, #0000) intersect, linear-gradient(90deg, #0000, #000 12% 94%, #0000) }
-:root[data-theme=night] .scene.still { background-image: url(still.night.webp) }
-.caption p { max-width: 31em; margin-top: 1rem; font-size: 1.0625rem; line-height: 1.5 }
-h1 br { display: none }
+h1 { font: 500 clamp(44px, 6.55vw, 87px)/.98 var(--head); letter-spacing: -.048em; margin-left: -.04em; text-wrap: balance }
+.lede { max-width: 24em }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px }
+.key { display: inline-flex; align-items: center; gap: 14px; min-height: 58px; padding: 0 24px 0 12px; border-radius: 14px; background: var(--press); color: var(--on-press); font-weight: 600; box-shadow: inset 0 -4px 0 rgb(120 34 0/.36), 0 10px 20px -10px rgb(190 70 10/.6); touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; transition: transform .08s, box-shadow .08s }
+.key kbd { padding: 6px 14px 7px; border-radius: 8px; background: rgb(255 255 255/.34); font-weight: 600; font-size: 15px }
+.key .next { min-width: 5.4em; text-align: left }
+.key:focus-visible { border-radius: 14px }
+.key.down { transform: translateY(3px); box-shadow: inset 0 -1px 0 rgb(120 34 0/.36), 0 4px 10px -6px rgb(190 70 10/.6) }
+.acts > a { font-weight: 500 }
 
-.press { display: grid; gap: 14px }
-/* A real key: the skirt stays where it is and the cap goes down into it. */
-.key { --travel: 10px; position: relative; display: block; width: 100%; height: 96px; padding: 0; border: 0; border-radius: 22px; background: var(--key-side); color: var(--on-key); box-shadow: 0 1px 1px rgb(var(--shade) / .25), 0 14px 22px -6px rgb(var(--shade) / .3), 0 34px 50px -14px rgb(var(--shade) / .28); touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent }
-.cap { position: absolute; inset: 0 0 var(--travel); display: flex; justify-content: space-between; align-items: flex-end; padding: 0 22px 16px; border-radius: 20px; background: linear-gradient(102deg, var(--key-light), var(--key) 62%); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .5), inset 0 -1px 0 rgb(120 40 0 / .16); text-align: left }
-.key:focus-visible { border-radius: 24px; outline-offset: 6px }
-@media (hover: hover) { .key:enabled:hover .cap { transform: translateY(2px) } }
-.key.down .cap, .key.down:hover .cap { transform: translateY(calc(var(--travel) - 2px)) }
-[data-motion=on] .cap { transition: transform .08s }
-.legend { font: 600 1.375rem/1.2 var(--mono); letter-spacing: -.02em }
-.next { font-weight: 500 }
-
-.screen, .tui, .file pre, .code pre { border-radius: 16px; background: var(--screen); color: var(--glass); font-family: var(--mono) }
-.screen { padding: 14px 22px 20px; min-height: 108px; display: grid; align-content: space-between; gap: 12px; box-shadow: 0 24px 44px -18px rgb(var(--shade) / .5) }
-.top { display: flex; justify-content: space-between; font-size: .8125rem; line-height: 1.5; color: var(--dim) }
-.top b { color: var(--glass) }
-.top i { margin-left: .6em; color: var(--moss) }
+.tui { position: relative; display: grid; grid-template-rows: auto 1fr auto; border-radius: 16px; background: var(--screen); color: var(--screen-ink); font: 400 15px/1.6 var(--mono); box-shadow: var(--shadow) }
+.tui :focus-visible { outline-offset: 2px }
+.top { display: flex; justify-content: space-between; padding: 18px 26px 0; color: var(--screen-soft) }
+.top b { color: var(--screen-ink); font-weight: 600 }
+.top i { font-style: normal; color: var(--green) }
 .cue { font-variant-numeric: tabular-nums }
-.rec, .top .rec, [data-state=recording] .state { color: var(--said) }
-.said { min-height: 2.7em; font-size: clamp(1.125rem, .9rem + 1.15vw, 1.5rem); line-height: 1.35; letter-spacing: -.02em; text-wrap: wrap }
-.said .unsaid, [data-wait] .said span { display: none }
-/* It has no place in the line, so it never starts a new one. */
-.cursor { position: absolute; width: .55em; height: 1.1em; margin: .12em 0 0 .15em; background: var(--said) }
-.note { font-size: .9375rem; line-height: 1.45; color: var(--soft); min-height: 2.9em }
-.copy { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; font-size: .9375rem; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em }
-:root:not([data-motion]) :is(.next, .copy) { visibility: hidden }
+[data-state=recording] .state { color: var(--press) }
+.transcript { display: grid; align-content: end; gap: 13px; padding: 26px 26px 0 }
+.transcript button { display: block; width: calc(100% + 20px); margin: 0 -10px; padding: 3px 10px; border-radius: 6px; text-align: left }
+.transcript button:hover { background: rgb(255 255 255/.08) }
+.meta { display: block; color: var(--screen-soft); white-space: pre }
+.said { margin-top: 12px; min-height: 1.45em; font-size: 23px; line-height: 1.45; letter-spacing: -.02em; color: #fff }
+.unsaid { display: none }
+.cursor { display: inline-block; width: .56em; height: 1.12em; margin-left: .1em; vertical-align: -.2em; background: var(--voice) }
+.hints { display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 22px 26px 20px; color: var(--screen-soft) }
+.hints kbd { margin-right: 4px; padding: 2px 9px; border-radius: 5px; background: #322e25; color: var(--screen-ink); font-size: 14px }
+.hints kbd.go { background: var(--press); color: var(--on-press); font-weight: 600 }
+.toast { position: absolute; right: 18px; bottom: 66px; padding: 10px 16px; border-radius: 8px; background: #322e25 }
+.toast:empty { display: none }
+.note { min-height: 3.1em; font-size: 15px; color: var(--soft) }
+
+@media (min-width: 960px) {
+  .first { grid-template: auto auto 1fr auto / minmax(0, 5fr) minmax(0, 8fr); column-gap: 60px; min-height: min(100svh - 70px, 770px); padding-top: 34px; padding-bottom: 26px }
+  h1 { grid-column: 1 / -1; margin-bottom: 40px; white-space: nowrap }
+  .lede { grid-area: 2 / 1; padding-top: 4px }
+  .acts { grid-area: 3 / 1; align-self: start; margin-top: 28px }
+  .tui { grid-area: 2 / 2 / 4 / 3; min-height: 480px }
+  .note { grid-area: 4 / 2; padding-top: 16px }
+}
+@media (max-width: 959px) {
+  .first { padding-top: 26px; padding-bottom: 8px }
+  h1 { font-size: clamp(42px, 12.6vw, 84px); margin-bottom: 20px }
+  .acts { margin-top: 22px }
+  /* The wire runs through this room. */
+  .tui { margin-top: 168px; font-size: 13px }
+  .flat .tui { margin-top: 34px }
+  .top { padding: 14px 16px 0 }
+  .transcript { padding: 20px 16px 0 }
+  .said { font-size: clamp(16px, 4.9vw, 23px); min-height: 2.9em }
+  .hints { padding: 14px 16px; gap: 6px 14px }
+  .hints kbd { font-size: 13px; padding: 2px 7px }
+  .note { padding-top: 14px }
+}
+@media (min-width: 560px) and (max-width: 959px) { .said { min-height: 1.45em } }
+
+/* ---------------------------------------------------------------- what one has to know */
+
+.know { display: grid; grid-template-columns: minmax(0, 1fr); gap: 64px 72px; padding: clamp(56px, 7vw, 92px) var(--edge) clamp(48px, 6vw, 80px) }
+h2 { margin-bottom: 22px; font: 500 clamp(30px, 3vw, 40px)/1.05 var(--head); letter-spacing: -.036em }
+dl > div { display: grid; gap: 4px 28px; padding: 18px 0 19px; border-top: 1px solid var(--rule) }
+dt { font-weight: 600 }
+dd + dd { margin-top: 8px }
+dd kbd { padding: 1px 7px 2px; border-radius: 5px; background: var(--ink); color: var(--ground); font-weight: 600 }
+dd b, .notes b { font-weight: 600 }
+dd code, .notes code { white-space: nowrap }
+.get pre { overflow-x: auto; padding: 20px 24px; border-radius: 14px; background: var(--screen); color: var(--screen-ink); font-size: 15px; line-height: 1.85; box-shadow: var(--shadow) }
+.copy { min-height: 44px; margin: 6px 0 8px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em }
 .copy:hover { text-decoration-thickness: 2px }
+:root:not([data-motion]) :is(.copy, .key) { display: none }
+.notes { display: grid; gap: 12px; font-size: 16px; color: var(--soft) }
+.notes b, .notes code { color: var(--ink) }
+@media (min-width: 640px) { dl > div { grid-template-columns: 7.2em minmax(0, 1fr) } dl > div > dd { grid-column: 2 } }
+@media (min-width: 1040px) { .know { grid-template-columns: minmax(0, 7fr) minmax(0, 5.4fr) } }
 
-@media (min-width: 960px) {
-  .first { min-height: min(100svh, 920px); grid-template: auto minmax(110px, 1fr) auto / repeat(12, minmax(0, 1fr)); column-gap: 24px; padding: 112px var(--edge) 26px }
-  h1 { font-size: min(1.2rem + 5.7vw, 5.9rem, 12.5svh) }
-  h1 br { display: inline }
-  .caption { grid-area: 1 / 1 / 2 / -1 }
-  .caption p { max-width: min(23.5em, 35vw); margin-top: 1.5rem; font-size: 1.125rem; line-height: 1.55 }
-  .scene { grid-area: 1 / 6 / 3 / -1; height: auto; margin: 34px calc(-1 * min(var(--edge), 116px)) 4px 0 }
-  .press { grid-area: 3 / 1 / 4 / -1; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) auto; gap: 12px 24px; align-items: start }
-  .key, .screen { height: 124px }
-  .said { min-height: 1.35em }
-  .screen { grid-column: 2 / -1 }
-  .note { grid-column: 2; min-height: 44px; display: flex; align-items: center }
-  .cap { padding: 0 28px 20px; border-radius: 22px }
-  .key { border-radius: 24px }
-}
-
-/* ---------------------------------------------------------------- the rest */
-
-section:not(.first) { padding: clamp(88px, 12vw, 160px) var(--edge) 0 }
-.intro { display: grid; gap: 1.1rem }
-.intro p { max-width: 34em }
-kbd { font-size: .86em; font-weight: 600; display: inline-block; padding: .05em .5em; border-radius: 6px; background: var(--ink); color: var(--room) }
-
-/* The two models. Time runs from left to right, --s is one second. The voice is in the middle, R2T2
-   writes above it and Qwen3-ASR below. --a and --b are the heights of the lines on both sides. */
-.times { margin: clamp(48px, 6vw, 80px) calc(-1 * var(--edge)) 0 }
-.run { --span: 5.1; --size: 1rem; --a: 132px; --b: 58px; --high: 78px; --s: calc((100vw - 2 * var(--edge)) / var(--span)); display: grid; grid-template-rows: 58px var(--a) var(--high) var(--b) auto; row-gap: 8px; padding: 0 var(--edge) 28px; color: var(--on-key); background: linear-gradient(90deg, var(--voice) calc(var(--edge) + 2.9 * var(--s)), var(--pale) 0) }
-.run > * { grid-column: 1; min-width: 0 }
-.run h3, .run b { font: 600 var(--size)/1.25 var(--text); letter-spacing: -.015em }
-.mark { grid-row: 1; align-self: center; margin-left: calc(var(--at) * var(--s)); font-size: .9375rem; font-weight: 500; white-space: nowrap }
-.mark + .mark { padding-left: 14px }
-.run kbd { margin-right: .3em; background: var(--on-key); color: var(--pale) }
-.run svg { overflow: visible }
-.run path, .scope path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke }
-.sound { grid-row: 3; width: calc(2.28 * var(--s)); height: 100%; margin-left: calc(.3 * var(--s)) }
-.sound path { stroke: var(--on-key); stroke-width: clamp(1px, .2vw, 2.5px) }
-.soon, .late { width: calc(4 * var(--s)); height: 100% }
-.soon { grid-row: 2 }
-.late { grid-row: 4 }
-.run .soon path, .run .late path { stroke: var(--on-key); stroke-width: 1.25; opacity: .7 }
-.run h3 { grid-row: 2; margin-top: calc(.06 * var(--a) - .7em) }
-.run h3.second { grid-row: 5 }
-.live { grid-row: 2; position: relative }
-.live b { position: absolute; left: calc(var(--at) * var(--s) + 7px); top: calc(var(--row) * 1% - .7em); white-space: nowrap }
-.whole { grid-row: 5; margin-left: calc(3.5 * var(--s) + 7px); margin-top: -1.05em; text-wrap: balance }
-.run h3.second { margin-top: -1.05em }
-figcaption { max-width: calc(44rem + 2 * var(--edge)); padding: 20px var(--edge) 0; font-size: .9375rem; color: var(--soft) }
-
-/* The terminal, in the app's own colours and by the app's own layout rules: beside each other
-   from 72 columns, stacked below that. */
-.tui { --l: 1.6em; position: relative; display: grid; grid-template-rows: auto 1fr auto auto; grid-template-columns: minmax(0, 1fr); margin-top: clamp(36px, 5vw, 56px); padding: 14px; font-size: clamp(12.5px, .72rem + .3vw, 15px); line-height: var(--l); box-shadow: 0 40px 70px -30px rgb(var(--shade) / .55) }
-.tui :focus-visible { outline-color: var(--said) }
-.tui p { text-wrap: wrap }
-.tui .top { padding: 2px 10px 12px; font-size: inherit }
-.transcript { padding: 14px 4px; border-radius: 8px; background: #100e0a; min-height: calc(17 * var(--l)) }
-.transcript > * { display: block; width: 100%; margin: 0 0 .7em; padding: .3em 10px; border: 0; border-radius: 6px; background: none; text-align: left; overflow-wrap: anywhere }
-.transcript button:hover { background: var(--screen-3) }
-.meta { display: block; white-space: pre; color: var(--dim) }
-.meta i { color: var(--said) }
-.panel { margin-top: 10px; padding: 16px; border-radius: 8px; background: var(--screen-2); text-align: center }
-.scope { display: block; width: 100%; height: 72px; margin-bottom: 14px; overflow: hidden }
-.scope path { stroke: var(--said); stroke-width: 2 }
-.model { color: var(--dim) }
-.hints { padding: 14px 10px 2px; color: var(--dim); display: flex; flex-wrap: wrap; gap: 6px 1.4em }
-.hints span { white-space: nowrap }
-.hints kbd { padding: 0 .7em; border-radius: 4px; background: var(--screen-3); color: var(--glass); font-size: 1em; font-weight: 400 }
-.hints kbd.go { background: var(--said); color: #1c1915; font-weight: 600 }
-.toast { position: absolute; right: 26px; bottom: 74px; padding: 12px 18px; border-radius: 6px; background: var(--screen-3); border-left: 4px solid var(--moss) }
-/* It stays in place while it is empty, so that screen readers hear what appears in it. */
-.toast:empty { padding: 0; border: 0; background: none }
-
-/* The caps are where they are on a keyboard: letters above, the long key below, the trackpad last. */
-.keys dl { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 20px; margin-top: clamp(32px, 4vw, 52px) }
-.keys dt { display: flex; align-items: flex-end; height: 88px; padding: 0 18px 20px; border-radius: 18px; background: linear-gradient(102deg, var(--cap-light), var(--cap) 70%); box-shadow: inset 0 -8px 0 rgb(9 40 24 / .16), 0 12px 20px -10px rgb(var(--shade) / .35); font: 600 1.25rem/1 var(--mono); color: #0f2c1d }
-.keys dd { margin-top: 14px; max-width: 30em }
-.keys :is(.bar, .pad) { grid-column: 1 / -1 }
-.keys .bar dt { background: linear-gradient(102deg, var(--key-light), var(--key) 62%); box-shadow: inset 0 -8px 0 var(--key-side), 0 12px 20px -10px rgb(var(--shade) / .35); color: var(--on-key) }
-.keys .pad dt { height: 132px; padding-bottom: 18px; background: none; box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink) }
-
-.names, .private, .install { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem }
-.names p, .private p, .notes p { max-width: 34em }
-.file { margin: 12px 0 8px }
-.file > p { padding-bottom: 10px; font-size: .9375rem; color: var(--soft) }
-.file pre, .code pre { overflow-x: auto; padding: 24px 28px; font-size: .9375rem; line-height: 1.8 }
-.file pre { font-size: clamp(1rem, .8rem + .9vw, 1.375rem) }
-.file pre:focus-visible, .code pre:focus-visible { border-radius: 16px }
-.code { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px }
-.code pre { width: 100% }
-.notes { display: grid; gap: 1.1rem }
-.private a { white-space: nowrap }
-:is(.notes, .names p) code { font-size: .88em; font-weight: 600; white-space: nowrap }
-
-footer { margin-top: clamp(100px, 13vw, 176px); padding: 56px var(--edge) 64px; display: grid; gap: 22px; background: var(--foot, var(--ink)); color: var(--on-foot, var(--room)) }
-footer :focus-visible { outline-color: var(--voice) }
-footer a { display: inline-flex; align-items: center; min-height: 44px }
-.home { font: 500 1.75rem/1.2 var(--head); letter-spacing: -.02em; text-decoration: none }
-.home:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em }
-footer ul { display: flex; flex-wrap: wrap; gap: 0 32px; font-size: .9375rem }
-
-@media (max-width: 639px) {
-  .file pre, .code pre { padding: 20px; white-space: pre-wrap; overflow-wrap: anywhere }
-  .mark + .mark { padding-left: 8px }
-  .mark { font-size: .8125rem }
-}
-@media (min-width: 640px) {
-  .keys dl { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px }
-  .keys :is(.q, .x, .c, .m) { grid-column: span 3 }
-  .keys .bar { grid-column: span 7 }
-  .keys .pad { grid-column: span 5 }
-  .keys .pad dt { height: 88px }
-}
-@media (min-width: 860px) {
-  .tui { grid-template: auto 1fr auto / 1fr auto; padding: 18px }
-  .top, .hints { grid-column: 1 / -1 }
-  .transcript { padding: 20px 10px }
-  .panel { width: 300px; margin: 0 0 0 12px; padding: 20px; display: flex; flex-direction: column; justify-content: center; position: relative }
-  .scope { height: 108px; margin-bottom: 20px }
-  .model { position: absolute; inset: auto 0 20px }
-}
-@media (min-width: 960px) {
-  .intro, .install { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 24px }
-  .intro h2, .install h2 { grid-row: span 3 }
-  .names, .private { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 24px }
-  .names h2, .file, .private h2 { grid-column: 1 / -1 }
-  .private h2 { font-size: min(1.2rem + 6.4vw, 6.5rem); line-height: 1; margin-bottom: 18px }
-  .run { --span: 4.5; --size: 1.5rem; --a: 196px; --b: 84px; --high: 116px; grid-template-rows: 76px var(--a) var(--high) var(--b) auto; padding-bottom: 40px }
-  .live b { margin-left: 4px }
-  .whole { padding-left: 4px }
-}
-@media (forced-colors: active) {
-  .key, .cap, .keys dt, .screen, .tui, .file pre, .code pre { border: 1px solid }
-  .run path { stroke: CanvasText }
-}
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; padding: 20px var(--edge) 34px; font-size: 15px; color: var(--soft) }
+footer ul { display: flex; flex-wrap: wrap; gap: 0 26px }
+footer a { display: inline-flex; align-items: center; min-height: 40px }
+@media (forced-colors: active) { .tui, .key, .get pre { border: 1px solid } }
 
 /* The poster on the homepage grows into the first screen. */
 @view-transition { navigation: auto }
