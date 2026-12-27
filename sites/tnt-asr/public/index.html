@@ -6,18 +6,16 @@
 <title>TNT: voice to text in your Mac terminal, on Apple silicon</title>
 <meta name="description" content="Tap Space, talk, and the text is in your terminal and on your clipboard. TNT runs speech recognition on your Mac and makes no network requests.">
 <link rel="canonical" href="https://appautomaton.com/tnt-asr/">
-<meta name="theme-color" content="#d9e9d7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#12251a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1b14" media="(prefers-color-scheme: dark)">
 <script>(()=>{const r=document.documentElement;let t,m;try{t=localStorage.getItem('aa-mode');m=localStorage.getItem('aa-motion')}catch{}r.dataset.theme=t==='light'?'day':t==='dark'?'night':matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';r.dataset.motion=m==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'
-if(r.dataset.motion==='on')r.dataset.wait=''
 // The poster on the homepage grows into the first screen of this page.
 const carry=(e,url)=>{const v=e.viewTransition;if(!v)return;if(r.dataset.motion==='off'||!url||new URL(url).pathname!=='/'||scrollY>innerHeight)return v.skipTransition();r.classList.add('arriving');v.finished.finally(()=>r.classList.remove('arriving'))}
 addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.url));addEventListener('pageswap',e=>carry(e,e.activation?.entry.url))})()</script>
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f%5B0%5D=ranade@500&amp;f%5B1%5D=general-sans@400,500,600&amp;f%5B2%5D=jet-brains-mono@400,600&amp;display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f%5B0%5D=switzer@400,500,600&amp;f%5B1%5D=jet-brains-mono@400,600&amp;display=swap">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="preload" href="assets/voice.bin" as="fetch" crossorigin>
-<script type="module" src="assets/app.js" onerror="delete document.documentElement.dataset.wait"></script>
+<script type="module" src="assets/app.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="TNT: talk, and your terminal types">
 <meta property="og:description" content="Voice to text in the terminal, for Macs with Apple silicon. Tap Space, talk, and the text is on your clipboard.">
@@ -25,7 +23,7 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
 <meta property="og:image" content="https://appautomaton.com/tnt-asr/assets/social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A spoken sentence as a sculpture. Clear orange sheets stand in a row on a mint ground, and each has the outline of one moment of the voice.">
+<meta property="og:image:alt" content="An orange wire, wound into the shape of a spoken sentence, runs into a terminal. The terminal shows the sentence as text.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -55,129 +53,67 @@ addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.ur
 <body>
 <a class="skip" href="#install">Skip to the install steps</a>
 <header>
-  <a class="name" href="#top" aria-label="TNT, top of the page"><svg class="voices" viewBox="0 0 64 64" aria-hidden="true"><radialGradient id="mark-a" gradientUnits="userSpaceOnUse" cx="8" cy="24" r="24"><stop offset="0" stop-color="#f2fcf1"/><stop offset="0.4" stop-color="#a5dcb8"/><stop offset="1" stop-color="#3c9264"/></radialGradient><radialGradient id="mark-b" gradientUnits="userSpaceOnUse" cx="43" cy="21" r="30"><stop offset="0" stop-color="#f2fcf1"/><stop offset="0.4" stop-color="#a5dcb8"/><stop offset="1" stop-color="#3c9264"/></radialGradient><radialGradient id="mark-c" gradientUnits="userSpaceOnUse" cx="24.5" cy="15" r="48"><stop offset="0" stop-color="#ffdcae"/><stop offset="0.4" stop-color="#ff9a45"/><stop offset="0.82" stop-color="#ec6a10"/><stop offset="1" stop-color="#c24c00"/></radialGradient><path fill="url(#mark-a)" d="M0 32C6.3 32 6.6 18 15 18C23.4 18 22.5 32 30 32C22.5 32 23.4 46 15 46C6.6 46 6.3 32 0 32z"/><path fill="url(#mark-b)" d="M34 32C39.7 32 39.9 13 47.5 13C56.7 13 55.8 32 64 32C55.8 32 56.7 51 47.5 51C39.9 51 39.7 32 34 32z"/><path fill="url(#mark-c)" d="M15 32C21.5 32 21.8 1.5 30.4 1.5C41.4 1.5 40.2 32 50 32C40.2 32 41.4 62.5 30.4 62.5C21.8 62.5 21.5 32 15 32z"/></svg>TNT</a>
-  <nav aria-label="This page">
+  <a class="name" href="#top" aria-label="TNT, top of the page"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#ff5a1f"/><path d="M12 28v8M24 16v32M36 24v16" stroke="#fff" stroke-width="8" stroke-linecap="round"/><rect x="45" y="14" width="11" height="36" rx="1.5" fill="#17110c"/></svg>TNT</a>
+  <nav aria-label="Links">
     <a href="#install">Install</a>
-    <a href="https://github.com/appautomaton/tnt-asr">Source</a>
+    <a href="https://github.com/appautomaton/tnt-asr">GitHub</a>
   </nav>
 </header>
 
 <main id="top">
 <section class="first" aria-labelledby="title">
-  <div class="caption">
-    <h1 id="title">Talk, and your <br>terminal types.</h1>
-    <p>TNT is voice to text for the terminal on your Mac. Tap Space, talk, and tap Space again. The text is on your clipboard, and the audio never left your Mac.</p>
+  <h1 id="title">Talk, and your terminal types.</h1>
+  <p class="lede">TNT is voice to text for the terminal on your Mac. Tap Space, talk, and tap Space again. The text is on your clipboard, and the audio never left your Mac.</p>
+  <div class="acts">
+    <button class="key" type="button"><kbd>space</kbd> <span class="next">Tap to talk</span></button>
+    <a href="#install">Install it</a>
   </div>
-  <div class="scene" role="img" aria-label="A spoken sentence as a sculpture. Each clear sheet is one moment of the voice."></div>
-  <div class="press">
-    <button class="key" type="button" disabled><span class="cap"><span class="legend">space</span> <span class="next">press to talk</span></span></button>
-    <div class="screen">
-      <p class="top"><span><b>TNT</b> <i>R2T2</i></span> <span class="cue"><span class="state">ready</span> <span class="time" aria-hidden="true"></span></span></p>
-      <p class="said" id="said"><span data-w="0.3 0.52 1.44">Run</span> <span data-w="0.52 0.6 1.52">the</span> <span data-w="0.6 1.25 2.08">tests,</span> <span data-w="1.43 1.66 2.72">then</span> <span data-w="1.66 1.95 2.8">push</span> <span data-w="1.95 2.04 2.88">it</span> <span data-w="2.04 2.16 2.96">to</span> <span data-w="2.16 2.56 3.5">main.</span><i class="cursor" aria-hidden="true"></i></p>
-    </div>
-    <p class="note" role="status">This demonstration always says the same sentence. It never turns on your microphone.</p>
-    <button class="copy" type="button" data-copy="#said">Copy the sentence</button>
-  </div>
-</section>
-
-<section class="models" aria-labelledby="models">
-  <div class="intro">
-    <h2 id="models">Two models hear the same sentence</h2>
-    <p><b>Confucius4-R2T2</b> writes while you talk. TNT uses it unless you switch. The text can run about a second behind your voice, and once a word appears, it stays. It also follows you when one sentence mixes Chinese and English.</p>
-    <p><b>Qwen3-ASR-1.7B</b> waits until you stop and then writes the whole recording. If you have both models, press <kbd>m</kbd> between recordings to switch.</p>
-  </div>
-  <figure class="times">
-    <div class="run">
-      <p class="mark" style="--at:0"><kbd>space</kbd> You start talking.</p>
-      <p class="mark" style="--at:2.9"><kbd>space</kbd> You stop.</p>
-      <svg class="sound" viewBox="0 0 2280 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V60M36 22V78M72 7V93M108 4V96M144 13V87M180 23V77M216 19V81M253 11V89M289 28V72M325 39V61M361 17V83M397 14V86M433 8V92M469 2V98M505 2V98M541 4V96M577 9V91M613 20V80M649 23V77M685 25V75M722 32V68M758 48V52M794 48V52M830 37V63M866 28V72M902 32V68M938 45V55M974 49V51M1010 49V51M1046 49V51M1082 49V51M1118 49V51M1155 38V62M1191 12V88M1227 4V96M1263 8V92M1299 19V81M1335 27V73M1371 39V61M1407 30V70M1443 17V83M1479 12V88M1515 12V88M1551 8V92M1587 12V88M1624 11V89M1660 12V88M1696 33V67M1732 40V60M1768 14V86M1804 12V88M1840 14V86M1876 18V82M1912 8V92M1948 4V96M1984 4V96M2020 6V94M2056 11V89M2093 14V86M2129 19V81M2165 25V75M2201 30V70M2237 40V60M2273 49V51"/></svg>
-      <svg class="soon" viewBox="0 0 4 100" preserveAspectRatio="none" aria-hidden="true"><path d="M.6 100 1.44 6M1.25 100 2.08 32M2.16 100 2.72 58M2.56 100 3.5 84"/></svg>
-      <svg class="late" viewBox="0 0 4 100" preserveAspectRatio="none" aria-hidden="true"><path d="M.6 0 3.5 100M1.25 0 3.5 100M2.16 0 3.5 100M2.56 0 3.5 100"/></svg>
-      <h3>R2T2</h3>
-      <p class="live"><b style="--at:1.44;--row:6">Run the</b> <b style="--at:2.08;--row:32">tests,</b> <b style="--at:2.72;--row:58">then push it to</b> <b style="--at:3.5;--row:84">main.</b></p>
-      <h3 class="second">Qwen3-ASR</h3>
-      <p class="whole"><b>Run the tests, then push it to main.</b></p>
-    </div>
-    <figcaption>Read it from left to right. Each line joins a spoken phrase to its text. The timing is an illustration. In the source version, R2T2 works through the sound 640 ms at a time and holds back the last two tokens.</figcaption>
-  </figure>
-</section>
-
-<section class="app" aria-labelledby="app">
-  <div class="intro">
-    <h2 id="app">The whole app is one screen</h2>
-    <p>This is TNT during a recording. The transcript fills up as you go, and clicking an entry copies it again. That works on these entries too.</p>
-  </div>
-  <div class="tui" role="group" aria-label="TNT in a terminal, while recording">
-    <p class="top"><span><b>TNT</b> <i>R2T2</i></span> <b class="rec">recording</b></p>
+  <div class="tui" role="group" aria-label="TNT in a terminal">
+    <p class="top"><span><b>TNT</b> <i>R2T2</i></span> <span class="cue"><span class="state">ready</span> <span class="time" aria-hidden="true"></span></span></p>
     <div class="transcript">
-      <button type="button"><span class="meta"><i>#1</i>  4.2s  14:32:01</span><span>Push the int8 checkpoint, then update the README.</span></button>
-      <button type="button"><span class="meta"><i>#2</i>  2.8s  14:32:40</span><span>Why does the second run still read the old cache?</span></button>
-      <button type="button"><span class="meta"><i>#3</i>  3.6s  14:33:12</span><span>Look at this error. I think the path is wrong.</span></button>
-      <p>Run the tests,</p>
+      <button type="button"><span class="meta">#1  4.2s  14:32:01</span><span>Push the int8 checkpoint, then update the README.</span></button>
+      <button type="button"><span class="meta">#2  2.8s  14:32:40</span><span>Why does the second run still read the old cache?</span></button>
+      <button type="button"><span class="meta">#3  3.6s  14:33:12</span><span>Look at this error. I think the path is wrong.</span></button>
+      <button type="button"><span class="meta">#4  3.1s  14:34:27</span><span>Yes, fix it, and add a test for the empty file.</span></button>
+      <p class="said" id="said"><span data-w="0.22">Run</span> <span data-w="0.3">the</span> <span data-w="0.95">tests,</span> <span data-w="1.36">then</span> <span data-w="1.65">push</span> <span data-w="1.74">it</span> <span data-w="1.86">to</span> <span data-w="2.26">main.</span><i class="cursor" aria-hidden="true"></i></p>
     </div>
-    <div class="panel">
-      <svg class="scope" viewBox="0 0 2280 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V60M36 22V78M72 7V93M108 4V96M144 13V87M180 23V77M216 19V81M253 11V89M289 28V72M325 39V61M361 17V83M397 14V86M433 8V92M469 2V98M505 2V98M541 4V96M577 9V91M613 20V80M649 23V77M685 25V75M722 32V68M758 48V52M794 48V52M830 37V63M866 28V72M902 32V68M938 45V55M974 49V51M1010 49V51M1046 49V51M1082 49V51M1118 49V51M1155 38V62M1191 12V88M1227 4V96M1263 8V92M1299 19V81M1335 27V73M1371 39V61M1407 30V70M1443 17V83M1479 12V88M1515 12V88M1551 8V92M1587 12V88M1624 11V89M1660 12V88M1696 33V67M1732 40V60M1768 14V86M1804 12V88M1840 14V86M1876 18V82M1912 8V92M1948 4V96M1984 4V96M2020 6V94M2056 11V89M2093 14V86M2129 19V81M2165 25V75M2201 30V70M2237 40V60M2273 49V51"/></svg>
-      <p><b class="rec">recording</b>  00:02.4</p>
-      <p class="model">confucius4-r2t2-bf16<br>16 kHz</p>
-    </div>
-    <p class="hints"><span><kbd class="go">space</kbd> <b class="rec">stop</b></span><span><kbd>c</kbd> copy</span><span><kbd>x</kbd> clear</span><span><kbd>m</kbd> model</span><span><kbd>q</kbd> quit</span></p>
+    <p class="hints"><span><kbd class="go">space</kbd> <span class="does">talk</span></span><span><kbd>c</kbd>copy</span><span><kbd>x</kbd>clear</span><span><kbd>m</kbd>model</span><span><kbd>q</kbd>quit</span></p>
     <p class="toast" role="status"></p>
   </div>
+  <p class="note" role="status">This demonstration always says the same sentence. It never turns on your microphone.</p>
 </section>
 
-<section class="keys" aria-labelledby="keys">
-  <h2 id="keys">Five keys and a click</h2>
-  <dl>
-    <div class="q"><dt>q</dt><dd>Quits.</dd></div>
-    <div class="x"><dt>x</dt><dd>Clears the transcript.</dd></div>
-    <div class="c"><dt>c</dt><dd>Copies the last entry.</dd></div>
-    <div class="m"><dt>m</dt><dd>Switches the model.</dd></div>
-    <div class="bar"><dt>space</dt><dd>Starts and stops a recording. You can also hold it down while you talk. It stops by itself after 3 minutes.</dd></div>
-    <div class="pad"><dt>click</dt><dd>Copies the entry you click.</dd></div>
-  </dl>
-</section>
-
-<section class="names" aria-labelledby="names">
-  <h2 id="names">Give it the names it keeps getting wrong</h2>
-  <div class="file">
-    <p><code>~/.config/tnt/context.txt</code></p>
-    <pre tabindex="0" aria-label="An example context file"><code>Anthropic, Claude, Claude Code, Codex, MLX, Qwen
-Software engineering dictation.</code></pre>
+<section class="know">
+  <div>
+    <h2>Good to know</h2>
+    <dl>
+      <div><dt>Two models</dt><dd><b>Confucius4-R2T2</b> writes while you talk, about a second behind your voice. A word that has appeared stays. It also follows you when one sentence mixes Chinese and English.</dd><dd><b>Qwen3-ASR-1.7B</b> waits until you stop and then writes the whole recording. Press <kbd>m</kbd> between recordings to switch.</dd></div>
+      <div><dt>Private</dt><dd>Both run on the Mac’s own GPU, through <a href="https://appautomaton.com/mlx-speech/">mlx-speech</a>. TNT makes no network requests while it runs, and it needs no PyTorch.</dd></div>
+      <div><dt>Keys</dt><dd>Tap Space to start and stop, or hold it while you talk. A recording stops by itself after 3 minutes. Click an entry to copy it again.</dd></div>
+      <div><dt>Names</dt><dd>Put the names it keeps getting wrong on the first line of <code>~/.config/tnt/context.txt</code> and what you usually talk about on the second. TNT reads the file for every recording. It replaces the built-in names, which are Anthropic, Claude, Claude Code and Codex.</dd></div>
+    </dl>
   </div>
-  <p>Put the names on the first line and what you usually talk about on the second. TNT reads the file again for every recording.</p>
-  <p>TNT knows the first four names here without a file. Your file replaces that list, so keep the names you still want. List only the ones it mishears, because each extra name weakens the others.</p>
-</section>
-
-<section class="private" aria-labelledby="private">
-  <h2 id="private">Your voice stays on your Mac</h2>
-  <p>Both models run on the Mac’s own GPU, through <a href="https://appautomaton.com/mlx-speech/">mlx-speech</a>. TNT makes no network requests while it runs, and it needs no PyTorch.</p>
-  <p>A small Swift program does the recording. It starts when you press Space and ends when you stop. If it won’t exit, TNT forces it to quit, so macOS can release the microphone.</p>
-</section>
-
-<section class="install" id="install" aria-labelledby="get">
-  <h2 id="get">Install it from source</h2>
-  <div class="code">
+  <div class="get" id="install">
+    <h2>Install it from source</h2>
     <pre tabindex="0" aria-label="Install commands"><code id="source">git clone https://github.com/appautomaton/tnt-asr.git
 cd tnt-asr
 uv sync
 ./bootstrap-mlx-asr.sh
 uv run tnt</code></pre>
     <button class="copy" type="button" data-copy="#source">Copy the commands</button>
-  </div>
-  <div class="notes">
-    <p>You need a Mac with Apple silicon, Python 3.13 or newer, <a href="https://docs.astral.sh/uv/">uv</a>, and the Xcode command line tools, which build the microphone program. <code>xcode-select --install</code> gets you those.</p>
-    <p>The bootstrap script downloads R2T2, about 4.1 GB. To add Qwen3-ASR, another 2.5 GB, run <code>./bootstrap-mlx-asr.sh qwen3</code>.</p>
-    <p>The release on PyPI, 0.1.3 from September, is older than the source. It defaults to Qwen3-ASR, doesn’t read <code>context.txt</code> and has no 3-minute limit. Install it with <code>uv tool install automaton-tnt</code> and download a model separately.</p>
+    <div class="notes">
+      <p><b>You need</b> a Mac with Apple silicon, Python 3.13 or newer, <a href="https://docs.astral.sh/uv/">uv</a>, and the Xcode command line tools, which you get with <code>xcode-select --install</code>.</p>
+      <p><b>It downloads</b> R2T2, about 4.1 GB. Run <code>./bootstrap-mlx-asr.sh qwen3</code> to add Qwen3-ASR, another 2.5 GB.</p>
+      <p><b>PyPI is behind.</b> Version 0.1.3 from September uses Qwen3-ASR, doesn’t read <code>context.txt</code> and has no 3-minute limit. Get it with <code>uv tool install automaton-tnt</code> and download a model separately.</p>
+    </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <p><a class="home" href="https://appautomaton.com/">App Automaton</a></p>
+  <p><a href="https://appautomaton.com/">App Automaton</a></p>
   <ul>
-    <li><a href="https://github.com/appautomaton/tnt-asr">TNT on GitHub</a></li>
     <li><a href="https://github.com/appautomaton/tnt-asr/blob/master/LICENSE">MIT license</a></li>
-    <li><a href="https://appautomaton.com/mlx-speech/">mlx-speech</a></li>
     <li><a href="https://huggingface.co/appautomaton/confucius4-r2t2-bf16-mlx">R2T2 checkpoint</a></li>
     <li><a href="https://huggingface.co/appautomaton/qwen3-asr-1.7b-int8-mlx">Qwen3-ASR checkpoint</a></li>
   </ul>

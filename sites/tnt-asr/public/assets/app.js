@@ -1,116 +1,101 @@
-// The page is finished without this file. Here it learns to do a take: the sculpture lies down, and
-// while the sentence is spoken, each sheet stands up at its moment. The picture is a function of one
-// clock, so nothing is drawn while nothing moves.
-import {PAINTS, SHEETS, TONES, build, place} from './scene.js'
+// The page is finished without this file. Here it learns to do a take: the voice runs through the
+// wire, and each word appears when its sound has reached the terminal. The picture is a function of
+// one clock, so nothing is drawn while nothing moves.
+import {PAINTS, PLACES, build} from './wire.js'
 
 const root = document.documentElement, $ = selector => document.querySelector(selector)
-const first = $('.first'), stage = $('.scene'), said = $('.said'), key = $('.key')
-const copyWords = $('[data-copy="#said"]'), note = $('.note'), state = $('.state'), time = $('.time'), next = $('.next')
+const first = $('.first'), screen = $('.tui'), said = $('.said'), key = $('.key'), note = $('.note')
+const state = $('.state'), time = $('.time'), next = $('.next'), does = $('.does')
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), dark = matchMedia('(prefers-color-scheme: dark)')
 const keep = name => { try { return localStorage.getItem(name) } catch { return null } }
 const moves = () => root.dataset.motion === 'on'
-
-// The mark says it again, from left to right, when somebody points at the name. It always finishes.
-const title = $('.name'), voices = [1, 3, 2].map(n => $(`.voices path:nth-of-type(${n})`)), easing = 'cubic-bezier(.45, 0, .2, 1)'
-const speak = () => {
-  if (moves() && !title.getAnimations({subtree: true}).length) voices.forEach((path, n) => path.animate([1, .3, 1.05, 1].map((size, i) => ({transform: `scaleY(${size})`, offset: [0, .35, .72, 1][i], easing})), {duration: 1000, delay: n * 100}))
-}
-for (const event of ['pointerenter', 'focus']) title.addEventListener(event, speak)
-
-// Seconds. The voice starts at VOICE and lasts LENGTH. A take ends by itself at LAST here, and after
-// 3 minutes in the app. The sheets need FALL to lie down before the clock starts.
-const FALL = .32, VOICE = .3, LENGTH = 2.28, LAST = 2.9, CLOSING = .2, WRITING = .4, SETTLE = .5, NEVER = 1e3
-const LYING = 1.5 // radians
-const words = [...said.querySelectorAll('[data-w]')].map(element => {
-  const [from, to, at] = element.dataset.w.split(' ').map(Number)
-  return {element, from, to, at}
-})
-
-let clock = 0, stop = NEVER, running = false, phase = 'ready', alone = false, waiting = false // alone: the page pressed its own key
-const sheets = new Float32Array(SHEETS * 3), before = new Float32Array(SHEETS) // lean, light, height
 const clamp = v => Math.min(1, Math.max(0, v))
 
-// How the sheets stand at this moment.
-function pose() {
-  for (let n = 0; n < SHEETS; n++) {
-    const part = n / (SHEETS - 1), since = clock - VOICE - part * LENGTH
-    let lean, light = 0
-    if (since > 0 && VOICE + part * LENGTH < stop) {
-      // It swings up, goes a little too far and comes back.
-      lean = LYING * Math.exp(-9 * since) * (Math.cos(7 * since) + 1.1 * Math.sin(7 * since))
-      light = Math.exp(-5.5 * since)
-    } else {
-      const down = clamp((clock + FALL - .14 * (1 - part)) / .44)
-      lean = before[n] + (LYING - before[n]) * down * down * (3 - 2 * down)
-    }
-    sheets[n * 3] = lean; sheets[n * 3 + 1] = light
-  }
-}
-function stand() { for (let n = 0; n < SHEETS; n++) { sheets[n * 3] = VOICE + n / (SHEETS - 1) * LENGTH < stop ? 0 : LYING; sheets[n * 3 + 1] = 0 } }
+// How loud the sentence is, in 128 steps, measured from a voice of macOS by make/voice.py.
+const LOUD = '194373a5cfe6ead9b8927a7d95b1b79968464c729fbfd1dfecf8fffffbf3e8dbc9b39b846e5b4d41301c0c06091422313b3c342514080200000000000001081e4c8ac3e8f6f2ddbb926d4f3e4054708ca6bbc9d3d8d6cdc3c4ced9d6ba88543c5081b0ccd4c9b29d9db5d4ebf4f5f0e9ddcdbdaea08d77604f413425170c0400'
+  .match(/../g).map(pair => (parseInt(pair, 16) / 255) ** 1.15)
+const loud = part => { if (part <= 0 || part >= 1) return 0; const at = part * 127, n = Math.floor(at); return LOUD[n] + (LOUD[n + 1] - LOUD[n]) * (at - n) }
+
+// Seconds. The voice starts at VOICE, lasts LENGTH, and needs LAG to run through the wire, because the
+// text of R2T2 is about a second behind. A take ends by itself at LAST here, in the app after 3 minutes.
+const VOICE = .25, LENGTH = 2.28, LAG = .95, LAST = 2.75, CLOSING = .2, LEAVE = .55, RETURN = 1.15, NEVER = 1e3
+const words = [...said.querySelectorAll('[data-w]')].map(element => ({element, to: Number(element.dataset.w)}))
+let clock = NEVER, stop = LAST, running = false, phase = 'ready', alone = false
+const heard = () => clamp((stop - VOICE) / LENGTH), arrival = word => VOICE + word.to + LAG
+const done = () => Math.max(stop + CLOSING, ...words.filter(word => VOICE + word.to <= stop).map(arrival)) + .1
 
 // ---------------------------------------------------------------- the picture
 
-let scene = null, canvas = null, voice = null, look = null, turn = [0, 0], wanted = [0, 0], broken = 0
+const ROOM = 110 // The shadow reaches a little further down than the first screen.
+let scene = null, canvas = null, view = null, broken = 0
+const widths = new Float32Array(PLACES)
 function open() {
-  if (scene || !voice || broken > 2) return
+  if (scene || broken > 2) return
   canvas = document.createElement('canvas')
   canvas.setAttribute('aria-hidden', 'true')
-  try { scene = build(canvas, voice) } catch (error) { console.warn('The sculpture cannot be drawn here.', error); broken = 3 }
-  stage.classList.toggle('still', !scene)
+  try { scene = build(canvas) } catch (error) { console.warn('The wire cannot be drawn here.', error); broken = 3 }
+  first.classList.toggle('flat', !scene)
   if (!scene) return
   first.prepend(canvas)
-  // The system can take the graphics away. A picture takes the place of the sculpture, and a moment
-  // later the page tries again with a new canvas.
-  canvas.addEventListener('webglcontextlost', () => {
-    canvas.remove(); scene = null; broken++
-    stage.classList.add('still')
-    if (running) { finish(); clock = NEVER }
-    setTimeout(() => { open(); wake() }, 1000)
-  }, {once: true})
+  // The system can take the graphics away. A moment later the page tries again with a new canvas.
+  canvas.addEventListener('webglcontextlost', () => { canvas.remove(); scene = null; broken++; setTimeout(() => { open(); wake() }, 1000) }, {once: true})
   fit()
 }
 function fit() {
   if (!scene) return
-  const size = first.getBoundingClientRect(), box = stage.getBoundingClientRect()
+  const size = {left: first.getBoundingClientRect().left, top: first.getBoundingClientRect().top, width: first.clientWidth, height: first.clientHeight + ROOM}, box = screen.getBoundingClientRect(), line = said.getBoundingClientRect(), phone = innerWidth < 960
   const density = Math.min(devicePixelRatio, 2, Math.sqrt(6e6 / (size.width * size.height)))
   const wide = Math.round(size.width * density), high = Math.round(size.height * density)
   if (canvas.width !== wide || canvas.height !== high) { canvas.width = wide; canvas.height = high; canvas.style.width = `${size.width}px`; canvas.style.height = `${size.height}px` }
-  look = place(size, {left: box.left - size.left, top: box.top - size.top, width: box.width, height: box.height}, box.width < box.height * 1.12)
+  const left = box.left - size.left, top = box.top - size.top
+  // On a phone the wire comes in from above.
+  const lift = phone ? 88 : 0, port = phone ? [left + box.width - 44, top + 4] : [left + 4, line.top - size.top + 17]
+  const reach = port[0] + lift + 60, begin = phone ? lift + 6 : 10, span = Math.min(600, reach - begin - 60)
+  view = {size: [size.width, size.height], port, lift, reach, begin, span, tall: phone ? 58 : 116, thick: phone ? 1.05 : 1.35}
   draw()
 }
 function draw() {
   if (!scene) return
-  scene.draw(sheets, {...look, yaw: look.yaw + turn[0], pitch: look.pitch + turn[1]}, PAINTS[root.dataset.theme])
+  const {reach, begin, span, tall} = view, now = clock, end = done()
+  // At rest the sentence stands in the wire. It leaves into the terminal when a take starts, and
+  // comes back when the take is written.
+  const leave = clamp((now + LEAVE) / LEAVE), back = clamp((now - end) / RETURN)
+  const shift = now < end ? leave * leave * (reach + span) : -((1 - back) ** 3) * (reach + 40)
+  const far = heard(), second = LAG / LENGTH / span // how much of the sentence is in one pixel
+  for (let n = 0; n < PLACES; n++) {
+    const d = n / (PLACES - 1) * reach, along = d - begin
+    // The last second that was heard, or a second from the voice that is running through now.
+    let part = far - second * (span - along - shift), wide = along + shift > -40 && part < far ? loud(part) : 0
+    if (now > 0 && now < end) { part = (now - VOICE - LAG) / LENGTH + second * along; if (part < far) wide = Math.max(wide, loud(part)) }
+    // It gets narrow where it goes into the terminal.
+    const door = clamp(along / 58)
+    widths[n] = wide * tall * door * (2 - door)
+  }
+  scene.draw({...view, widths}, PAINTS[root.dataset.theme])
   canvas.classList.add('drawn')
 }
 
 // ---------------------------------------------------------------- the take
 
-const DEMO = note.textContent, NEXT = {ready: 'press to talk', recording: 'press to stop', 'closing mic': '', writing: ''}
+const DEMO = note.textContent, NEXT = {ready: 'Tap to talk', recording: 'Tap to stop', 'closing mic': 'Writing', writing: 'Writing'}
 function become(name) {
   if (phase === name) return
-  phase = name
-  root.dataset.state = name
+  phase = root.dataset.state = name
   state.textContent = name
   next.textContent = NEXT[name]
+  does.textContent = name === 'recording' ? 'stop' : 'talk'
   if (name !== 'recording') time.textContent = ''
-  if (name === 'ready') tell()
   if (name === 'recording') note.textContent = DEMO
+  if (name === 'ready') {
+    const count = words.filter(word => VOICE + word.to <= stop).length
+    note.textContent = !count ? 'You stopped before the first word. Tap Space again and wait a moment.'
+      : count < words.length ? 'You stopped early, so only the first words are here.'
+      : 'TNT would have copied this for you by now. Click the line to copy it here.'
+  }
 }
-function tell() {
-  const heard = words.filter(word => word.from < stop).length
-  copyWords.style.visibility = heard ? '' : 'hidden'
-  note.textContent = !heard ? 'You stopped before the first word. Press Space again and wait a moment.'
-    : heard < words.length ? 'You stopped early, so only the first part is here.'
-    : 'TNT would have copied this for you by now. This demonstration copies nothing until you ask.'
-}
-// A word is there once the model has written it, and at the latest when the take is written.
-function write(done) { for (const {element, from, at} of words) element.classList.toggle('unsaid', !(from < stop && (done || clock >= at))) }
-
+function write(all) { for (const word of words) word.element.classList.toggle('unsaid', !(VOICE + word.to <= stop && (all || clock >= arrival(word)))) }
 function start() {
-  for (let n = 0; n < SHEETS; n++) before[n] = sheets[n * 3]
-  clock = -FALL; stop = NEVER; running = true; waiting = false
-  copyWords.style.visibility = 'hidden'
+  clock = -LEAVE; stop = NEVER; running = true
   become('recording')
   // Without motion the result is there at once.
   if (!moves()) { stop = LAST; rest(); return }
@@ -119,61 +104,38 @@ function start() {
 }
 function finish() { if (stop === NEVER) stop = Math.min(Math.max(clock, 0), LAST) }
 function rest() {
-  running = alone = false
   if (stop === NEVER) stop = LAST
-  stand()
-  write(true)
-  become('ready')
-  copyWords.style.visibility = words[0].from < stop ? '' : 'hidden'
-  draw()
+  running = alone = false; clock = NEVER
+  write(true); become('ready'); draw()
 }
 
 let request = 0, last = 0, seen = true
-const turning = () => Math.abs(wanted[0] - turn[0]) + Math.abs(wanted[1] - turn[1]) > .0008
-function wake() { if ((running || turning()) && seen && !document.hidden && !request) { last = performance.now(); request = requestAnimationFrame(frame) } }
+function wake() { if (running && seen && !document.hidden && !request) { last = performance.now(); request = requestAnimationFrame(frame) } }
 function frame(now) {
   request = 0
-  if (!seen || document.hidden) return
+  if (!running || !seen || document.hidden) return
   // After a pause nothing is caught up.
-  const gap = Math.min(.05, Math.max(0, (now - last) / 1000))
-  last = now
-  const near = 1 - Math.exp(-6 * gap)
-  turn = turn.map((v, n) => v + (wanted[n] - v) * near)
-  if (running) {
-    clock += gap
-    if (stop === NEVER && clock >= LAST) finish()
-    const since = clock - stop
-    if (since < 0) {
-      become('recording')
-      const shown = `00:0${Math.max(0, clock).toFixed(1)}`
-      if (time.textContent !== shown) time.textContent = shown
-    } else become(since < CLOSING ? 'closing mic' : since < CLOSING + WRITING ? 'writing' : 'ready')
-    write(since > CLOSING + WRITING)
-    if (since > CLOSING + WRITING + SETTLE) rest()
-    else { pose(); draw() }
-  } else draw()
-  if (running || turning()) request = requestAnimationFrame(frame)
+  clock += Math.min(.05, Math.max(0, (now - last) / 1000)); last = now
+  if (stop === NEVER && clock >= LAST) finish()
+  if (clock < stop) {
+    become('recording')
+    const shown = `00:0${Math.max(0, clock).toFixed(1)}`
+    if (time.textContent !== shown) time.textContent = shown
+  } else become(clock < stop + CLOSING ? 'closing mic' : clock < done() ? 'writing' : 'ready')
+  write(clock >= done())
+  if (clock >= done() + RETURN) rest()
+  else { draw(); request = requestAnimationFrame(frame) }
 }
-new IntersectionObserver(entries => { seen = entries.at(-1).isIntersecting; wake(); show() }).observe(first)
-document.addEventListener('visibilitychange', () => { wake(); show() })
-
-// A mouse turns the sculpture a little, so that one can look between the sheets.
-if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  first.addEventListener('pointermove', event => {
-    if (!moves()) return
-    wanted = [(.5 - event.clientX / innerWidth) * .3, (event.clientY / innerHeight - .5) * .05]
-    wake()
-  })
-  first.addEventListener('pointerleave', () => { wanted = [0, 0]; wake() })
-}
+new IntersectionObserver(entries => { seen = entries.at(-1).isIntersecting; wake() }).observe(first)
+document.addEventListener('visibilitychange', wake)
 
 // ---------------------------------------------------------------- the key
 
 // The key works like the one in the app: a tap starts and the next tap stops, and a key that is held
 // records until it is let go. Enter and assistive tools arrive as a plain click.
-let since = 0, began = false, handled = 0
+let since = 0, began = false, handled = 0, touched = false
 function down() {
-  waiting = false
+  touched = true
   key.classList.add('down')
   if (phase === 'closing mic' || phase === 'writing') { began = false; return }
   since = performance.now()
@@ -199,6 +161,8 @@ key.addEventListener('keydown', event => {
 })
 key.addEventListener('keyup', event => { if (event.key === ' ') { event.preventDefault(); up() } })
 key.addEventListener('blur', up)
+key.addEventListener('contextmenu', event => event.preventDefault())
+key.addEventListener('click', () => { if (performance.now() - handled > 500) { down(); key.classList.remove('down') } })
 // The page says "Tap Space", so the space bar works while the first screen is in view and nothing else has the focus.
 const loose = event => event.key === ' ' && event.target === document.body && !(event.metaKey || event.ctrlKey || event.altKey || event.shiftKey)
 document.addEventListener('keydown', event => {
@@ -207,66 +171,46 @@ document.addEventListener('keydown', event => {
   if (!event.repeat) down()
 })
 document.addEventListener('keyup', event => { if (loose(event)) up() })
-key.addEventListener('contextmenu', event => event.preventDefault())
-key.addEventListener('click', () => { if (performance.now() - handled > 500) { down(); key.classList.remove('down') } })
 
-// Copying happens only when somebody asks for it.
+// ---------------------------------------------------------------- copying, only when somebody asks
+
 async function copy(text) { try { await navigator.clipboard.writeText(text); return true } catch { return false } }
-for (const button of document.querySelectorAll('[data-copy]')) {
-  const label = button.textContent
-  let timer
-  button.addEventListener('click', async () => {
-    const source = $(button.dataset.copy), text = source === said ? words.filter(word => !word.element.classList.contains('unsaid')).map(word => word.element.textContent).join(' ') : source.textContent
-    button.textContent = await copy(text) ? 'Copied' : 'Couldn’t copy'
-    clearTimeout(timer)
-    timer = setTimeout(() => { button.textContent = label }, 2000)
-  })
-}
+const commands = $('[data-copy]'), label = commands.textContent
+let labelling
+commands.addEventListener('click', async () => {
+  commands.textContent = await copy($(commands.dataset.copy).textContent) ? 'Copied' : 'Couldn’t copy'
+  clearTimeout(labelling); labelling = setTimeout(() => { commands.textContent = label }, 2000)
+})
 const toast = $('.toast')
 let toasting
-document.querySelectorAll('.transcript button').forEach((entry, n) => entry.addEventListener('click', async () => {
-  toast.textContent = await copy(entry.lastChild.textContent) ? `Copied #${n + 1} to clipboard.` : 'Clipboard not available.'
-  clearTimeout(toasting)
-  toasting = setTimeout(() => { toast.textContent = '' }, 3000)
-}))
+const tell = async text => { toast.textContent = await copy(text) ? 'Copied to clipboard.' : 'Clipboard not available.'; clearTimeout(toasting); toasting = setTimeout(() => { toast.textContent = '' }, 2600) }
+document.querySelectorAll('.transcript button').forEach(entry => entry.addEventListener('click', () => tell(entry.lastChild.textContent)))
+said.addEventListener('click', () => { const text = words.filter(word => !word.element.classList.contains('unsaid')).map(word => word.element.textContent).join(' '); if (text && phase === 'ready') tell(text) })
+
+// ---------------------------------------------------------------- the start
 
 // The two choices of the homepage are followed while the page is open.
 function dress() {
   const mode = keep('aa-mode'), night = mode ? mode === 'dark' : dark.matches
   root.dataset.theme = night ? 'night' : 'day'
   root.dataset.motion = keep('aa-motion') === 'off' || calm.matches ? 'off' : 'on'
-  if (!moves()) { turn = [0, 0]; wanted = [0, 0]; if (running || waiting) { waiting = false; stop = LAST; rest() } }
+  if (!moves() && running) { stop = LAST; rest() }
   draw()
 }
 for (const query of [dark, calm]) query.addEventListener('change', dress)
 addEventListener('storage', dress)
+root.dataset.state = 'ready'
+open()
+new ResizeObserver(fit).observe(first)
+document.fonts.ready.then(fit)
 
 // The page presses its own key once, so that everybody sees what it does. It waits until somebody
-// looks at the first screen. Until then the sheets lie on the ground.
+// looks at the first screen.
 function show() {
-  if (!waiting || !scene || document.hidden || !seen) return
-  waiting = false
-  setTimeout(() => {
-    if (running || phase !== 'ready' || stop !== NEVER) return
-    if (document.hidden || !seen) { waiting = true; return }
-    key.classList.add('down')
-    alone = true
-    start()
-    setTimeout(() => key.classList.remove('down'), 160)
-  }, 900)
+  if (touched || !moves() || !scene) return
+  if (document.hidden) { document.addEventListener('visibilitychange', () => setTimeout(show, 1200), {once: true}); return }
+  if (!seen || scrollY > innerHeight * .25) return
+  key.classList.add('down'); alone = true; start()
+  setTimeout(() => key.classList.remove('down'), 160)
 }
-
-key.disabled = false
-waiting = moves()
-stop = waiting ? NEVER : LAST
-if (waiting) { copyWords.style.visibility = 'hidden'; write() }
-delete root.dataset.wait
-fetch(new URL('voice.bin', import.meta.url)).then(answer => answer.arrayBuffer()).then(bytes => {
-  voice = new Uint8Array(bytes)
-  for (let n = 0; n < SHEETS; n++) { const loud = Math.max(...voice.subarray(n * TONES, (n + 1) * TONES)) / 255; sheets[n * 3 + 2] = .3 + .7 * Math.min(1, loud * 1.2) }
-  if (waiting) sheets.forEach((_, n) => { if (n % 3 === 0) sheets[n] = LYING }); else stand()
-  open()
-  if (!scene && waiting) { waiting = false; stop = LAST; rest() }
-  new ResizeObserver(fit).observe(first)
-  show()
-}).catch(() => { stage.classList.add('still'); waiting = false; stop = LAST; write(true); copyWords.style.visibility = '' })
+setTimeout(show, 1800)
