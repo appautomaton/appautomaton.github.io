@@ -1,34 +1,39 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>mlx-speech | Local Text-to-Speech &amp; ASR for Apple Silicon</title>
-  <meta name="description" content="Open-source MLX speech library for Apple Silicon: local text-to-speech, voice cloning, sound effects, and speech recognition. No PyTorch or cloud inference.">
-  <meta name="author" content="App Automaton">
-  <meta name="theme-color" content="#f4f3ef">
-  <link rel="canonical" href="https://appautomaton.com/mlx-speech/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="mlx-speech">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="mlx-speech | Your voice. Your Mac.">
-  <meta property="og:description" content="Local text-to-speech, voice cloning, and transcription. Fifteen model variants. One pure-MLX library for Apple Silicon.">
-  <meta property="og:url" content="https://appautomaton.com/mlx-speech/">
-  <meta property="og:image" content="https://appautomaton.com/mlx-speech/assets/og-studio.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="mlx-speech. Your voice. Your Mac. Local speech tools for Apple Silicon, with a waveform from a VibeVoice recording.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="mlx-speech | Your voice. Your Mac.">
-  <meta name="twitter:description" content="Local text-to-speech, voice cloning, and transcription. Fifteen model variants. One pure-MLX library for Apple Silicon.">
-  <meta name="twitter:image" content="https://appautomaton.com/mlx-speech/assets/og-studio.png">
-  <meta name="twitter:image:alt" content="mlx-speech. Your voice. Your Mac. Local speech tools for Apple Silicon, with a waveform from a VibeVoice recording.">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <script src="assets/appearance.js"></script>
-  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/studio.css">
-  <script type="application/ld+json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mlx-speech: text to speech, voice cloning and transcription on Apple silicon</title>
+<meta name="description" content="Open-source MLX speech library for Apple silicon: local text to speech, voice cloning, sound effects and speech recognition. No PyTorch and no cloud inference.">
+<meta name="author" content="App Automaton">
+<link rel="canonical" href="https://appautomaton.com/mlx-speech/">
+<meta name="theme-color" content="#f9f4ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090b1a" media="(prefers-color-scheme: dark)">
+<script>(()=>{const r=document.documentElement;let t,m;try{t=localStorage.getItem('aa-mode');m=localStorage.getItem('aa-motion')}catch{}r.dataset.theme=t==='light'?'day':t==='dark'?'night':matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';r.dataset.motion=m==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'
+// The poster on the homepage grows into the first screen of this page.
+const carry=(e,url)=>{const v=e.viewTransition;if(!v)return;if(r.dataset.motion==='off'||!url||new URL(url).pathname!=='/'||scrollY>innerHeight)return v.skipTransition();r.classList.add('arriving');v.finished.finally(()=>r.classList.remove('arriving'))}
+addEventListener('pagereveal',e=>carry(e,window.navigation?.activation?.from?.url));addEventListener('pageswap',e=>carry(e,e.activation?.entry.url))})()</script>
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f%5B0%5D=clash-display@600&amp;f%5B1%5D=switzer@400,500,600&amp;f%5B2%5D=jet-brains-mono@400&amp;display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="preload" href="assets/talk.json" as="fetch" crossorigin>
+<link rel="preload" href="assets/megaphone.bin" as="fetch" crossorigin>
+<script type="module" src="assets/app.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mlx-speech">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="mlx-speech: make your Mac speak, clone a voice and write down speech">
+<meta property="og:description" content="A free Python library for text to speech, voice cloning and transcription. It runs on Macs with Apple silicon, without PyTorch and without the cloud.">
+<meta property="og:url" content="https://appautomaton.com/mlx-speech/">
+<meta property="og:image" content="https://appautomaton.com/mlx-speech/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A megaphone comes out of the screen of a MacBook, printed in blue, pink and yellow dots. Four speech balloons leave it, and each is as jagged, wavy or round as the voice that speaks.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/touch-icon.png">
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -36,391 +41,265 @@
       "@type": "WebPage",
       "@id": "https://appautomaton.com/mlx-speech/#webpage",
       "url": "https://appautomaton.com/mlx-speech/",
-      "name": "mlx-speech | Local Text-to-Speech & ASR for Apple Silicon",
-      "description": "Open-source MLX speech library for Apple Silicon: local text-to-speech, voice cloning, sound effects, and speech recognition. No PyTorch or cloud inference.",
+      "name": "mlx-speech: text to speech, voice cloning and transcription on Apple silicon",
+      "description": "Open-source MLX speech library for Apple silicon: local text to speech, voice cloning, sound effects and speech recognition. No PyTorch and no cloud inference.",
       "inLanguage": "en",
-      "dateModified": "2026-09-11",
-      "isPartOf": {
-        "@id": "https://appautomaton.com/#website"
-      },
-      "mainEntity": {
-        "@id": "https://appautomaton.com/mlx-speech/#project"
-      }
+      "dateModified": "2026-12-26",
+      "isPartOf": {"@id": "https://appautomaton.com/#website"},
+      "mainEntity": {"@id": "https://appautomaton.com/mlx-speech/#project"}
     },
     {
       "@type": "SoftwareSourceCode",
       "@id": "https://appautomaton.com/mlx-speech/#project",
       "name": "mlx-speech",
-      "alternateName": [
-        "MLX Speech",
-        "mlx speech"
-      ],
-      "description": "Open-source MLX speech library for Apple Silicon: local text-to-speech, voice cloning, sound effects, and speech recognition. No PyTorch or cloud inference.",
+      "alternateName": ["MLX Speech", "mlx speech"],
+      "description": "Open-source MLX speech library for Apple silicon: local text to speech, voice cloning, sound effects and speech recognition. No PyTorch and no cloud inference.",
       "url": "https://appautomaton.com/mlx-speech/",
+      "image": "https://appautomaton.com/mlx-speech/assets/og.png",
       "codeRepository": "https://github.com/appautomaton/mlx-speech",
       "programmingLanguage": "Python",
       "runtimePlatform": "MLX",
       "license": "https://opensource.org/licenses/MIT",
-      "author": {
-        "@id": "https://appautomaton.com/#org"
-      },
+      "author": {"@id": "https://appautomaton.com/#org"},
       "targetProduct": {
         "@type": "SoftwareApplication",
         "name": "mlx-speech",
-        "operatingSystem": "macOS on Apple Silicon",
+        "operatingSystem": "macOS on Apple silicon",
         "applicationCategory": "DeveloperApplication",
-        "softwareRequirements": "Apple Silicon Mac (M1 or later), Python 3.13+",
+        "softwareRequirements": "Mac with Apple silicon (M1 or later), Python 3.13 or later",
         "installUrl": "https://github.com/appautomaton/mlx-speech#installation"
       }
     }
   ]
 }
-  </script>
-  <script src="assets/studio.js" defer></script>
-  <script src="assets/motion.js" defer></script>
+</script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header wrap">
-    <a class="brand" href="#top" aria-label="mlx-speech home">
-      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      mlx-speech
-    </a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="#listen">Listen</a>
-      <a href="#models">Models <span class="nav-count">15</span></a>
-      <a href="#quickstart">Quickstart</a>
-    </nav>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" hidden><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 13.1A9 9 0 0 1 10.9 3.2a9 9 0 1 0 9.9 9.9Z"/></svg><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>Night mode</span></button>
-    <a class="header-source" href="https://github.com/appautomaton/mlx-speech">GitHub <span aria-hidden="true">↗</span></a>
-  </header>
+<a class="skip" href="#models">Skip to the models</a>
+<header>
+  <a class="name" href="#top" aria-label="mlx-speech, top of the page"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#ffcf05"/><path d="M10 24H20L52 8V56L20 40H10A2 2 0 0 1 8 38V26A2 2 0 0 1 10 24ZM15 39H28L31 57H19Z" fill="#14226b"/></svg>mlx-speech</a>
+  <nav aria-label="This page">
+    <a href="#models">Models</a>
+    <a href="#quickstart">Start</a>
+    <a href="https://github.com/appautomaton/mlx-speech">GitHub</a>
+  </nav>
+</header>
 
-  <main id="main">
-    <section class="hero wrap" id="top" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Open-source audio. Apple Silicon.</p>
-        <div class="hero-heading">
-          <h1 id="hero-title"><span class="hero-line">Your voice.</span><br><span class="hero-line">Your Mac.</span></h1>
-          <svg class="hero-signal" viewBox="0 0 460 90" fill="none" aria-hidden="true">
-            <defs>
-              <path id="studio-signal" d="M0 45H35C55 45 60 34 75 34S95 58 110 58S127 13 145 13S165 78 183 78S206 5 225 5S245 84 265 84S285 19 303 19S324 65 342 65S362 36 378 36S397 45 419 45H460" pathLength="460"/>
-              <linearGradient id="signal-fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".13" stop-color="white"/><stop offset=".87" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
-              <mask id="signal-mask"><rect width="460" height="90" fill="url(#signal-fade)"/></mask>
-            </defs>
-            <g mask="url(#signal-mask)">
-              <path class="signal-axis" d="M0 45H460M46 40V50M92 40V50M138 40V50M184 40V50M230 40V50M276 40V50M322 40V50M368 40V50M414 40V50"/>
-              <g class="signal-trace signal-trace-back"><use href="#studio-signal"/></g>
-              <g class="signal-trace signal-trace-mid"><use href="#studio-signal"/></g>
-              <g class="signal-trace signal-trace-front"><use href="#studio-signal"/><use class="signal-traveler" href="#studio-signal"/></g>
-            </g>
-          </svg>
-        </div>
-        <div class="hero-details">
-        <p class="hero-description">Speech synthesis, voice cloning, and transcription, running right here on Apple Silicon. Fifteen model variants. One pure-MLX library.</p>
-        <div class="hero-actions">
-          <a class="button button-dark" href="#quickstart">Start building <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#models">Find your model <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="install-line">
-          <span class="prompt" aria-hidden="true">$</span>
-          <code id="install-command">pip install mlx-speech</code>
-          <button class="copy-install" type="button" data-copy="install-command" hidden><svg class="copy-glyph" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h10v10H7zM13 7V3H3v10h4"/></svg><span data-copy-label>Copy</span><span class="sr-only"> installation command</span></button>
-        </div>
-        <p class="hero-footnote">Python 3.13+ <span aria-hidden="true">/</span> M1 or later <span aria-hidden="true">/</span> No PyTorch</p>
-        </div>
-        <button class="motion-toggle" id="motion-toggle" type="button" hidden><span class="motion-symbol" aria-hidden="true">Ⅱ</span><span data-motion-label>Pause animation</span></button>
-      </div>
+<main id="main">
+<section class="first" id="top" aria-labelledby="title">
+  <div class="intro">
+    <h1 id="title">Make your Mac speak, clone a voice and write down speech.</h1>
+    <p class="lede">mlx-speech is a free Python library for Macs with Apple silicon. The models run on your own machine, without PyTorch and without the cloud.</p>
+    <p class="get"><code id="install">pip install mlx-speech</code><button type="button" data-copy="#install" hidden>Copy</button></p>
+  </div>
+  <div class="room"><div class="stage" aria-hidden="true">
+    <noscript><picture class="still"><source media="(prefers-color-scheme: dark)" srcset="assets/still-night.webp"><img src="assets/still-day.webp" alt=""></picture></noscript>
+    <i class="mac"></i>
+    <p class="say blue">We need to set a lunch</p>
+    <p class="say pink">I want ramen</p>
+    <p class="say yellow">Tacos are faster</p>
+    <p class="say mint">I brought salad</p>
+    <p class="line"></p>
+  </div></div>
 
-      <div class="listen-column" id="listen">
-        <section class="console" aria-labelledby="demo-title">
-          <div class="console-top"><span class="console-logo">mlx / audio</span><span class="console-model edition"><i class="edition-dot" aria-hidden="true"></i><span data-edition>EMBER EDITION</span></span><span class="screw" aria-hidden="true"></span></div>
-          <div class="display">
-            <div class="display-top"><span class="demo-label"><span class="signal-dot" aria-hidden="true"></span> PRERECORDED DEMO</span><span class="demo-format">24 kHz / mono</span></div>
-            <h2 id="demo-title">Four voices.<br>One conversation.</h2>
-            <p class="demo-description">Lunch plans, courtesy of your GPU.</p>
-            <div class="waveform" aria-hidden="true">
-              <div class="wave-grid"></div>
-              <svg viewBox="0 0 600 160" preserveAspectRatio="none" class="wave-svg"><defs><g id="wave-bars"><rect x="1" y="77.56" width="2.5" height="4.87" rx="1.25"/>
-<rect x="6" y="77.01" width="2.5" height="5.98" rx="1.25"/>
-<rect x="11" y="69.31" width="2.5" height="21.38" rx="1.25"/>
-<rect x="16" y="48.44" width="2.5" height="63.12" rx="1.25"/>
-<rect x="21" y="51.31" width="2.5" height="57.37" rx="1.25"/>
-<rect x="26" y="62.89" width="2.5" height="34.22" rx="1.25"/>
-<rect x="31" y="55.33" width="2.5" height="49.35" rx="1.25"/>
-<rect x="36" y="54.20" width="2.5" height="51.59" rx="1.25"/>
-<rect x="41" y="60.84" width="2.5" height="38.31" rx="1.25"/>
-<rect x="46" y="72.73" width="2.5" height="14.53" rx="1.25"/>
-<rect x="51" y="77.83" width="2.5" height="4.34" rx="1.25"/>
-<rect x="56" y="65.42" width="2.5" height="29.15" rx="1.25"/>
-<rect x="61" y="54.64" width="2.5" height="50.71" rx="1.25"/>
-<rect x="66" y="61.70" width="2.5" height="36.59" rx="1.25"/>
-<rect x="71" y="53.89" width="2.5" height="52.22" rx="1.25"/>
-<rect x="76" y="55.75" width="2.5" height="48.49" rx="1.25"/>
-<rect x="81" y="53.65" width="2.5" height="52.7" rx="1.25"/>
-<rect x="86" y="63.70" width="2.5" height="32.6" rx="1.25"/>
-<rect x="91" y="55.14" width="2.5" height="49.72" rx="1.25"/>
-<rect x="96" y="50.06" width="2.5" height="59.88" rx="1.25"/>
-<rect x="101" y="57.22" width="2.5" height="45.57" rx="1.25"/>
-<rect x="106" y="75.54" width="2.5" height="8.92" rx="1.25"/>
-<rect x="111" y="54.05" width="2.5" height="51.91" rx="1.25"/>
-<rect x="116" y="52.34" width="2.5" height="55.33" rx="1.25"/>
-<rect x="121" y="59.16" width="2.5" height="41.67" rx="1.25"/>
-<rect x="126" y="57.96" width="2.5" height="44.08" rx="1.25"/>
-<rect x="131" y="59.56" width="2.5" height="40.88" rx="1.25"/>
-<rect x="136" y="57.91" width="2.5" height="44.18" rx="1.25"/>
-<rect x="141" y="77.84" width="2.5" height="4.31" rx="1.25"/>
-<rect x="146" y="77.83" width="2.5" height="4.34" rx="1.25"/>
-<rect x="151" y="77.81" width="2.5" height="4.37" rx="1.25"/>
-<rect x="156" y="77.80" width="2.5" height="4.4" rx="1.25"/>
-<rect x="161" y="77.80" width="2.5" height="4.4" rx="1.25"/>
-<rect x="166" y="77.81" width="2.5" height="4.39" rx="1.25"/>
-<rect x="171" y="77.69" width="2.5" height="4.61" rx="1.25"/>
-<rect x="176" y="50.61" width="2.5" height="58.79" rx="1.25"/>
-<rect x="181" y="54.33" width="2.5" height="51.34" rx="1.25"/>
-<rect x="186" y="62.89" width="2.5" height="34.21" rx="1.25"/>
-<rect x="191" y="54.19" width="2.5" height="51.63" rx="1.25"/>
-<rect x="196" y="51.64" width="2.5" height="56.72" rx="1.25"/>
-<rect x="201" y="58.52" width="2.5" height="42.95" rx="1.25"/>
-<rect x="206" y="47.27" width="2.5" height="65.45" rx="1.25"/>
-<rect x="211" y="53.64" width="2.5" height="52.73" rx="1.25"/>
-<rect x="216" y="54.66" width="2.5" height="50.68" rx="1.25"/>
-<rect x="221" y="77.56" width="2.5" height="4.87" rx="1.25"/>
-<rect x="226" y="77.83" width="2.5" height="4.33" rx="1.25"/>
-<rect x="231" y="77.81" width="2.5" height="4.37" rx="1.25"/>
-<rect x="236" y="77.81" width="2.5" height="4.39" rx="1.25"/>
-<rect x="241" y="77.81" width="2.5" height="4.38" rx="1.25"/>
-<rect x="246" y="77.81" width="2.5" height="4.38" rx="1.25"/>
-<rect x="251" y="77.81" width="2.5" height="4.38" rx="1.25"/>
-<rect x="256" y="77.81" width="2.5" height="4.37" rx="1.25"/>
-<rect x="261" y="64.50" width="2.5" height="31.0" rx="1.25"/>
-<rect x="266" y="37.31" width="2.5" height="85.38" rx="1.25"/>
-<rect x="271" y="30.94" width="2.5" height="98.12" rx="1.25"/>
-<rect x="276" y="49.42" width="2.5" height="61.15" rx="1.25"/>
-<rect x="281" y="77.83" width="2.5" height="4.33" rx="1.25"/>
-<rect x="286" y="41.55" width="2.5" height="76.89" rx="1.25"/>
-<rect x="291" y="26.82" width="2.5" height="106.36" rx="1.25"/>
-<rect x="296" y="25.49" width="2.5" height="109.01" rx="1.25"/>
-<rect x="301" y="37.16" width="2.5" height="85.69" rx="1.25"/>
-<rect x="306" y="40.22" width="2.5" height="79.57" rx="1.25"/>
-<rect x="311" y="36.45" width="2.5" height="87.11" rx="1.25"/>
-<rect x="316" y="77.80" width="2.5" height="4.4" rx="1.25"/>
-<rect x="321" y="77.83" width="2.5" height="4.34" rx="1.25"/>
-<rect x="326" y="77.81" width="2.5" height="4.38" rx="1.25"/>
-<rect x="331" y="77.82" width="2.5" height="4.36" rx="1.25"/>
-<rect x="336" y="48.62" width="2.5" height="62.75" rx="1.25"/>
-<rect x="341" y="48.76" width="2.5" height="62.48" rx="1.25"/>
-<rect x="346" y="57.35" width="2.5" height="45.3" rx="1.25"/>
-<rect x="351" y="57.15" width="2.5" height="45.7" rx="1.25"/>
-<rect x="356" y="52.84" width="2.5" height="54.33" rx="1.25"/>
-<rect x="361" y="46.54" width="2.5" height="66.92" rx="1.25"/>
-<rect x="366" y="62.45" width="2.5" height="35.09" rx="1.25"/>
-<rect x="371" y="77.86" width="2.5" height="4.29" rx="1.25"/>
-<rect x="376" y="77.83" width="2.5" height="4.35" rx="1.25"/>
-<rect x="381" y="77.82" width="2.5" height="4.36" rx="1.25"/>
-<rect x="386" y="54.64" width="2.5" height="50.71" rx="1.25"/>
-<rect x="391" y="48.29" width="2.5" height="63.42" rx="1.25"/>
-<rect x="396" y="52.48" width="2.5" height="55.05" rx="1.25"/>
-<rect x="401" y="55.80" width="2.5" height="48.4" rx="1.25"/>
-<rect x="406" y="53.01" width="2.5" height="53.98" rx="1.25"/>
-<rect x="411" y="52.99" width="2.5" height="54.02" rx="1.25"/>
-<rect x="416" y="69.06" width="2.5" height="21.88" rx="1.25"/>
-<rect x="421" y="50.70" width="2.5" height="58.59" rx="1.25"/>
-<rect x="426" y="51.44" width="2.5" height="57.12" rx="1.25"/>
-<rect x="431" y="53.00" width="2.5" height="54.0" rx="1.25"/>
-<rect x="436" y="58.38" width="2.5" height="43.25" rx="1.25"/>
-<rect x="441" y="51.49" width="2.5" height="57.02" rx="1.25"/>
-<rect x="446" y="58.13" width="2.5" height="43.74" rx="1.25"/>
-<rect x="451" y="57.03" width="2.5" height="45.94" rx="1.25"/>
-<rect x="456" y="77.86" width="2.5" height="4.29" rx="1.25"/>
-<rect x="461" y="77.83" width="2.5" height="4.35" rx="1.25"/>
-<rect x="466" y="77.82" width="2.5" height="4.36" rx="1.25"/>
-<rect x="471" y="31.09" width="2.5" height="97.82" rx="1.25"/>
-<rect x="476" y="64.24" width="2.5" height="31.52" rx="1.25"/>
-<rect x="481" y="25.05" width="2.5" height="109.91" rx="1.25"/>
-<rect x="486" y="28.66" width="2.5" height="102.67" rx="1.25"/>
-<rect x="491" y="50.25" width="2.5" height="59.49" rx="1.25"/>
-<rect x="496" y="25.77" width="2.5" height="108.45" rx="1.25"/>
-<rect x="501" y="29.68" width="2.5" height="100.64" rx="1.25"/>
-<rect x="506" y="40.66" width="2.5" height="78.67" rx="1.25"/>
-<rect x="511" y="39.13" width="2.5" height="81.73" rx="1.25"/>
-<rect x="516" y="32.73" width="2.5" height="94.55" rx="1.25"/>
-<rect x="521" y="57.25" width="2.5" height="45.51" rx="1.25"/>
-<rect x="526" y="77.84" width="2.5" height="4.31" rx="1.25"/>
-<rect x="531" y="77.83" width="2.5" height="4.35" rx="1.25"/>
-<rect x="536" y="41.60" width="2.5" height="76.79" rx="1.25"/>
-<rect x="541" y="39.67" width="2.5" height="80.66" rx="1.25"/>
-<rect x="546" y="52.83" width="2.5" height="54.35" rx="1.25"/>
-<rect x="551" y="9.00" width="2.5" height="142.0" rx="1.25"/>
-<rect x="556" y="22.15" width="2.5" height="115.71" rx="1.25"/>
-<rect x="561" y="27.87" width="2.5" height="104.26" rx="1.25"/>
-<rect x="566" y="20.20" width="2.5" height="119.6" rx="1.25"/>
-<rect x="571" y="11.78" width="2.5" height="136.45" rx="1.25"/>
-<rect x="576" y="18.08" width="2.5" height="123.84" rx="1.25"/>
-<rect x="581" y="10.79" width="2.5" height="138.42" rx="1.25"/>
-<rect x="586" y="28.52" width="2.5" height="102.95" rx="1.25"/>
-<rect x="591" y="22.84" width="2.5" height="114.31" rx="1.25"/>
-<rect x="596" y="39.17" width="2.5" height="81.65" rx="1.25"/></g><clipPath id="wave-clip"><rect id="wave-progress" x="0" y="0" width="0" height="160"/></clipPath></defs><use href="#wave-bars" class="wave-base"/><use href="#wave-bars" class="wave-played" clip-path="url(#wave-clip)"/></svg>
-              <div class="wave-ruler"><span>00:00</span><span>00:10</span><span>00:20</span><span>00:30</span><span>00:43</span></div>
-            </div>
-            <div class="display-bottom"><span>SYNTHESIZED ON APPLE SILICON</span><span>01 <span class="dim">/ 01</span></span></div>
-          </div>
-          <div class="transport" id="custom-player" hidden>
-            <button class="play-button" id="play-demo" type="button" aria-label="Play VibeVoice conversation"><svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg><svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM15 5h4v14h-4z"/></svg></button>
-            <div class="transport-middle"><div class="transport-title"><span id="playback-label">Listen to the demo</span><span class="time"><span id="elapsed">0:00</span> <span>/ 0:43</span></span></div><label class="sr-only" for="demo-seek">Seek through the VibeVoice demo</label><input id="demo-seek" type="range" min="0" max="42.933333" step="0.1" value="0" aria-valuetext="0 seconds of 43 seconds"></div>
-            <button class="restart-button" id="restart-demo" type="button" aria-label="Restart demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8a8 8 0 1 1-1.4 7M5 3v6h6"/></svg></button>
-          </div>
-          <audio id="demo-audio" class="native-audio" controls preload="none" src="assets/audio/vibevoice-conversation.mp3" aria-label="VibeVoice four-speaker conversation">Your browser does not support audio playback. <a href="assets/audio/vibevoice-conversation.mp3">Download the demo.</a></audio>
-          <p id="audio-status" class="player-status" role="status"></p>
-          <div class="console-bottom"><span>OUTPUT: VIBEVOICE / 4 SPEAKERS</span><a href="assets/audio/vibevoice-conversation.mp3" download>Download audio <span aria-hidden="true">↓</span></a></div>
-        </section>
-        <div class="demo-caption"><p>A real mlx-speech output. <a href="https://github.com/appautomaton/mlx-speech/tree/main/examples/audio">View the source example <span aria-hidden="true">↗</span></a></p><details class="transcript"><summary>Read the transcript <span aria-hidden="true">+</span></summary><p class="transcript-note">Transcribed locally with Qwen3-ASR.</p><p>We need to set a lunch before the next meeting starts. I want ramen, but only if the line is short today. Tacos are faster, and the truck is already parked outside. I brought salad, so I am mainly here to judge the debate. The ramen place was packed yesterday around noon. Then tacos sound safer, and I can still get something spicy. Good tacos, it is, and I am ordering extra chips for the table. Perfect. I will walk with you and keep eating my extremely responsible salad.</p></details></div>
-      </div>
+  <div class="score" id="listen" role="group" aria-label="The conversation">
+    <button class="play" type="button" aria-label="Play the conversation" hidden><svg viewBox="0 0 96 96" aria-hidden="true"><circle class="under" cx="51" cy="51" r="43"/><circle class="over" cx="45" cy="45" r="43"/><path class="go" d="M35 25 68 45 35 65Z"/><path class="halt" d="M30 27h11v36H30zM50 27h11v36H50z"/></svg></button>
+    <div class="tape" hidden>
+      <svg viewBox="0 5 1075 90" preserveAspectRatio="none" aria-hidden="true"><path class="blue" d="M27.5 38.3V61.7M32.5 39.0V61.0M37.5 41.5V58.5M42.5 38.7V61.3M47.5 45.1V54.9M52.5 44.3V55.7M57.5 40.9V59.1M62.5 46.0V54.0M67.5 39.3V60.7M72.5 45.3V54.7M77.5 42.8V57.2M82.5 48.5V51.5M602.5 41.0V59.0M607.5 36.1V63.9M612.5 37.7V62.3M617.5 40.9V59.1M622.5 43.3V56.7M627.5 41.3V58.7M632.5 42.7V57.3M637.5 42.2V57.8M642.5 38.8V61.2M647.5 37.0V63.0M652.5 38.0V62.0M657.5 47.7V52.3"/><path class="pink" d="M107.5 42.2V57.8M112.5 41.7V58.3M117.5 41.7V58.3M127.5 42.2V57.8M132.5 41.0V59.0M137.5 42.0V58.0M142.5 40.5V59.5M147.5 40.0V60.0M152.5 47.7V52.3M157.5 46.2V53.8M162.5 44.9V55.1M167.5 39.3V60.7M172.5 37.7V62.3M177.5 41.9V58.1M182.5 40.5V59.5M187.5 48.5V51.5M197.5 44.5V55.5M202.5 40.1V59.9M207.5 41.5V58.5M212.5 39.4V60.6M217.5 42.4V57.6M222.5 45.2V54.8M227.5 41.5V58.5M232.5 48.5V51.5M237.5 43.8V56.2M242.5 41.1V58.9M247.5 44.3V55.7M692.5 43.9V56.1M697.5 36.4V63.6M702.5 37.2V62.8M707.5 40.8V59.2M712.5 41.7V58.3M717.5 40.4V59.6M722.5 43.0V57.0M727.5 39.5V60.5M732.5 41.0V59.0M737.5 42.6V57.4M742.5 41.9V58.1M752.5 41.4V58.6M757.5 38.8V61.2M762.5 40.8V59.2M767.5 39.5V60.5M772.5 40.7V59.3M777.5 40.4V59.6M782.5 43.1V56.9M787.5 41.9V58.1M792.5 39.6V60.4M797.5 44.1V55.9M802.5 41.7V58.3M807.5 40.7V59.3M812.5 46.9V53.1"/><path class="yellow" d="M317.5 37.8V62.2M322.5 39.5V60.5M327.5 41.5V58.5M332.5 45.0V55.0M337.5 45.3V54.7M342.5 47.6V52.4M347.5 38.5V61.5M352.5 36.5V63.5M362.5 44.9V55.1M367.5 36.0V64.0M372.5 38.1V61.9M377.5 40.8V59.2M382.5 42.1V57.9M387.5 39.2V60.8M392.5 46.5V53.5M842.5 37.8V62.2M847.5 21.6V78.4M852.5 45.4V54.6M857.5 34.3V65.7M862.5 24.4V75.6M867.5 20.1V79.9M872.5 24.4V75.6M877.5 47.0V53.0M882.5 37.0V63.0M887.5 24.3V75.7M892.5 22.4V77.6M897.5 23.4V76.6M902.5 32.7V67.3M907.5 30.7V69.3M912.5 30.0V70.0M917.5 38.2V61.8M922.5 32.2V67.8M927.5 25.2V74.8M932.5 39.2V60.8"/><path class="mint" d="M472.5 40.0V60.0M477.5 26.7V73.3M482.5 39.1V60.9M487.5 26.8V73.2M492.5 26.6V73.4M497.5 47.2V52.8M512.5 48.5V51.5M517.5 24.6V75.4M522.5 27.1V72.9M527.5 19.5V80.5M532.5 22.9V77.1M537.5 31.9V68.1M542.5 28.0V72.0M547.5 36.1V63.9M552.5 32.0V68.0M557.5 24.2V75.8M562.5 47.3V52.7M962.5 37.2V62.8M967.5 23.4V76.6M972.5 38.7V61.3M982.5 28.4V71.6M987.5 4.8V95.2M992.5 26.1V73.9M997.5 21.0V79.0M1002.5 10.6V89.4M1007.5 38.9V61.1M1012.5 21.5V78.5M1017.5 14.2V85.8M1022.5 8.6V91.4M1027.5 24.4V75.6M1032.5 18.4V81.6M1037.5 6.5V93.5M1042.5 9.6V90.4M1047.5 25.0V75.0M1052.5 27.3V72.7M1057.5 22.6V77.4M1062.5 20.1V79.9M1067.5 29.7V70.3M1072.5 43.1V56.9"/></svg>
+      <input id="seek" type="range" min="0" max="42.93" step="0.1" value="0" aria-label="Position in the conversation" aria-valuetext="0 of 43 seconds">
+    </div>
+    <audio id="talk" controls preload="none" src="assets/audio/vibevoice-conversation.mp3" aria-label="Four synthetic voices plan lunch">Your browser can’t play this recording. <a href="assets/audio/vibevoice-conversation.mp3">Download it.</a></audio>
+    <ol class="told">
+      <li class="blue" style="--at:0.0238;--w:0.0745">We need to set a lunch before the next meeting starts.</li>
+      <li class="pink" style="--at:0.0983;--w:0.1952">I want ramen, but only if the line is short today.</li>
+      <li class="yellow" style="--at:0.2935;--w:0.1475">Tacos are faster, and the truck is already parked outside.</li>
+      <li class="mint" style="--at:0.4410;--w:0.1201">I brought salad, so I am mainly here to judge the debate.</li>
+      <li class="blue" style="--at:0.5611;--w:0.0839">The ramen place was packed yesterday around noon.</li>
+      <li class="pink" style="--at:0.6450;--w:0.1414">Then tacos sound safer, and I can still get something spicy.</li>
+      <li class="yellow" style="--at:0.7864;--w:0.1118">Good, tacos it is, and I am ordering extra chips for the table.</li>
+      <li class="mint" style="--at:0.8982;--w:0.1018">Perfect. I will walk with you and keep eating my extremely responsible salad.</li>
+    </ol>
+    <p class="about"><span class="time" hidden><b id="at">0:00</b> of 0:43</span> <a href="https://github.com/appautomaton/mlx-speech/tree/main/examples/audio">VibeVoice spoke</a> all four voices on a Mac, and Qwen3-ASR wrote them down there. We moved one comma. <a href="assets/audio/vibevoice-conversation.mp3" download>Download the recording</a></p>
+  </div>
+</section>
+<!--rest-->
+<section class="models" id="models" aria-labelledby="models-title">
+  <div class="sheets">
+  <div class="guide">
+    <h2 id="models-title">What should it do?</h2>
+    <p>Pick one of fifteen models by its job. You load it by its short name, and the weights are downloaded the first time.</p>
+  </div>
+    <section class="sheet yellow" aria-labelledby="aloud">
+      <svg class="edge" viewBox="12 0 1176 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 100L-4 100L16 44L32 100L32 100L45 54L59 100L59 100L73 58L93 100L93 100L110 56L146 100L146 100L164 67L193 100L193 100L223 50L242 100L242 100L264 39L290 100L290 100L305 52L317 100L317 100L333 45L382 100L384 100L402 52L418 100L418 100L432 56L449 100L449 100L477 52L526 100L526 100L544 4L583 100L583 100L593 69L609 100L609 100L631 15L648 100L648 100L662 7L676 100L676 100L690 4L701 100L701 100L715 4L763 100L826 100L871 13L885 100L885 100L899 13L932 100L932 100L944 26L975 100L975 100L991 18L1007 100L1007 100L1027 16L1046 100L1046 100L1058 66L1070 100L1070 100L1084 31L1094 100L1094 100L1103 30L1115 100L1115 100L1135 16L1151 100L1151 100L1163 27L1196 100H1220Z"/></svg>
+      <h2 class="job" id="aloud">Read text aloud</h2>
+      <article id="model-dots-tts-soar" data-alias="dots-tts-soar" data-task="tts">
+        <h3>dots.tts SOAR</h3>
+        <p>Sends the sound while it is still being made. It uses a 10-step flow-matching solver.</p>
+        <p class="use"><code>dots-tts-soar</code> <a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/dots-tts.md" aria-label="Guide to dots.tts SOAR">Guide</a> <a href="https://huggingface.co/appautomaton/dots-tts-mlx" aria-label="Weights of dots.tts SOAR">Weights</a> <span>int8 · base</span></p>
+      </article>
+      <article id="model-dots-tts-mf" data-alias="dots-tts-mf" data-task="tts">
+        <h3>dots.tts MeanFlow</h3>
+        <p>Its sibling with a four-step distilled acoustic solver, so it needs fewer steps.</p>
+        <p class="use"><code>dots-tts-mf</code> <a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/dots-tts.md" aria-label="Guide to dots.tts MeanFlow">Guide</a> <a href="https://huggingface.co/appautomaton/dots-tts-mlx" aria-label="Weights of dots.tts MeanFlow">Weights</a> <span>int8 · base</span></p>
+      </article>
+      <article id="model-dramabox" data-alias="dramabox" data-task="tts">
+        <h3>DramaBox</h3>
+        <p>Expressive speech in 48&nbsp;kHz stereo, from a diffusion model by Resemble.</p>
+        <p class="use"><code>dramabox</code> <a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/dramabox.md" aria-label="Guide to DramaBox">Guide</a> <a href="https://huggingface.co/appautomaton/dramabox-tts-3.3b-bf16-mlx" aria-label="Weights of DramaBox">Weights</a> <span>BF16</span></p>
+      </article>
+      <article id="model-longcat" data-alias="longcat" data-task="tts">
+        <h3>LongCat AudioDiT</h3>
+        <p>Makes speech with a diffusion transformer of 3.5 billion parameters.</p>
+        <p class="use"><code>longcat</code> <a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/longcat-audiodit.md" aria-label="Guide to LongCat AudioDiT">Guide</a> <a href="https://huggingface.co/appautomaton/longcat-audiodit-3.5b-8bit-mlx" aria-label="Weights of LongCat AudioDiT">Weights</a> <span>int8</span></p>
+      </article>
+      <article id="model-moss-local" data-alias="moss-local" data-task="tts">
+        <h3>OpenMOSS TTS Local</h3>
+        <p>Works with local attention over several codebooks of sound.</p>
+        <p class="use"><code>moss-local</code> <a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/moss-local.md" aria-label="Guide to OpenMOSS TTS Local">Guide</a> <a href="https://huggingface.co/appautomaton/openmoss-tts-local-mlx" aria-label="Weights of OpenMOSS TTS Local">Weights</a> <span>int8</span></p>
+      </article>
     </section>
-
-    <div class="capability-strip" aria-label="Supported audio tasks"><div class="wrap"><span>Text to speech</span><b aria-hidden="true">✳</b><span>Voice cloning</span><b aria-hidden="true">✳</b><span>Dialogue</span><b aria-hidden="true">✳</b><span>Sound effects</span><b aria-hidden="true">✳</b><span>Transcription</span></div></div>
-
-    <section class="principles wrap" id="why" aria-labelledby="principles-title">
-      <div class="principles-intro"><p class="eyebrow">Built for the way you work</p><h2 id="principles-title">The studio is<br>already on your desk.</h2></div>
-      <div class="principle"><span class="principle-number">01 / LOCAL</span><h3>Keep your audio close.</h3><p>Model inference runs on your Mac through MLX. Download weights once, then work offline with a local checkpoint.</p></div>
-      <div class="principle"><span class="principle-number">02 / OPEN</span><h3>Make it part of your stack.</h3><p>Use a small Python API or the command line. Generate playable waveforms, transcribe recordings, and build your own workflow.</p></div>
+    <section class="sheet pink" aria-labelledby="clone">
+      <svg class="edge" viewBox="12 0 1176 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-5 62Q0 62 11 64Q21 66 32 64Q42 62 53 60Q63 58 74 60Q84 61 95 63Q105 66 116 68Q127 71 137 71Q148 72 158 72Q169 73 179 73Q190 74 200 75Q211 76 222 73Q232 71 243 69Q253 67 264 67Q274 66 285 68Q295 69 306 72Q316 76 327 74Q338 73 348 72Q359 72 369 72Q380 72 390 74Q401 76 411 76Q422 77 433 76Q443 75 454 76Q464 77 475 79Q485 81 496 79Q506 77 517 71Q527 66 538 66Q549 65 559 72Q570 79 580 79Q591 78 601 71Q612 64 622 60Q633 56 644 52Q654 47 665 49Q675 51 686 52Q696 54 707 55Q717 56 728 54Q738 52 749 54Q760 57 770 57Q781 57 791 61Q802 65 812 65Q823 64 833 63Q844 61 855 57Q865 54 876 57Q886 60 897 62Q907 63 918 63Q928 62 939 61Q949 59 960 63Q971 66 981 64Q992 63 1002 63Q1013 64 1023 67Q1034 69 1044 72Q1055 75 1065 74Q1076 72 1087 71Q1097 70 1108 70Q1118 70 1129 69Q1139 67 1150 67Q1160 66 1171 64Q1182 61 1192 62L1210 63L1210 101Q1203 101 1192 101Q1182 101 1171 101Q1160 101 1150 101Q1139 101 1129 101Q1118 101 1108 101Q1097 101 1087 101Q1076 101 1065 101Q1055 101 1044 101Q1034 101 1023 101Q1013 101 1002 101Q992 101 981 101Q971 101 960 101Q949 101 939 101Q928 101 918 101Q907 101 897 101Q886 101 876 101Q865 101 855 101Q844 101 833 101Q823 101 812 101Q802 101 791 101Q781 101 770 101Q760 101 749 101Q738 101 728 101Q717 101 707 101Q696 101 686 101Q675 101 665 101Q654 101 644 101Q633 101 622 101Q612 101 601 101Q591 101 580 101Q570 101 559 101Q549 101 538 101Q527 101 517 101Q506 101 496 101Q485 101 475 101Q464 101 454 101Q443 101 433 101Q422 101 411 101Q401 101 390 101Q380 101 369 101Q359 101 348 101Q338 101 327 101Q316 101 306 101Q295 101 285 101Q274 101 264 101Q253 101 243 101Q232 101 222 101Q211 101 200 101Q190 101 179 101Q169 101 158 101Q148 101 137 101Q127 101 116 101Q105 101 95 101Q84 101 74 101Q63 101 53 101Q42 101 32 101Q21 101 11 101ZM-5 40Q0 40 11 42Q21 44 32 42Q42 40 53 38Q63 36 74 38Q84 39 95 41Q105 44 116 46Q127 49 137 49Q148 50 158 50Q169 51 179 51Q190 52 200 53Q211 54 222 51Q232 49 243 47Q253 45 264 45Q274 44 285 46Q295 47 306 50Q316 54 327 52Q338 51 348 50Q359 50 369 50Q380 50 390 52Q401 54 411 54Q422 55 433 54Q443 53 454 54Q464 55 475 57Q485 59 496 57Q506 55 517 49Q527 44 538 44Q549 43 559 50Q570 57 580 57Q591 56 601 49Q612 42 622 38Q633 34 644 30Q654 25 665 27Q675 29 686 30Q696 32 707 33Q717 34 728 32Q738 30 749 32Q760 35 770 35Q781 35 791 39Q802 43 812 43Q823 42 833 41Q844 39 855 35Q865 32 876 35Q886 38 897 40Q907 41 918 41Q928 40 939 39Q949 37 960 41Q971 44 981 42Q992 41 1002 41Q1013 42 1023 45Q1034 47 1044 50Q1055 53 1065 52Q1076 50 1087 49Q1097 48 1108 48Q1118 48 1129 47Q1139 45 1150 45Q1160 44 1171 42Q1182 39 1192 40L1210 41L1210 47Q1203 47 1192 48Q1182 48 1171 49Q1160 50 1150 51Q1139 52 1129 53Q1118 55 1108 55Q1097 55 1087 56Q1076 57 1065 58Q1055 58 1044 56Q1034 53 1023 52Q1013 51 1002 49Q992 48 981 49Q971 51 960 48Q949 46 939 47Q928 47 918 49Q907 51 897 47Q886 43 876 41Q865 40 855 43Q844 46 833 47Q823 49 812 50Q802 52 791 47Q781 43 770 41Q760 40 749 40Q738 40 728 39Q717 38 707 39Q696 39 686 37Q675 34 665 36Q654 37 644 40Q633 44 622 46Q612 48 601 56Q591 64 580 64Q570 64 559 55Q549 46 538 47Q527 48 517 55Q506 63 496 63Q485 64 475 63Q464 63 454 62Q443 61 433 62Q422 63 411 62Q401 62 390 60Q380 59 369 57Q359 55 348 57Q338 58 327 59Q316 59 306 58Q295 56 285 55Q274 54 264 54Q253 54 243 54Q232 54 222 56Q211 58 200 59Q190 60 179 60Q169 59 158 59Q148 58 137 56Q127 54 116 53Q105 53 95 48Q84 44 74 44Q63 44 53 46Q42 48 32 49Q21 51 11 49ZM-5 18Q0 18 11 20Q21 22 32 20Q42 18 53 16Q63 14 74 16Q84 17 95 19Q105 22 116 24Q127 27 137 27Q148 28 158 28Q169 29 179 29Q190 30 200 31Q211 32 222 29Q232 27 243 25Q253 23 264 23Q274 22 285 24Q295 25 306 28Q316 32 327 30Q338 29 348 28Q359 28 369 28Q380 28 390 30Q401 32 411 32Q422 33 433 32Q443 31 454 32Q464 33 475 35Q485 37 496 35Q506 33 517 27Q527 22 538 22Q549 21 559 28Q570 35 580 35Q591 34 601 27Q612 20 622 16Q633 12 644 8Q654 3 665 5Q675 7 686 8Q696 10 707 11Q717 12 728 10Q738 8 749 10Q760 13 770 13Q781 13 791 17Q802 21 812 21Q823 20 833 19Q844 17 855 13Q865 10 876 13Q886 16 897 18Q907 19 918 19Q928 18 939 17Q949 15 960 19Q971 22 981 20Q992 19 1002 19Q1013 20 1023 23Q1034 25 1044 28Q1055 31 1065 30Q1076 28 1087 27Q1097 26 1108 26Q1118 26 1129 25Q1139 23 1150 23Q1160 22 1171 20Q1182 17 1192 18L1210 19L1210 25Q1203 25 1192 26Q1182 26 1171 27Q1160 28 1150 29Q1139 30 1129 31Q1118 33 1108 33Q1097 33 1087 34Q1076 35 1065 36Q1055 36 1044 34Q1034 31 1023 30Q1013 29 1002 27Q992 26 981 27Q971 29 960 26Q949 24 939 25Q928 25 918 27Q907 29 897 25Q886 21 876 19Q865 18 855 21Q844 24 833 25Q823 27 812 28Q802 30 791 25Q781 21 770 19Q760 18 749 18Q738 18 728 17Q717 16 707 17Q696 17 686 15Q675 12 665 14Q654 15 644 18Q633 22 622 24Q612 26 601 34Q591 42 580 42Q570 42 559 33Q549 24 538 25Q527 26 517 33Q506 41 496 41Q485 42 475 41Q464 41 454 40Q443 39 433 40Q422 41 411 40Q401 40 390 38Q380 37 369 35Q359 33 348 35Q338 36 327 37Q316 37 306 36Q295 34 285 33Q274 32 264 32Q253 32 243 32Q232 32 222 34Q211 36 200 37Q190 38 179 38Q169 37 158 37Q148 36 137 34Q127 32 116 31Q105 31 95 26Q84 22 74 22Q63 22 53 24Q42 26 32 27Q21 29 11 27Z"/></svg>
+      <h2 class="job" id="clone">Clone a voice</h2>
+      <p class="note">Use a voice you have permission to use. VibeVoice, dots.tts and OpenMOSS TTS Local can do this too.</p>
+      <article id="model-fish-s2-pro" data-alias="fish-s2-pro" data-task="tts">
+        <h3>Fish S2 Pro</h3>
+        <p>Follows feelings that you write into the text, like [excited].</p>
+        <p class="use"><code>fish-s2-pro</code> <a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/fish-s2-pro.md" aria-label="Guide to Fish S2 Pro">Guide</a> <a href="https://huggingface.co/appautomaton/fishaudio-s2-pro-8bit-mlx" aria-label="Weights of Fish S2 Pro">Weights</a> <span>int8</span></p>
+      </article>
+      <article id="model-step-audio" data-alias="step-audio" data-task="tts">
+        <h3>Step-Audio-EditX</h3>
+        <p>Also changes the emotion, style or speed of speech you already have.</p>
+        <p class="use"><code>step-audio</code> <a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/step-audio-editx.md" aria-label="Guide to Step-Audio-EditX">Guide</a> <a href="https://huggingface.co/appautomaton/step-audio-editx-8bit-mlx" aria-label="Weights of Step-Audio-EditX">Weights</a> <span>int8</span></p>
+      </article>
+      <article id="model-fireredtts3-base" data-alias="fireredtts3-base" data-task="tts">
+        <h3>FireRedTTS3 Base</h3>
+        <p>Works in many languages, from one short example. The sound is mono 24&nbsp;kHz.</p>
+        <p class="use"><code>fireredtts3-base</code> <a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/fireredtts3.md" aria-label="Guide to FireRedTTS3 Base">Guide</a> <a href="https://huggingface.co/appautomaton/fireredtts3-mlx/tree/main/base/mlx-bf16" aria-label="Weights of FireRedTTS3 Base">Weights</a> <span>BF16</span></p>
+      </article>
     </section>
-
-    <section class="catalog wrap" id="models" aria-labelledby="models-title">
-      <div class="section-heading"><div><p class="eyebrow">The model library</p><h2 id="models-title">A full palette.<br>One interface.</h2></div><p>Pick a model for the job. Each one comes with a runtime guide, converted weights, and a short selector you can use in your code.</p></div>
-      <div class="catalog-toolbar"><div class="filters" id="model-filters" role="group" aria-label="Filter models by task" hidden><button type="button" class="is-active" data-filter="all" aria-pressed="true">All models <span>15</span></button><button type="button" data-filter="tts" aria-pressed="false">Speech &amp; sound <span>11</span></button><button type="button" data-filter="asr" aria-pressed="false">Transcription <span>4</span></button></div><p class="model-count" id="model-count" role="status">15 model variants</p></div>
-      <div class="model-header" aria-hidden="true"><span>Model / selector</span><span>What it does</span><span>Weights</span><span>Explore</span></div>
-      <div class="model-list"><article class="model-row" data-alias="dots-tts-soar" data-task="tts" id="model-dots-tts-soar">
-  <div class="model-name"><span class="model-index" aria-hidden="true">01</span><div><h3><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/dots-tts.md">dots.tts SOAR</a></h3><code>dots-tts-soar</code></div></div>
-  <p class="model-description">Continuous autoregressive TTS with a 10-step flow-matching solver and classifier-free guidance.</p><span class="model-format">int8 · base</span>
-  <div class="model-links"><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/dots-tts.md" aria-label="dots.tts SOAR runtime guide">Guide</a><a href="https://huggingface.co/appautomaton/dots-tts-mlx" aria-label="dots.tts SOAR model weights">↗</a></div>
-</article>
-<article class="model-row" data-alias="dots-tts-mf" data-task="tts" id="model-dots-tts-mf">
-  <div class="model-name"><span class="model-index" aria-hidden="true">02</span><div><h3><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/dots-tts.md">dots.tts MeanFlow</a></h3><code>dots-tts-mf</code></div></div>
-  <p class="model-description">Continuous autoregressive TTS with a four-step distilled acoustic solver.</p><span class="model-format">int8 · base</span>
-  <div class="model-links"><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/dots-tts.md" aria-label="dots.tts MeanFlow runtime guide">Guide</a><a href="https://huggingface.co/appautomaton/dots-tts-mlx" aria-label="dots.tts MeanFlow model weights">↗</a></div>
-</article>
-<article class="model-row" data-alias="fish-s2-pro" data-task="tts" id="model-fish-s2-pro">
-  <div class="model-name"><span class="model-index" aria-hidden="true">03</span><div><h3><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/fish-s2-pro.md">Fish S2 Pro</a></h3><code>fish-s2-pro</code></div></div>
-  <p class="model-description">Dual-AR TTS with voice cloning and inline emotion tags like <code>[excited]</code>.</p><span class="model-format">int8</span>
-  <div class="model-links"><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/fish-s2-pro.md" aria-label="Fish S2 Pro runtime guide">Guide</a><a href="https://huggingface.co/appautomaton/fishaudio-s2-pro-8bit-mlx" aria-label="Fish S2 Pro model weights">↗</a></div>
-</article>
-<article class="model-row is-demo" data-alias="vibevoice" data-task="tts" id="model-vibevoice">
-  <div class="model-name"><span class="model-index" aria-hidden="true">04</span><div><h3><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/vibevoice.md">VibeVoice Large</a></h3><code>vibevoice</code></div></div>
-  <p class="model-description">Hybrid LLM-plus-diffusion TTS with voice cloning and long-form delivery.</p><span class="model-format">int8</span>
-  <div class="model-links"><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/vibevoice.md" aria-label="VibeVoice Large runtime guide">Guide</a><a href="https://huggingface.co/appautomaton/vibevoice-mlx" aria-label="VibeVoice Large model weights">↗</a></div>
-</article>
-<article class="model-row" data-alias="longcat" data-task="tts" id="model-longcat">
-  <div class="model-name"><span class="model-index" aria-hidden="true">05</span><div><h3><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/longcat-audiodit.md">LongCat AudioDiT</a></h3><code>longcat</code></div></div>
-  <p class="model-description">Flow-matching diffusion TTS built on a 3.5B audio diffusion transformer.</p><span class="model-format">int8</span>
-  <div class="model-links"><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/longcat-audiodit.md" aria-label="LongCat AudioDiT runtime guide">Guide</a><a href="https://huggingface.co/appautomaton/longcat-audiodit-3.5b-8bit-mlx" aria-label="LongCat AudioDiT model weights">↗</a></div>
-</article>
-<article class="model-row" data-alias="moss-local" data-task="tts" id="model-moss-local">
-  <div class="model-name"><span class="model-index" aria-hidden="true">06</span><div><h3><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/moss-local.md">OpenMOSS TTS Local</a></h3><code>moss-local</code></div></div>
-  <p class="model-description">Local-attention, multi-VQ TTS with global + local KV cache.</p><span class="model-format">int8</span>
-  <div class="model-links"><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/moss-local.md" aria-label="OpenMOSS TTS Local runtime guide">Guide</a><a href="https://huggingface.co/appautomaton/openmoss-tts-local-mlx" aria-label="OpenMOSS TTS Local model weights">↗</a></div>
-</article>
-<article class="model-row" data-alias="moss-ttsd" data-task="tts" id="model-moss-ttsd">
-  <div class="model-name"><span class="model-index" aria-hidden="true">07</span><div><h3><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/moss-ttsd.md">MOSS-TTSD</a></h3><code>moss-ttsd</code></div></div>
-  <p class="model-description">Delay-pattern dialogue TTS for multi-speaker conversation.</p><span class="model-format">int8</span>
-  <div class="model-links"><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/moss-ttsd.md" aria-label="MOSS-TTSD runtime guide">Guide</a><a href="https://huggingface.co/appautomaton/openmoss-ttsd-mlx" aria-label="MOSS-TTSD model weights">↗</a></div>
-</article>
-<article class="model-row" data-alias="moss-sound-effect" data-task="tts" id="model-moss-sound-effect">
-  <div class="model-name"><span class="model-index" aria-hidden="true">08</span><div><h3><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/moss-sound-effect.md">OpenMOSS Sound Effect</a></h3><code>moss-sound-effect</code></div></div>
-  <p class="model-description">Text-to-sound-effect generation. Turn "rolling thunder with rainfall" into a clip.</p><span class="model-format">4-bit</span>
-  <div class="model-links"><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/moss-sound-effect.md" aria-label="OpenMOSS Sound Effect runtime guide">Guide</a><a href="https://huggingface.co/appautomaton/openmoss-sound-effect-mlx" aria-label="OpenMOSS Sound Effect model weights">↗</a></div>
-</article>
-<article class="model-row" data-alias="step-audio" data-task="tts" id="model-step-audio">
-  <div class="model-name"><span class="model-index" aria-hidden="true">09</span><div><h3><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/step-audio-editx.md">Step-Audio-EditX</a></h3><code>step-audio</code></div></div>
-  <p class="model-description">Voice cloning plus emotion and style edits on existing speech.</p><span class="model-format">int8</span>
-  <div class="model-links"><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/step-audio-editx.md" aria-label="Step-Audio-EditX runtime guide">Guide</a><a href="https://huggingface.co/appautomaton/step-audio-editx-8bit-mlx" aria-label="Step-Audio-EditX model weights">↗</a></div>
-</article>
-<article class="model-row" data-alias="dramabox" data-task="tts" id="model-dramabox">
-  <div class="model-name"><span class="model-index" aria-hidden="true">10</span><div><h3><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/dramabox.md">DramaBox</a></h3><code>dramabox</code></div></div>
-  <p class="model-description">Resemble flow-matching diffusion TTS at 48&nbsp;kHz stereo.</p><span class="model-format">bf16</span>
-  <div class="model-links"><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/dramabox.md" aria-label="DramaBox runtime guide">Guide</a><a href="https://huggingface.co/appautomaton/dramabox-tts-3.3b-bf16-mlx" aria-label="DramaBox model weights">↗</a></div>
-</article>
-<article class="model-row" data-alias="fireredtts3-base" data-task="tts" id="model-fireredtts3-base">
-  <div class="model-name"><span class="model-index" aria-hidden="true">11</span><div><h3><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/fireredtts3.md">FireRedTTS3 Base</a></h3><code>fireredtts3-base</code></div></div>
-  <p class="model-description">Multilingual zero-shot voice cloning with mono 24&nbsp;kHz output. Complete BF16 inference bundle. Requires the current GitHub install.</p><span class="model-format">BF16</span>
-  <div class="model-links"><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/fireredtts3.md" aria-label="FireRedTTS3 Base runtime guide">Guide</a><a href="https://huggingface.co/appautomaton/fireredtts3-mlx/tree/main/base/mlx-bf16" aria-label="FireRedTTS3 Base model weights">↗</a></div>
-</article>
-<article class="model-row" data-alias="cohere-asr" data-task="asr" id="model-cohere-asr">
-  <div class="model-name"><span class="model-index" aria-hidden="true">12</span><div><h3><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/cohere-asr.md">Cohere Transcribe</a></h3><code>cohere-asr</code></div></div>
-  <p class="model-description">Multilingual ASR with strong long-audio behavior.</p><span class="model-format">int8</span>
-  <div class="model-links"><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/cohere-asr.md" aria-label="Cohere Transcribe runtime guide">Guide</a><a href="https://huggingface.co/appautomaton/cohere-asr-mlx" aria-label="Cohere Transcribe model weights">↗</a></div>
-</article>
-<article class="model-row" data-alias="qwen3-asr-1.7b" data-task="asr" id="model-qwen3-asr-1.7b">
-  <div class="model-name"><span class="model-index" aria-hidden="true">13</span><div><h3><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/qwen3-asr.md">Qwen3-ASR-1.7B</a></h3><code>qwen3-asr-1.7b</code></div></div>
-  <p class="model-description">English, Chinese, and mixed Chinese/English recognition.</p><span class="model-format">int8 · bf16</span>
-  <div class="model-links"><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/qwen3-asr.md" aria-label="Qwen3-ASR-1.7B runtime guide">Guide</a><a href="https://huggingface.co/appautomaton/qwen3-asr-1.7b-int8-mlx" aria-label="Qwen3-ASR-1.7B model weights">↗</a></div>
-</article>
-<article class="model-row" data-alias="nemotron-asr-streaming" data-task="asr" id="model-nemotron-asr-streaming">
-  <div class="model-name"><span class="model-index" aria-hidden="true">14</span><div><h3><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/nemotron-asr.md">Nemotron 3.5 ASR Streaming</a></h3><code>nemotron-asr-streaming</code></div></div>
-  <p class="model-description">Cache-aware multilingual streaming ASR with bounded encoder and decoder state.</p><span class="model-format">int8</span>
-  <div class="model-links"><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/nemotron-asr.md" aria-label="Nemotron 3.5 ASR Streaming runtime guide">Guide</a><a href="https://huggingface.co/appautomaton/nemotron-3.5-asr-streaming-0.6b-int8-mlx" aria-label="Nemotron 3.5 ASR Streaming model weights">↗</a></div>
-</article>
-<article class="model-row" data-alias="granite-speech-4.0-1b" data-task="asr" id="model-granite-speech-4.0-1b">
-  <div class="model-name"><span class="model-index" aria-hidden="true">15</span><div><h3><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/granite-speech-asr.md">IBM Granite Speech 4.0 1B</a></h3><code>granite-speech-4.0-1b</code></div></div>
-  <p class="model-description">Selective-int8 Granite LM with the acoustic encoder and QFormer retained in BF16.</p><span class="model-format">int8 · BF16</span>
-  <div class="model-links"><a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/granite-speech-asr.md" aria-label="IBM Granite Speech 4.0 1B runtime guide">Guide</a><a href="https://huggingface.co/appautomaton/granite-4.0-1b-speech-int8-mlx" aria-label="IBM Granite Speech 4.0 1B model weights">↗</a></div>
-</article></div>
-      <p class="catalog-note">Weights download on first use. Memory needs and model licenses vary; check the linked guide and model card before choosing. <a href="https://huggingface.co/appautomaton">Browse all published weights <span aria-hidden="true">↗</span></a></p>
+    <section class="sheet blue" aria-labelledby="people">
+      <svg class="edge" viewBox="12 0 1176 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-4 100V17H83V100ZM86 100V63H114V100ZM117 100V41H149V100ZM152 100V43H229V100ZM248 100V86H275V100ZM278 100V58H316V100ZM319 100V54H377V100ZM380 100V34H429V100ZM432 100V57H492V100ZM495 100V58H555V100ZM574 100V8H664V100ZM667 100V8H711V100ZM714 100V29H771V100ZM774 100V64H815V100ZM818 100V40H878V100ZM881 100V53H935V100ZM1037 100V21H1160V100Z"/></svg>
+      <h2 class="job" id="people">Let several people talk</h2>
+      <article id="model-vibevoice" data-alias="vibevoice" data-task="tts">
+        <h3>VibeVoice Large</h3>
+        <p>Made the lunch talk above. Up to four people speak in one pass.</p>
+        <p class="use"><code>vibevoice</code> <a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/vibevoice.md" aria-label="Guide to VibeVoice Large">Guide</a> <a href="https://huggingface.co/appautomaton/vibevoice-mlx" aria-label="Weights of VibeVoice Large">Weights</a> <span>int8</span></p>
+      </article>
+      <article id="model-moss-ttsd" data-alias="moss-ttsd" data-task="tts">
+        <h3>MOSS-TTSD</h3>
+        <p>Made for dialogue with several speakers.</p>
+        <p class="use"><code>moss-ttsd</code> <a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/moss-ttsd.md" aria-label="Guide to MOSS-TTSD">Guide</a> <a href="https://huggingface.co/appautomaton/openmoss-ttsd-mlx" aria-label="Weights of MOSS-TTSD">Weights</a> <span>int8</span></p>
+      </article>
+      <h2 class="job" id="effect">Make a sound effect</h2>
+      <article id="model-moss-sound-effect" data-alias="moss-sound-effect" data-task="tts">
+        <h3>OpenMOSS Sound Effect</h3>
+        <p>Write “rolling thunder with rainfall” and get the clip.</p>
+        <p class="use"><code>moss-sound-effect</code> <a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/moss-sound-effect.md" aria-label="Guide to OpenMOSS Sound Effect">Guide</a> <a href="https://huggingface.co/appautomaton/openmoss-sound-effect-mlx" aria-label="Weights of OpenMOSS Sound Effect">Weights</a> <span>4-bit</span></p>
+      </article>
     </section>
+    <p class="newer">Newer models are in the <a href="https://github.com/appautomaton/mlx-speech#models">list in the README</a>.</p>
+    <section class="sheet mint" aria-labelledby="write">
+      <svg class="edge" viewBox="12 0 1176 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 101L-3 101V82a10 10 0 0 1 20 0V101L22 101V63a14 14 0 0 1 28 0V101L95 101V63a30 26 0 0 1 59 0V101L166 101V59a25 25 0 0 1 51 0V101L243 101V58a23 23 0 0 1 47 0V101L298 101V71a13 13 0 0 1 25 0V101L328 101V78a9 9 0 0 1 18 0V101L353 101V64a18 18 0 0 1 37 0V101L396 101V72a12 12 0 0 1 24 0V101L425 101V75a8 8 0 0 1 16 0V101L446 101V61a18 18 0 0 1 37 0V101L490 101V51a13 13 0 0 1 27 0V101L523 101V69a13 13 0 0 1 25 0V101L553 101V98a9 9 0 0 1 18 0V101L580 101V30a31 26 0 0 1 62 0V101L657 101V51a11 11 0 0 1 23 0V101L688 101V37a26 26 0 0 1 52 0V101L750 101V67a13 13 0 0 1 25 0V101L781 101V34a12 12 0 0 1 24 0V101L811 101V30a11 11 0 0 1 23 0V101L841 101V36a24 24 0 0 1 48 0V101L896 101V87a8 8 0 0 1 16 0V101L916 101V30a14 14 0 0 1 28 0V101L954 101V31a28 26 0 0 1 57 0V101L1020 101V52a16 16 0 0 1 31 0V101L1059 101V48a19 19 0 0 1 38 0V101L1107 101V57a25 25 0 0 1 50 0V101L1174 101V93a9 9 0 0 1 18 0V101H1220Z"/></svg>
+      <h2 class="job" id="write">Write down speech</h2>
+      <article id="model-qwen3-asr-1.7b" data-alias="qwen3-asr-1.7b" data-task="asr">
+        <h3>Qwen3-ASR-1.7B</h3>
+        <p>Understands English, Chinese, and speech that mixes the two.</p>
+        <p class="use"><code>qwen3-asr-1.7b</code> <a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/qwen3-asr.md" aria-label="Guide to Qwen3-ASR-1.7B">Guide</a> <a href="https://huggingface.co/appautomaton/qwen3-asr-1.7b-int8-mlx" aria-label="Weights of Qwen3-ASR-1.7B">Weights</a> <span>int8 · BF16</span></p>
+      </article>
+      <article id="model-cohere-asr" data-alias="cohere-asr" data-task="asr">
+        <h3>Cohere Transcribe</h3>
+        <p>Knows many languages and handles long recordings.</p>
+        <p class="use"><code>cohere-asr</code> <a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/cohere-asr.md" aria-label="Guide to Cohere Transcribe">Guide</a> <a href="https://huggingface.co/appautomaton/cohere-asr-mlx" aria-label="Weights of Cohere Transcribe">Weights</a> <span>int8</span></p>
+      </article>
+      <article id="model-nemotron-asr-streaming" data-alias="nemotron-asr-streaming" data-task="asr">
+        <h3>Nemotron 3.5 ASR Streaming</h3>
+        <p>Writes while people still talk. Cache-aware multilingual streaming ASR.</p>
+        <p class="use"><code>nemotron-asr-streaming</code> <a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/nemotron-asr.md" aria-label="Guide to Nemotron 3.5 ASR Streaming">Guide</a> <a href="https://huggingface.co/appautomaton/nemotron-3.5-asr-streaming-0.6b-int8-mlx" aria-label="Weights of Nemotron 3.5 ASR Streaming">Weights</a> <span>int8</span></p>
+      </article>
+      <article id="model-granite-speech-4.0-1b" data-alias="granite-speech-4.0-1b" data-task="asr">
+        <h3>IBM Granite Speech 4.0 1B</h3>
+        <p>Knows six languages. Selective-int8 Granite LM, with its sound encoder in BF16.</p>
+        <p class="use"><code>granite-speech-4.0-1b</code> <a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/granite-speech-asr.md" aria-label="Guide to IBM Granite Speech 4.0 1B">Guide</a> <a href="https://huggingface.co/appautomaton/granite-4.0-1b-speech-int8-mlx" aria-label="Weights of IBM Granite Speech 4.0 1B">Weights</a> <span>int8 · BF16</span></p>
+      </article>
+    </section>
+  </div>
+</section>
 
-    <section class="quickstart" id="quickstart" aria-labelledby="quickstart-title">
-      <div class="quickstart-grid wrap">
-        <div class="quickstart-copy"><p class="eyebrow">From an idea to a waveform</p><h2 id="quickstart-title">A few lines.<br>Then press play.</h2><p>Install the library, choose a model, and make something you can hear.</p><ol class="setup-steps"><li><span>01</span><div><strong>Bring your Mac.</strong><p>Apple Silicon (M1 or later), Python 3.13+, and enough memory for your chosen model.</p></div></li><li><span>02</span><div><strong>Install mlx-speech.</strong><code>pip install mlx-speech</code></div></li><li><span>03</span><div><strong>Run your first example.</strong><p>Weights download on first use. Later, pass a local checkpoint path to work offline.</p></div></li></ol><p class="source-install">Using FireRedTTS3 Base? It currently needs the <a href="https://github.com/appautomaton/mlx-speech/blob/main/docs/fireredtts3.md#model-repository">GitHub source installation</a>.</p><a class="button button-accent" href="https://github.com/appautomaton/mlx-speech#quick-start">Open the full quickstart <span aria-hidden="true">↗</span></a></div>
-        <div class="code-console">
-          <div class="code-header"><span><i aria-hidden="true"></i> YOUR FIRST SESSION</span><span>PYTHON</span></div>
-          <div class="code-tabs" id="code-tabs" role="tablist" aria-label="Python examples" hidden><button role="tab" type="button" id="tab-speak" aria-controls="code-speak" aria-selected="true" data-example="speak">Speak</button><button role="tab" type="button" id="tab-clone" aria-controls="code-clone" aria-selected="false" tabindex="-1" data-example="clone">Clone a voice</button><button role="tab" type="button" id="tab-transcribe" aria-controls="code-transcribe" aria-selected="false" tabindex="-1" data-example="transcribe">Transcribe</button></div>
-          <section class="code-panel" id="code-speak" aria-labelledby="speak-heading"><div class="code-panel-top"><h3 id="speak-heading">Text to speech</h3><button type="button" data-copy="snippet-speak" hidden><span data-copy-label>Copy code</span> <span aria-hidden="true">⧉</span></button></div><pre tabindex="0" aria-label="Python text-to-speech example"><code id="snippet-speak"><span class="syntax-keyword">import</span> mlx_speech
-<span class="syntax-keyword">from</span> mlx_speech.audio <span class="syntax-keyword">import</span> write_wav
+<section class="start" id="quickstart" aria-labelledby="start-title">
+  <h2 id="start-title">A few lines of Python</h2>
+  <div class="code">
+    <section class="yellow" aria-labelledby="speak">
+      <h3 id="speak">Speak</h3>
+      <pre tabindex="0" aria-labelledby="speak"><code id="code-speak">import mlx_speech
+from mlx_speech.audio import write_wav
 
-<span class="syntax-comment"># Pick a voice model.</span>
-model = mlx_speech.tts.load(<span class="syntax-string">"fish-s2-pro"</span>)
-
-<span class="syntax-comment"># Make something you can hear.</span>
+model = mlx_speech.tts.load(<b>"fish-s2-pro"</b>)
 result = model.generate(
-    <span class="syntax-string">"A little less cloud. A little more you."</span>
-)
+    <b>"Lunch is at noon. Bring salad."</b>)
 
-write_wav(
-    <span class="syntax-string">"hello.wav"</span>, result.waveform,
-    sample_rate=result.sample_rate,
-)</code></pre><div class="code-result"><span class="result-dot" aria-hidden="true"></span><span>Output file <strong>hello.wav</strong></span><span class="file-type">WAV</span></div></section>
-          <section class="code-panel" id="code-clone" aria-labelledby="clone-heading"><div class="code-panel-top"><h3 id="clone-heading">Voice cloning</h3><button type="button" data-copy="snippet-clone" hidden><span data-copy-label>Copy code</span> <span aria-hidden="true">⧉</span></button></div><pre tabindex="0" aria-label="Python voice-cloning example"><code id="snippet-clone"><span class="syntax-keyword">import</span> mlx_speech
-<span class="syntax-keyword">from</span> mlx_speech.audio <span class="syntax-keyword">import</span> write_wav
-
-model = mlx_speech.tts.load(<span class="syntax-string">"fish-s2-pro"</span>)
-
-<span class="syntax-comment"># Supply a recording you have permission to use.</span>
-result = model.generate(
-    <span class="syntax-string">"This is what local sounds like."</span>,
-    reference_audio=<span class="syntax-string">"reference.wav"</span>,
-    reference_text=<span class="syntax-string">"Words spoken in the recording."</span>,
-)
-
-write_wav(
-    <span class="syntax-string">"cloned.wav"</span>, result.waveform,
-    sample_rate=result.sample_rate,
-)</code></pre><div class="code-result"><span class="result-dot" aria-hidden="true"></span><span>Output file <strong>cloned.wav</strong></span><span class="file-type">WAV</span></div></section>
-          <section class="code-panel" id="code-transcribe" aria-labelledby="transcribe-heading"><div class="code-panel-top"><h3 id="transcribe-heading">Speech to text</h3><button type="button" data-copy="snippet-transcribe" hidden><span data-copy-label>Copy code</span> <span aria-hidden="true">⧉</span></button></div><pre tabindex="0" aria-label="Python transcription example"><code id="snippet-transcribe"><span class="syntax-keyword">import</span> mlx_speech
-
-<span class="syntax-comment"># Choose a speech-recognition model.</span>
-model = mlx_speech.asr.load(<span class="syntax-string">"qwen3-asr-1.7b"</span>)
-
-<span class="syntax-comment"># Use an existing audio recording.</span>
-result = model.generate(<span class="syntax-string">"recording.wav"</span>)
-print(result.text)</code></pre><div class="code-result"><span class="result-dot" aria-hidden="true"></span><span>Output <strong>transcribed text</strong></span><span class="file-type">TEXT</span></div></section>
-          <div class="code-console-foot"><span>Prefer the terminal?</span><a href="https://github.com/appautomaton/mlx-speech#quick-start">See the CLI examples <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </div>
+write_wav(<b>"lunch.wav"</b>, result.waveform,
+          sample_rate=result.sample_rate)</code></pre>
+      <button type="button" data-copy="#code-speak" hidden aria-label="Copy the code that speaks">Copy</button>
     </section>
+    <section class="pink" aria-labelledby="copy-voice">
+      <h3 id="copy-voice">Clone a voice</h3>
+      <pre tabindex="0" aria-labelledby="copy-voice"><code id="code-clone">import mlx_speech
+from mlx_speech.audio import write_wav
 
-    <section class="closing wrap" aria-labelledby="closing-title"><p class="eyebrow">Open source. Open possibilities.</p><h2 id="closing-title">Make yourself<br><span>heard.</span><svg class="closing-wave" viewBox="0 0 190 100" aria-hidden="true"><path d="M5 43v14m20-31v49m20-58v66m20-80v94m20-67v40m20-27v14m20-29v45m20-60v76m20-52v28m20-18v8"/></svg></h2><div class="closing-bottom"><p>Built by <a href="https://appautomaton.com/">App Automaton</a>.<br>For people who like to make things.</p><a class="button button-dark" href="https://github.com/appautomaton/mlx-speech">Get mlx-speech on GitHub <span aria-hidden="true">↗</span></a></div></section>
-  </main>
+model = mlx_speech.tts.load(<b>"fish-s2-pro"</b>)
+result = model.generate(
+    <b>"I never said this sentence."</b>,
+    reference_audio=<b>"me.wav"</b>,
+    reference_text=<b>"What I say in me.wav."</b>)
 
-  <footer class="site-footer wrap"><a class="footer-brand" href="#top">mlx-speech<span aria-hidden="true">↥</span></a><nav aria-label="Project resources"><a href="https://github.com/appautomaton/mlx-speech">GitHub</a><a href="https://pypi.org/project/mlx-speech/">PyPI</a><a href="https://huggingface.co/appautomaton">Hugging Face</a><a href="https://github.com/appautomaton/mlx-speech/tree/main/docs">Documentation</a></nav><p>© 2026 App Automaton · <a href="https://www.appcubic.com/">AppCubic</a><br>Library: MIT · Models: individual licenses</p></footer>
-  <div class="sr-only" id="copy-status" role="status"></div>
+write_wav(<b>"clone.wav"</b>, result.waveform,
+          sample_rate=result.sample_rate)</code></pre>
+      <button type="button" data-copy="#code-clone" hidden aria-label="Copy the code that clones a voice">Copy</button>
+    </section>
+    <section class="mint" aria-labelledby="transcribe">
+      <h3 id="transcribe">Transcribe</h3>
+      <pre tabindex="0" aria-labelledby="transcribe"><code id="code-write">import mlx_speech
+
+model = mlx_speech.asr.load(
+    <b>"qwen3-asr-1.7b"</b>)
+result = model.generate(<b>"recording.wav"</b>)
+
+print(result.text)</code></pre>
+      <button type="button" data-copy="#code-write" hidden aria-label="Copy the code that transcribes">Copy</button>
+    </section>
+  </div>
+  <div class="facts">
+    <div>
+      <h3>What you need</h3>
+      <p>A Mac with an M1 or newer, Python 3.13 or newer, and enough memory for the model you choose.</p>
+    </div>
+    <div>
+      <h3>Working offline</h3>
+      <p>Pass the path of a local folder with the weights in place of the short name.</p>
+    </div>
+    <div>
+      <h3>In the terminal</h3>
+      <p><code>mlx-speech tts --list-models</code> names every model. The <a href="https://github.com/appautomaton/mlx-speech#quick-start">README</a> has the other commands.</p>
+    </div>
+    <div>
+      <h3>Licences</h3>
+      <p>The library is under the <a href="https://github.com/appautomaton/mlx-speech/blob/main/LICENSE">MIT license</a>. Each model keeps the licence of its makers, so read its card first.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><a class="home" href="https://appautomaton.com/">App Automaton</a></p>
+  <ul>
+    <li><a href="https://github.com/appautomaton/mlx-speech">GitHub</a></li>
+    <li><a href="https://pypi.org/project/mlx-speech/">PyPI</a></li>
+    <li><a href="https://huggingface.co/appautomaton">Hugging Face</a></li>
+    <li><a href="https://github.com/appautomaton/mlx-speech/tree/main/docs">Documentation</a></li>
+    <li><a href="https://polyhaven.com/a/Megaphone_01">Megaphone by Poly Haven</a></li>
+    <li><a href="https://www.appcubic.com/">AppCubic</a></li>
+  </ul>
+</footer>
 </body>
 </html>

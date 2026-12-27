@@ -19,7 +19,7 @@ files. Application and library code stays in its original project repository.
 | MLX CV | `/mlx-cv/` | Apple Silicon computer vision guide |
 | MLX H3 | `/mlx-h3/` | MiniMax H3 video and stereo audio generation guide |
 | MLX MiniMax Music 3 | `/mlx-minimax-music3/` | MiniMax Music 3 in pure MLX |
-| [MLX Speech](sites/mlx-speech/README.md) | `/mlx-speech/` | Animated audio studio |
+| [MLX Speech](sites/mlx-speech/README.md) | `/mlx-speech/` | Text to speech, voice cloning and transcription on Apple silicon |
 | MLX Spatial | `/mlx-spatial/` | Spatial data guide for Apple Silicon |
 | [Pi Arcweld](sites/pi-arcweld/README.md) | `/pi-arcweld/` | Typographic welding field guide |
 | Presentation | `/presentation/` | Presentation skills landing page |
